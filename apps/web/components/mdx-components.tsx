@@ -18,6 +18,7 @@ import {
 } from "@/components/docs/demos/font-smoothing";
 import { SmoothCaretDemo } from "@/components/docs/demos/smooth-caret";
 import { StampCollectionDemo } from "@/components/docs/demos/stamp-collection";
+import { StickerPeelDemo } from "@/components/docs/demos/sticker-peel";
 import {
   TabularNumsDemo,
   TabularTableDemo,
@@ -53,6 +54,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     SmoothCaretDemo,
     StackTypeDemo,
     StampCollectionDemo,
+    StickerPeelDemo,
     TearCalendarDemo,
     WarpTypeDemo,
     ConcentricPlaygroundDemo,
