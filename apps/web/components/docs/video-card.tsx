@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import { useEffect, useRef } from "react";
 
 /**
@@ -12,6 +13,9 @@ import { useEffect, useRef } from "react";
  * is a pulsing block, and the clip fades in over it. Under reduced motion it
  * never plays and shows its poster.
  *
+ * A `themed` clip has a second recording, `<slug>-dark`, that plays on the dark
+ * theme. Before the theme is known on the client it is the light one.
+ *
  * Without a clip (`slug` omitted) the tile shows a quiet placeholder.
  */
 export function VideoCard({
@@ -19,13 +23,19 @@ export function VideoCard({
   title,
   date,
   slug,
+  themed = false,
 }: {
   href: string;
   title: string;
   date?: string;
   /** Clip name in /public/previews, when one has been recorded. */
   slug?: string;
+  /** Whether `<slug>-dark` exists, to play on the dark theme. */
+  themed?: boolean;
 }) {
+  const { resolvedTheme } = useTheme();
+  const clip =
+    slug && themed && resolvedTheme === "dark" ? `${slug}-dark` : slug;
   const box = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
 
@@ -33,6 +43,8 @@ export function VideoCard({
     const frame = box.current;
     const el = video.current;
     if (!frame || !el) return;
+    // a new clip is a new load, so the block is back until it has a frame
+    delete frame.dataset.ready;
 
     const ready = () => {
       frame.dataset.ready = "true";
@@ -62,7 +74,7 @@ export function VideoCard({
       el.removeEventListener("loadeddata", ready);
       el.pause();
     };
-  }, []);
+  }, [clip]);
 
   return (
     <div className="group -m-2 relative flex flex-col gap-3 rounded-[1.25rem] p-2 transition-colors duration-200 hover:bg-accent/50 has-[[data-card-link]:focus-visible]:ring-2 has-[[data-card-link]:focus-visible]:ring-ring">
@@ -89,10 +101,11 @@ export function VideoCard({
               loop
               muted
               playsInline
-              poster={`/previews/${slug}.webp`}
+              key={clip}
+              poster={`/previews/${clip}.webp`}
               preload="none"
               ref={video}
-              src={`/previews/${slug}.mp4`}
+              src={`/previews/${clip}.mp4`}
             />
           </>
         ) : (

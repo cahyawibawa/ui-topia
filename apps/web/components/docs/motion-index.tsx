@@ -1,7 +1,7 @@
 import { SectionIcon } from "@/components/docs/section-icon";
 import { VideoCard } from "@/components/docs/video-card";
 import { getSections } from "@/lib/docs";
-import { previewSlugs } from "@/lib/previews";
+import { darkPreviewSlugs, previewSlugs } from "@/lib/previews";
 
 const formatDate = (value?: string) =>
   value
@@ -16,6 +16,7 @@ const formatDate = (value?: string) =>
 /** Showcase grid for the Motion group: by section, newest first, undated last. */
 export function MotionIndex() {
   const clips = previewSlugs();
+  const darkClips = darkPreviewSlugs();
   const sections = getSections("motion")
     .map((section) => ({
       ...section,
@@ -47,6 +48,7 @@ export function MotionIndex() {
                   href={doc.url}
                   key={doc.url}
                   slug={clips.has(slug) ? slug : undefined}
+                  themed={darkClips.has(slug)}
                   title={doc.title}
                 />
               );
