@@ -4119,6 +4119,32 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "shelf-drop",
+      "type": "registry:ui",
+      "title": "Shelf Drop",
+      "description": "Six prints on a picture ledge: press one and it topples off, in front of the shelf or behind it, growing or shrinking as it falls.",
+      "dependencies": ["motion", "react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/shelf-drop/index.tsx",
+          "path": "registry/ui/shelf-drop/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/shelf-drop/items.ts",
+          "path": "registry/ui/shelf-drop/items.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/shelf-drop/throw.ts",
+          "path": "registry/ui/shelf-drop/throw.ts"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "stamp-collection",
       "type": "registry:ui",
       "title": "Stamp Collection",
