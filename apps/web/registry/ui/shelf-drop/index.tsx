@@ -98,14 +98,25 @@ export interface ShelfDropProps {
 
 export default function ShelfDrop({
   prints = PRINTS,
-  gap = GAP,
+  gap: gapProp = GAP,
   hint = "Press a print to knock it off the shelf.",
   className,
 }: ShelfDropProps) {
   const reduce = useReducedMotion() ?? false;
+  /* a negative gap would fold the row over itself */
+  const gap = Math.max(0, gapProp);
   const uid = useId();
   const hintId = `${uid}-hint`;
   const [fallen, setFallen] = useState<Record<string, Throw>>({});
+  /*
+   * A new `prints` array is a new shelf. Throws belong to the old one, and a
+   * reused id would otherwise bring a stale fall back with it.
+   */
+  const [shelf, setShelf] = useState(prints);
+  if (shelf !== prints) {
+    setShelf(prints);
+    setFallen({});
+  }
   const cards = useRef<(HTMLButtonElement | null)[]>([]);
   const row = useMemo(() => layoutRow(prints, gap), [prints, gap]);
   const nextSide = useMemo(() => createSideBag(prints.length), [prints.length]);
@@ -205,7 +216,12 @@ export default function ShelfDrop({
         <div className="pointer-events-none absolute top-0 right-0 p-3">
           <motion.button
             type="button"
-            onClick={() => setFallen({})}
+            onClick={() => {
+              setFallen({});
+              /* the button goes inert once nothing is down, so hand focus to a print */
+              /* the cards are still inert until the next render */
+              requestAnimationFrame(() => cards.current[0]?.focus());
+            }}
             inert={!anyFallen}
             className={cn(
               "min-h-10 rounded-full bg-background px-4 text-muted-foreground text-xs outline-none ring-1 ring-border transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
@@ -259,7 +275,12 @@ function Scene({
     const fit = () => {
       node.style.setProperty(
         "--fit",
-        String(Math.min(1, (node.clientWidth - MARGIN * 2) / rowWidth)),
+        String(
+          Math.max(
+            0.05,
+            Math.min(1, (node.clientWidth - MARGIN * 2) / rowWidth),
+          ),
+        ),
       );
     };
     fit();

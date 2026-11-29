@@ -27,6 +27,8 @@ export function createSideBag(size: number) {
   return function nextSide(): boolean {
     if (bag.length === 0) {
       const sides = Array.from({ length: size }, (_, index) => index % 2 === 0);
+      /* an odd count has one side to spare, and a coin decides whose it is */
+      if (size % 2 === 1) sides[size - 1] = Math.random() < 0.5;
       for (let i = sides.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         const a = sides[i] ?? true;
