@@ -132,12 +132,20 @@ export default function ForecastList({
   const [geo, setGeo] = useState<Geo | null>(null);
   /*
    * A new `forecasts` array is a new list. A pick belongs to the old one, and
-   * its index may not exist in the new one.
+   * its index may not exist in the new one. The lists are compared by what
+   * they name rather than by identity, so a parent passing an inline array
+   * literal does not reset the pick on every render.
    */
   const [shown, setShown] = useState(forecasts);
   if (shown !== forecasts) {
     setShown(forecasts);
-    setPick(null);
+    const same =
+      shown.length === forecasts.length &&
+      shown.every(
+        (f, i) =>
+          f.name === forecasts[i]?.name && f.kind === forecasts[i]?.kind,
+      );
+    if (!same) setPick(null);
   }
   const reduced = useReducedMotion() ?? false;
 
@@ -276,6 +284,18 @@ export default function ForecastList({
     pickRef.current = pick;
     const still = reducedRef.current;
 
+    // switching to reduced motion mid-pick retires the weather already on
+    // the word, and switching back builds it again below
+    if (still && live.current.size > 0) {
+      for (const [i] of live.current) {
+        const row = rows.current[i];
+        if (row) row.style.filter = "";
+      }
+      live.current.clear();
+      const canvas = overlay.current;
+      canvas?.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
     for (const [i, l] of live.current) {
       if (i === pick?.index) continue;
       if (l.fx.shakes && !still) rows.current[i]?.animate(SHAKE, 280);
@@ -306,7 +326,7 @@ export default function ForecastList({
       }
     }
     kick();
-  }, [pick, forecasts, kick, bolt]);
+  }, [pick, forecasts, reduced, kick, bolt]);
 
   // the list is a region the pointer passes through rather than a control, so
   // its leave and tap listeners are bound to the nodes rather than to rows
@@ -318,7 +338,9 @@ export default function ForecastList({
     // a touch `pointerleave` is the finger lifting, not the finger leaving,
     // and it lands right after the tap that picked the row
     const leave = (e: PointerEvent) => {
-      if (hovers(e)) clear();
+      // a row that still has keyboard focus keeps the card, so a stray pointer
+      // pass does not take it away
+      if (hovers(e) && !ul.contains(document.activeElement)) clear();
     };
     const blur = (e: FocusEvent) => {
       if (!ul.contains(e.relatedTarget as Node | null)) clear();
@@ -438,8 +460,6 @@ export default function ForecastList({
                       rows.current[i] = node;
                     }}
                     type="button"
-                    aria-expanded={pick?.index === i}
-                    aria-controls={lineId}
                     onPointerEnter={(e) => {
                       if (hovers(e)) choose(i);
                     }}

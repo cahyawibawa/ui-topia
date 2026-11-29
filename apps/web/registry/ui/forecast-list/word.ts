@@ -64,12 +64,25 @@ export function buildMask(button: HTMLElement, overlay: DOMRect): Mask | null {
   if (!ctx) return null;
   ctx.scale(SCALE, SCALE);
   ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-  if (cs.letterSpacing !== "normal") ctx.letterSpacing = cs.letterSpacing;
+  // older Safari has no canvas letterSpacing, so tracking is applied by hand
+  const native = "letterSpacing" in (ctx as object);
+  const tracking = Number.parseFloat(cs.letterSpacing) || 0;
+  if (native && cs.letterSpacing !== "normal") {
+    ctx.letterSpacing = cs.letterSpacing;
+  }
   // the range's box is the text's content area, whose top is one font ascent
   // above the baseline
   const baseline = ctx.measureText(text).fontBoundingBoxAscent;
   ctx.fillStyle = "#000";
-  ctx.fillText(text, PAD, baseline);
+  if (native || tracking === 0) {
+    ctx.fillText(text, PAD, baseline);
+  } else {
+    let pen = PAD;
+    for (const ch of text) {
+      ctx.fillText(ch, pen, baseline);
+      pen += ctx.measureText(ch).width + tracking;
+    }
+  }
 
   const data = ctx.getImageData(0, 0, image.width, image.height).data;
   const ink = new Uint8Array(w * h);
