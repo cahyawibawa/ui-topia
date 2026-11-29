@@ -290,31 +290,26 @@ export default function StampCollection({ className }: StampCollectionProps) {
       onPointerMove={onPointerMove}
       onPointerLeave={rest}
       /*
-       * A dark ground, and not because it looks better: the paper is cream, and
-       * cream on a light page would put every value within a few percent of every
-       * other, so the stamps would read as three faint rectangles. The clip is what
+       * The table follows the theme. The paper is cream, so the light table is a
+       * warm grey and not white: on white every value sits within a few percent of
+       * every other and the stamps read as three faint rectangles. The clip is what
        * stops a stamp's corner poking past the rounded edge mid-transition.
+       *
+       * A light over the ground, not a second colour. Flat colour read as a dead
+       * rectangle, so the gradient is brightest under the stamps and fades to the
+       * ground at the corners, which is a table with a lamp over it.
        */
       className={cn(
-        "relative w-full select-none overflow-hidden rounded-lg bg-[#0a0a0a]",
+        "relative w-full select-none overflow-hidden rounded-lg bg-[#e4e2dd] [background-image:radial-gradient(115%_90%_at_50%_44%,rgb(255_255_255/0.7),rgb(255_255_255/0.25)_55%,rgb(255_255_255/0)_100%)] dark:bg-[#0a0a0a] dark:[background-image:radial-gradient(115%_90%_at_50%_44%,rgb(255_255_255/0.075),rgb(255_255_255/0.025)_55%,rgb(255_255_255/0)_100%)]",
         className,
       )}
-      style={{
-        aspectRatio: STAGE_ASPECT,
-        /*
-         * A light over the ground, not a second colour. Flat black read as a dead
-         * rectangle, so this is white at low alpha, brightest under the stamps and
-         * fading to the ground at the corners, which is a table with a lamp over it.
-         */
-        backgroundImage:
-          "radial-gradient(115% 90% at 50% 44%, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.025) 55%, rgb(255 255 255 / 0) 100%)",
-      }}
+      style={{ aspectRatio: STAGE_ASPECT }}
     >
       {/*
        * The grain, one inline `feTurbulence` so the page makes no request for
-       * it. `overlay` does nothing to pure black and everything to a mid tone, so
-       * it lands on the stamps and stays out of the ground, which is the right
-       * way round for a printed object on a dark table.
+       * it. `overlay` does little to the near-black or near-white of the ground and
+       * a lot to a mid tone, so it lands on the stamps and mostly stays out of the
+       * table, which is the right way round for a printed object.
        */}
       <div
         aria-hidden="true"
@@ -347,7 +342,7 @@ export default function StampCollection({ className }: StampCollectionProps) {
 
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 bottom-1.5 z-50 text-center text-[11px] text-white/40 uppercase tracking-[0.18em]"
+        className="pointer-events-none absolute inset-x-0 bottom-1.5 z-50 text-center text-[11px] text-black/45 uppercase tracking-[0.18em] dark:text-white/40"
       >
         {phase.kind === "focus" ? "Esc to put back" : "Press a stamp"}
       </p>
