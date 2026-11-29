@@ -1,0 +1,67 @@
+---
+title: Sticker Peel
+description: Five die-cut stickers on a board. Press one and pull to peel it back over itself.
+order: 6
+publishedAt: "2026-11-29"
+maker: sanyam
+new: true
+---
+
+<StickerPeelDemo />
+
+Five printed vinyl stickers lie loose on a board. Press one and pull: the paper under your hand folds back over the rest of itself and what shows is its own backing. Keep pulling and the last of the adhesive lets go, after which the sticker follows you with the fold trailing behind. Let go and it lies down flat wherever you dropped it, leaving a dashed die-cut outline where it was while it is up.
+
+With the keyboard, tab to a sticker and use the arrow keys. A tap moves it a step with a small curl, and holding a key builds a longer peel.
+
+## How it works
+
+- **The fold is geometry, not an animation.** Reflecting the sticker across a crease square to the peeling edge, half the peel in front of it, carries that edge exactly onto the hand. The only moving number is how far the edge has been carried.
+- **One polygon clips both layers.** The front face is clipped to the half of the board the sticker still lies on, and the reflected flap lands in exactly that half, so there is no second clip to keep in step.
+- **The peeling edge is picked once per gesture.** It is the direction of the first real movement, and it is held, so a lifted corner never jumps sides when the drag turns.
+- **Nothing renders per frame.** The loop writes straight to the DOM, so crossing the board costs no React renders. The only state is the pile order.
+- **Pointer, keys and landing share one path.** The crease is whatever the body is behind its target by, so a drag, an arrow key and a drop all curl the same way.
+- **Reduced motion** removes the easing lag, so the sticker tracks your hand exactly and the fade and shadow transitions are dropped. The peel itself still follows the pointer, because it is the interaction.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="sticker-peel"/>
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project, then update the import paths to match your setup.</Step>
+
+<ComponentSource name="sticker-peel" title="components/ui/sticker-peel/index.tsx" />
+
+</Steps>
+
+</TabsPanel>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import StickerPeel from "@/components/ui/sticker-peel";
+
+<StickerPeel />;
+```
+
+The component draws its own board, a light 1.55:1 surface that fills the width of its container, with a short hint underneath. Pass `className` to change the outer wrapper. The stickers are the `STICKERS` array in `motifs.tsx`, each a single die-cut path plus its print, and the fold geometry and its constants are in `peel.ts`. The sticker inks keep their own palette, since a printed sticker's colours are the object.
