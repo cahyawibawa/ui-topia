@@ -4119,6 +4119,32 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "forecast-list",
+      "type": "registry:ui",
+      "title": "Forecast List",
+      "description": "A week of forecasts as rows of type: point at one and a card of that day's sky rides to it while the word itself takes the weather.",
+      "dependencies": ["lucide-react", "motion", "react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/forecast-list/index.tsx",
+          "path": "registry/ui/forecast-list/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/forecast-list/forecasts.ts",
+          "path": "registry/ui/forecast-list/forecasts.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/forecast-list/word.ts",
+          "path": "registry/ui/forecast-list/word.ts"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "shelf-drop",
       "type": "registry:ui",
       "title": "Shelf Drop",
