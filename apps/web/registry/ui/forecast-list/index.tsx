@@ -431,7 +431,10 @@ export default function ForecastList({
                     backgroundColor: SLIDE,
                   }}
                 >
-                  <AnimatePresence initial={false} custom={pick.dir}>
+                  <AnimatePresence
+                    initial={false}
+                    custom={{ dir: pick.dir, reduced }}
+                  >
                     <Sky
                       key={pick.index}
                       forecast={forecast}
