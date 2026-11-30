@@ -16,8 +16,8 @@ Words move one at a time, 100ms apart in reading order.
 
 - **Leaving.** A word's ink centre rises to the top line over 280ms and folds flat over the last 120ms, its top leaning toward the centre line as if it turned away on a drum.
 - **Arriving.** 460ms after a phrase starts leaving, the next one's words rise from a flat line near the bottom, unfold downward from their tops, overshoot by about 4% and settle over 480ms.
-- **The cut.** At 600ms the ground cuts to the new phrase's colour, and any word still leaving goes with the old ground.
-- **Glass.** Every word is drawn from a sprite of itself, at rest and in motion alike. Its speed is measured on the ink centre over three frames and eased. By that amount, the sprite is cut into 28 strips that magnify the middle, as through a glass rod lying along the word, and two hues split up to 3.5 pixels apart along the motion under it.
+- **The cut.** 600ms after a phrase starts leaving, the ground cuts to the new phrase's colour, and any word still leaving disappears with it.
+- **Glass.** Every word is drawn from a sprite of itself, at rest and in motion alike. Its speed is measured on the ink centre over three frames and eased. By that amount, the sprite is cut into 28 strips that magnify the middle, as through a glass rod lying along the word, and two hues split up to 3.5 pixels to each side along the motion under it, 7 apart in all.
 
 The motion is three small tables authored at 25 frames a second and read at a fractional key every frame, so it plays smooth at the screen's rate. Each word gets one affine matrix: a scale, a lean and a move. The tables describe a roll, not the letters, so any words work.
 

@@ -26,9 +26,14 @@ export default function RollTypeCard({
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<RollType | null>(null);
-  const running = usePause(box, (run) =>
-    run ? engine.current?.start() : engine.current?.stop(),
-  );
+  // by value, so an inline `phrases` array doesn't rebuild the engine each render
+  const phrasesKey = JSON.stringify(phrases);
+  const running = usePause(box, (run) => {
+    if (run) return engine.current?.start();
+    engine.current?.stop();
+    // reduced motion switched on after mount: leave the still, not a frozen mid-frame
+    if (prefersReducedMotion()) engine.current?.renderStill();
+  });
 
   useEffect(() => {
     const element = canvas.current;
@@ -43,7 +48,12 @@ export default function RollTypeCard({
 
     const build = () => {
       if (cancelled) return;
-      const next = new RollType(element, { family, phrases, weight, speed });
+      const next = new RollType(element, {
+        family,
+        phrases: JSON.parse(phrasesKey) as Phrases,
+        weight,
+        speed,
+      });
       engine.current = next;
       if (!next.ok) return;
       if (prefersReducedMotion()) next.renderStill();
@@ -54,26 +64,27 @@ export default function RollTypeCard({
       document.fonts.load(`${weight} 1em "${first}"`).then(build, build);
     else build();
 
+    // the box itself, not the window: a container can resize on its own
     let timer = 0;
-    const onResize = () => {
+    const observer = new ResizeObserver(() => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => engine.current?.resize(), 120);
-    };
-    window.addEventListener("resize", onResize);
+    });
+    if (box.current) observer.observe(box.current);
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", onResize);
+      observer.disconnect();
       window.clearTimeout(timer);
       engine.current?.destroy();
       engine.current = null;
     };
-  }, [phrases, weight, speed, fontVar, running]);
+  }, [phrasesKey, weight, speed, fontVar, running]);
 
   return (
     <div
       ref={box}
       role="img"
-      aria-label={`Three phrases taking turns, each word rolling up out of sight as the next phrase rolls in under it: ${phrases.map((p) => p.lines.map((line) => line.join(" ")).join(" ")).join("; ")}.`}
+      aria-label={`${phrases.length === 1 ? "One phrase" : `${phrases.length} phrases`} taking turns, each word rolling up out of sight as the next phrase rolls in under it: ${phrases.map((p) => p.lines.map((line) => line.join(" ")).join(" ")).join("; ")}.`}
       className={className}
       style={{
         width: "100%",

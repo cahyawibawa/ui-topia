@@ -132,7 +132,7 @@ export class RollType {
     this.family = opts.family;
     this.phrases = opts.phrases?.length ? opts.phrases : DEFAULT_PHRASES;
     this.weight = opts.weight ?? FONT_WEIGHT;
-    this.speed = opts.speed ?? 1;
+    this.speed = opts.speed && opts.speed > 0 ? opts.speed : 1;
     this.loop = loopMs(this.phrases);
     if (this.ok) {
       this.measure();

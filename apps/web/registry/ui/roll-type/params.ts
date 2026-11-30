@@ -4,7 +4,9 @@
  */
 // @ts-nocheck
 export type Phrase = {
-  lines: readonly (readonly string[])[];
+  lines:
+    | readonly [readonly string[]]
+    | readonly [readonly string[], readonly string[]];
   ground: string;
   ink: string;
   fringe?: readonly [string, string];
