@@ -348,7 +348,7 @@ function Fan({
       l.flipT = 180;
       setSel(i);
       setSaid(
-        `${s.name}. ${formulaText(s.formula)}. Menace ${s.menace.join(" to ")} out of ten. Origin ${s.origin}, ${s.material.toLowerCase()}, weighing ${s.weight}, carried by ${s.bearer}. ${s.note}`,
+        `${s.name}. ${formulaText(s.formula)}. Menace ${s.menace.join(" to ")} out of ten. Origin: ${s.origin}. Material: ${s.material}. Weight: ${s.weight}. Bearer: ${s.bearer}. ${s.note}`,
       );
       kick();
     },
