@@ -1,5 +1,6 @@
 "use client";
 
+import SmearType from "@/registry/ui/smear-type";
 import StackType from "@/registry/ui/stack-type";
 import WarpType from "@/registry/ui/warp-type";
 
@@ -22,6 +23,17 @@ export function WarpTypeDemo() {
       data-preview-target="warp-type"
     >
       <WarpType />
+    </figure>
+  );
+}
+
+export function SmearTypeDemo() {
+  return (
+    <figure
+      className="not-prose mx-auto my-8 aspect-square max-w-md overflow-hidden rounded-2xl"
+      data-preview-target="smear-type"
+    >
+      <SmearType />
     </figure>
   );
 }
