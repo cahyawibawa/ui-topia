@@ -4259,6 +4259,32 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "text-reveal",
+      "type": "registry:ui",
+      "title": "Text Reveal",
+      "description": "One piece of copy and eight ways to reveal it, from a fade to a cloud of dots that settles into the type. Step through the patterns or replay the current one.",
+      "dependencies": ["motion", "react", "lucide-react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/text-reveal/index.tsx",
+          "path": "registry/ui/text-reveal/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/text-reveal/patterns.ts",
+          "path": "registry/ui/text-reveal/patterns.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/text-reveal/assemble.ts",
+          "path": "registry/ui/text-reveal/assemble.ts"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "sticker-peel",
       "type": "registry:ui",
       "title": "Sticker Peel",

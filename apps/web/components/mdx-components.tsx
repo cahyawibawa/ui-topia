@@ -29,6 +29,7 @@ import {
   TabularTimerDemo,
 } from "@/components/docs/demos/tabular-numbers";
 import { TearCalendarDemo } from "@/components/docs/demos/tear-calendar";
+import { TextRevealDemo } from "@/components/docs/demos/text-reveal";
 import { StackTypeDemo, WarpTypeDemo } from "@/components/docs/demos/type";
 import { MakerCredit } from "@/components/docs/maker-credit";
 import { Callout, DocsPre, Step, Steps } from "@/components/docs/mdx";
@@ -64,6 +65,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     StampCollectionDemo,
     StickerPeelDemo,
     TearCalendarDemo,
+    TextRevealDemo,
     WarpTypeDemo,
     ConcentricPlaygroundDemo,
     FontSmoothingCompareDemo,
