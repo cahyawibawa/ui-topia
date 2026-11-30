@@ -1,0 +1,89 @@
+---
+title: Morphing Toolbar
+description: A drawing board with one dark toolbar that turns into whichever tool's options you need.
+order: 10
+publishedAt: "2026-11-30"
+maker: sanyam
+new: true
+---
+
+<MorphingToolbarDemo />
+
+A board to sketch on, with a single dark toolbar at the bottom. Pick the pen and the bar grows into the pen's options, ink colour and stroke width, while the pen's own glyph flies across the bar to become the way back. Shapes, text and the eraser each do the same. Colour is a view of its own, and Clear asks before it empties the board.
+
+Draw with a mouse, pen or finger. The toolbar is fully keyboard operable: `V` selects, `P` draws, `S` picks a shape, `T` types, `E` erases, `Esc` steps back, and `Cmd Z` or `Ctrl Z` undoes. The keys belong to the board while the pointer is over it or focus is inside it. Drawing itself needs a pointer.
+
+## How it works
+
+- **Every view is mounted the whole time.** They sit stacked in the middle of the bar and only the top of the stack shows, so a change of view is three things on one frame.
+- **The bar's width springs** to the new view's own width, so the surface grows and shrinks around what it holds.
+- **The old view leaves and the new one arrives** sideways, a few pixels, with a touch of blur, in the direction the stack moved.
+- **Shared buttons fly across.** A button that exists in both views, such as the pen glyph, travels from its place in the row to its place in the new view. The flight is a clone driven by the Web Animations API on a spring sampled into `linear()`, so React never renders per frame.
+- **The board is a plain list.** `canvas.ts` holds what is drawn as data and how to paint and hit it. The list is repainted on a 2D canvas whenever it changes, so undo is a copy of the list.
+- **Hidden views are inert**, so they cannot be focused or clicked while another is showing.
+- **Reduced motion** replaces the flight and the slide with a short cross-fade, and a stage narrower than the bar scales the bar down to fit.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="morphing-toolbar"/>
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project, then update the import paths to match your setup.</Step>
+
+<ComponentSource name="morphing-toolbar" title="components/ui/morphing-toolbar/index.tsx" />
+
+</Steps>
+
+</TabsPanel>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import MorphingToolbar from "@/components/ui/morphing-toolbar";
+
+<MorphingToolbar />;
+```
+
+The board takes the width of its container and keeps an 8:5 shape. It paints in the current text colour, so it follows the theme. Pass `colors` to change the ink choices, where a value is any CSS colour or `"ink"` for the theme's own.
+
+```tsx
+<MorphingToolbar
+  className="max-w-2xl"
+  colors={[
+    ["ink", "Ink"],
+    ["#e5484d", "Red"],
+    ["#0090ff", "Blue"],
+  ]}
+  hint={false}
+/>
+```
+
+## API
+
+| Prop          | Type                              | Default       | Description                                                  |
+| ------------- | --------------------------------- | ------------- | ------------------------------------------------------------ |
+| `colors`      | `readonly (readonly [string, string])[]` | seven inks | The ink choices as `[value, name]`.                    |
+| `hint`        | `string \| false`                 | the key list  | The line under the board. `false` hides it.                  |
+| `placeholder` | `string \| false`                 | a short line  | What the empty board says. `false` hides it.                 |
+| `className`   | `string`                          | -             | Classes for the outer wrapper.                               |
