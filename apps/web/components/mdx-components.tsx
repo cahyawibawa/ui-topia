@@ -32,6 +32,7 @@ import {
 import { TearCalendarDemo } from "@/components/docs/demos/tear-calendar";
 import { TextRevealDemo } from "@/components/docs/demos/text-reveal";
 import {
+  RollTypeDemo,
   ShutterTypeDemo,
   SmearTypeDemo,
   StackTypeDemo,
@@ -73,6 +74,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     StickerPeelDemo,
     TearCalendarDemo,
     TextRevealDemo,
+    RollTypeDemo,
     ShutterTypeDemo,
     SmearTypeDemo,
     WarpTypeDemo,

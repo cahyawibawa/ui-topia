@@ -46,6 +46,36 @@ const GESTURES = {
       await wait(3600);
     },
   },
+  "smear-type": {
+    path: "/docs/motion/type/smear-type",
+    loop: 2.4,
+    target: '[data-preview-target="smear-type"]',
+    clip: { height: 280, width: 448 },
+    async perform() {
+      // a 48-frame loop of 2.4s: let two of them run
+      await wait(5000);
+    },
+  },
+  "shutter-type": {
+    path: "/docs/motion/type/shutter-type",
+    loop: 5.44,
+    target: '[data-preview-target="shutter-type"]',
+    clip: { height: 378, width: 605 },
+    async perform() {
+      // a 2.72s loop: let two of them run
+      await wait(5600);
+    },
+  },
+  "roll-type": {
+    path: "/docs/motion/type/roll-type",
+    loop: 6.24,
+    target: '[data-preview-target="roll-type"]',
+    clip: { height: 378, width: 605 },
+    async perform() {
+      // three phrases in a 6.24s loop: let it run once round
+      await wait(6800);
+    },
+  },
   "tear-calendar": {
     path: "/docs/motion/components/tear-calendar",
     target: '[data-preview-target="tear-calendar"]',
@@ -168,7 +198,11 @@ async function record(slug) {
   if (!gesture) throw new Error(`no gesture for "${slug}"`);
 
   const tmp = await mkdtemp(join(tmpdir(), "preview-"));
-  const browser = await chromium.launch({ channel: "chrome" });
+  // WebGL pieces drop frames under headless Chrome's software renderer: PREVIEW_HEADED=1 records on the GPU.
+  const browser = await chromium.launch({
+    channel: "chrome",
+    headless: !process.env.PREVIEW_HEADED,
+  });
   const context = await browser.newContext({
     recordVideo: { dir: tmp, size: VIEWPORT },
     viewport: VIEWPORT,
@@ -213,6 +247,8 @@ async function record(slug) {
     trim.toFixed(2),
     "-i",
     src,
+    // a self-looping piece is cut to a whole number of its loops, so the card's loop has no seam
+    ...(gesture.loop ? ["-t", String(gesture.loop)] : []),
     "-vf",
     `${crop},fps=30`,
     "-an",
