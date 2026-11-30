@@ -37,8 +37,6 @@ It pauses off screen and on a hidden tab. Under reduced motion it draws frame 37
 
 <ComponentCli name="smear-type"/>
 
-Then copy `layers.webp` and `ink.webp` into `public/smear-type/`. They are the traced layers the effect plays, and they are served as static files.
-
 </TabsPanel>
 
 <TabsPanel value="manual">
@@ -49,9 +47,7 @@ Then copy `layers.webp` and `ink.webp` into `public/smear-type/`. They are the t
 
 <ComponentSource name="smear-type" title="components/ui/smear-type/index.tsx" />
 
-<Step>Add `engine.ts`, `params.ts` and `dispose.ts` next to it, and the `use-pause` hook. Then update the import paths to match your project setup.</Step>
-
-<Step>Serve `layers.webp` and `ink.webp` from `public/smear-type/`, or change `LAYERS_URL` and `INK_URL` in `params.ts` to where you put them.</Step>
+<Step>Add `engine.ts`, `params.ts`, `dispose.ts` and `assets.ts` next to it, and the `use-pause` hook. Then update the import paths to match your project setup.</Step>
 
 </Steps>
 
@@ -70,6 +66,8 @@ import SmearType from "@/components/ui/smear-type";
 ```
 
 The effect fills its box and is drawn for a 1:1 scene, so the box should keep that ratio. It takes exactly two lines, and any two work. Capitals read best, and a line wider than the scene allows is set smaller. The type comes from `--font-sans`, and the layout is measured from the live font. A wide grotesque reads best.
+
+The traced layers are inlined in `assets.ts` as data URIs, about 110KB, so there are no static files to serve. To serve them yourself, point `LAYERS_URL` and `INK_URL` in `params.ts` at your own `.webp` files.
 
 | Prop | Default | What it changes |
 |-|-|-|

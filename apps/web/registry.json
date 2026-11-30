@@ -4425,6 +4425,11 @@
           "type": "registry:lib",
           "target": "components/ui/smear-type/dispose.ts",
           "path": "registry/ui/smear-type/dispose.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/smear-type/assets.ts",
+          "path": "registry/ui/smear-type/assets.ts"
         }
       ],
       "categories": ["motion", "react", "type"]

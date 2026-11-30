@@ -2,7 +2,8 @@
  * Smear type, from design.how (https://design.how/vault/smear-type), MIT licensed,
  * Copyright (c) 2026 Arlan Marat. Adapted for ui/topia: see the licence in engine.ts.
  */
-// VARIABLE: DEFAULT_LINES, DEFAULT_GROUND, DEFAULT_RIBBON, DEFAULT_RIM, DEFAULT_TYPE, DEFAULT_INK, KEY_MS, CAP, WIDEN, EMBOLDEN, BLUR, FONT_WEIGHT, FONT_VAR, LAYERS_URL, INK_URL. Change these freely. Everything else here is FIXED: it is the effect, so changing it makes a different visual. layers.webp and ink.webp are the traced layers the effect plays: serve them at LAYERS_URL and INK_URL.
+import { INK_DATA, LAYERS_DATA } from "./assets";
+// VARIABLE: DEFAULT_LINES, DEFAULT_GROUND, DEFAULT_RIBBON, DEFAULT_RIM, DEFAULT_TYPE, DEFAULT_INK, KEY_MS, CAP, WIDEN, EMBOLDEN, BLUR, FONT_WEIGHT, FONT_VAR, LAYERS_URL, INK_URL. Change these freely. Everything else here is FIXED: it is the effect, so changing it makes a different visual. LAYERS_URL and INK_URL point at the traced layers the effect plays, inlined by default; point them at your own files to serve them instead.
 export const SCENE = 600;
 export const KEY_MS = 50;
 export const LOOP_KEYS = 48;
@@ -21,8 +22,8 @@ export const SLIDE: readonly Readonly<Record<number, number>>[] = [
 export const WIDEN = 1.1;
 export const FONT_VAR = "--font-sans";
 
-export const LAYERS_URL = "/smear-type/layers.webp";
-export const INK_URL = "/smear-type/ink.webp";
+export const LAYERS_URL = LAYERS_DATA;
+export const INK_URL = INK_DATA;
 export const CELL = 5;
 export const COLS = 8;
 export const ROWS = 6;
