@@ -68,7 +68,7 @@ import ShelfDrop from "@/components/ui/shelf-drop";
 <ShelfDrop />;
 ```
 
-The component draws its own 400px stage and fits the row to the width of its container. Pass `className` to change the wrapper, `hint` to change the line under the stage (or `false` to remove it), and `prints` and `gap` to stand your own on the ledge. A print is a size, a resting lean and a small sky-over-ground picture, defined by the `Print` type in `items.ts`. The prints keep their own palette, since a photograph's colours are the object.
+The component draws its own 400px stage and fits the row to the width of its container. Pass `className` to change the wrapper, `hint` to change the line under the stage (or `false` to remove it), and `prints` and `gap` to stand your own on the ledge. A print is a size, a resting lean and a picture, defined by the `Print` type in `items.ts`: a `src`, or four colours for the original sky-over-ground. The pictures keep their own palette, since a photograph's colours are the object.
 
 ## API
 
@@ -78,3 +78,14 @@ The component draws its own 400px stage and fits the row to the width of its con
 | `gap`       | `number`                | `18`         | Space between prints, in stage pixels.           |
 | `hint`      | `string \| false`       | a short line | The line under the stage. `false` hides it.      |
 | `className` | `string`                | -            | Classes for the outer wrapper.                   |
+
+## Pictures
+
+The six prints are public-domain works from the Metropolitan Museum of Art's [Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) collection, released under CC0. Each is cropped to 3:4 and lightly graded, and they are hosted on this site, so the component adds no image weight to your bundle. Pass your own `prints` for anything you ship.
+
+- **Shower**: Utagawa Hiroshige, [Sudden Shower over Shin-Ōhashi Bridge and Atake](https://www.metmuseum.org/art/collection/search/55433), 1857
+- **Carp**: Yashima Gakutei, [Carp and Pine](https://www.metmuseum.org/art/collection/search/54425)
+- **Crane**: Yashima Gakutei, [White Crane Flying across the Sun's Disc](https://www.metmuseum.org/art/collection/search/54324)
+- **Cypress**: Vincent van Gogh, [Cypresses](https://www.metmuseum.org/art/collection/search/437980), 1889
+- **Moon**: John Adams Whipple, [The Moon](https://www.metmuseum.org/art/collection/search/262301), 1857-60
+- **Snow**: Utagawa Hiroshige, [Evening Snow at Kanbara](https://www.metmuseum.org/art/collection/search/56915), ca. 1833-34

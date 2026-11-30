@@ -8,7 +8,7 @@ import StampCollection from "@/registry/ui/stamp-collection";
 export function StampCollectionDemo() {
   return (
     <DemoPlayer script={stampCollectionScript} slug="stamp-collection">
-      <StampCollection />
+      <StampCollection imageBase="/images/stamp-collection" />
     </DemoPlayer>
   );
 }

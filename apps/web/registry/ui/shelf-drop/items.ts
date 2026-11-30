@@ -6,15 +6,11 @@
 /**
  * What is standing on the ledge.
  *
- * Six prints built from the same two rectangles, so the picture is the only
- * thing telling one from another. A photograph is the colour it was taken in,
- * so the hues here are the subject rather than a tint applied to a theme, and
- * they keep their own palette in both colour schemes.
- *
- * Each picture is a sky over a ground with a light in it, which is enough to
- * read as a landscape at 72px and costs no image request. The heights differ
- * because a row of identical rectangles reads as a chart rather than as things
- * somebody put on a shelf.
+ * Six prints in one size family, so the picture is the only thing telling one
+ * from another. A print is either a `src` or the original sky-over-ground
+ * picture built from four colours, which is enough to read as a landscape at
+ * 72px and costs no image request. The heights differ because a row of identical
+ * rectangles reads as a chart rather than as things somebody put on a shelf.
  */
 export type Print = {
   id: string;
@@ -24,81 +20,82 @@ export type Print = {
   height: number;
   /** how far it leans at rest, in degrees */
   lean: number;
-  /** the picture: a sky, a ground, and where the light in it sits */
-  sky: string;
-  ground: string;
-  light: string;
-  lightAt: string;
+  /** a picture for the card, shown to fill it. A 3:4 portrait works best. */
+  src?: string;
+  /** without a `src`, a sky, a ground, and where the light in it sits */
+  sky?: string;
+  ground?: string;
+  light?: string;
+  lightAt?: string;
 };
 
-export const PRINTS: Print[] = [
+/**
+ * The default row, read from a folder. The component uses the hosted copy, and
+ * the docs pass their own `/images/shelf-drop` so the page works before a deploy.
+ *
+ * Six public-domain works from the Metropolitan Museum of Art's Open Access
+ * collection (CC0), cropped to 3:4 and lightly graded:
+ *   Shower    Utagawa Hiroshige, "Sudden Shower over Shin-Ōhashi Bridge and Atake", 1857, Met 55433
+ *   Carp      Yashima Gakutei, "Carp and Pine", Met 54425
+ *   Crane     Yashima Gakutei, "White Crane Flying across the Sun's Disc", 1835?, Met 54324
+ *   Cypress   Vincent van Gogh, "Cypresses", 1889, Met 437980
+ *   Moon      John Adams Whipple, "The Moon", 1857-60, Met 262301
+ *   Snow      Utagawa Hiroshige, "Evening Snow at Kanbara", ca. 1833-34, Met 56915
+ */
+export const printsAt = (base: string): Print[] => [
   {
-    id: "dune",
-    title: "Dune",
+    id: "shower",
+    title: "Shower",
     width: 72,
     height: 96,
     lean: 0,
-    sky: "#f3c98b",
-    ground: "#b4703f",
-    light: "#fff2d8",
-    lightAt: "68% 34%",
+    src: `${base}/shower.webp`,
   },
   {
-    id: "harbour",
-    title: "Harbour",
+    id: "carp",
+    title: "Carp",
     width: 66,
     height: 88,
     lean: -1.5,
-    sky: "#9fc4d8",
-    ground: "#2f4a5c",
-    light: "#eef6fa",
-    lightAt: "30% 30%",
+    src: `${base}/carp.webp`,
   },
   {
-    id: "pine",
-    title: "Pine",
+    id: "crane",
+    title: "Crane",
     width: 74,
     height: 102,
     lean: 0,
-    sky: "#cfd9c4",
-    ground: "#3b4b36",
-    light: "#f4f7ee",
-    lightAt: "52% 26%",
+    src: `${base}/crane.webp`,
   },
   {
-    id: "kiln",
-    title: "Kiln",
+    id: "cypress",
+    title: "Cypress",
     width: 64,
     height: 86,
     lean: 1,
-    sky: "#e8b6a4",
-    ground: "#7d3b34",
-    light: "#fde9df",
-    lightAt: "40% 38%",
+    src: `${base}/cypress.webp`,
   },
   {
-    id: "slate",
-    title: "Slate",
+    id: "moon",
+    title: "Moon",
     width: 70,
     height: 94,
     lean: 0,
-    sky: "#c6c6cc",
-    ground: "#43434c",
-    light: "#f0f0f4",
-    lightAt: "64% 28%",
+    src: `${base}/moon.webp`,
   },
   {
-    id: "meadow",
-    title: "Meadow",
+    id: "snow",
+    title: "Snow",
     width: 68,
     height: 90,
     lean: -1,
-    sky: "#dbe3ac",
-    ground: "#6c7a38",
-    light: "#f7fae6",
-    lightAt: "36% 32%",
+    src: `${base}/snow.webp`,
   },
 ];
+
+const HOSTED = "https://uitopia.vercel.app/images/shelf-drop";
+
+export const PRINTS: Print[] = printsAt(HOSTED);
 
 /** the default gap between prints, in stage pixels */
 export const GAP = 18;

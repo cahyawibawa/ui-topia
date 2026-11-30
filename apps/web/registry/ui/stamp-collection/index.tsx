@@ -1,7 +1,7 @@
 "use client";
 
 import { useMotionValue, useReducedMotion, useSpring } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import {
   HOLD,
@@ -32,23 +32,40 @@ import { Stamp, type StampDef } from "./stamp";
  * are the print, not a language, since nothing here loads a CJK face and a
  * missing glyph is worse than an English word.
  */
-const STAMPS: StampDef[] = [
-  { id: "sun", title: "Rising sun", value: "84", kind: "sun", ink: "#23201c" },
+const stampsAt = (base: string): StampDef[] => [
+  {
+    id: "sun",
+    title: "Rising sun",
+    value: "84",
+    kind: "sun",
+    src: `${base}/sun.webp`,
+    ink: "#1a1814",
+  },
   {
     id: "wave",
     title: "Wave crest",
     value: "63",
     kind: "wave",
-    ink: "#efe7d7",
+    src: `${base}/wave.webp`,
+    ink: "#23201c",
   },
   {
     id: "kiku",
     title: "Chrysanthemum",
     value: "94",
     kind: "chrysanthemum",
-    ink: "#efe7d7",
+    src: `${base}/kiku.webp`,
+    ink: "#f4eee0",
   },
 ];
+
+/**
+ * Where the three pictures are hosted. They are woodblock prints and a dyed
+ * panel from the Metropolitan Museum of Art's Open Access collection (CC0):
+ * Hokusai's "South Wind, Clear Sky" (Met 55736) and "Under the Wave off
+ * Kanagawa" (Met 39799), and a chrysanthemum panel by Kuang Xü (Met 63623).
+ */
+const HOSTED = "https://uitopia.vercel.app/images/stamp-collection";
 
 /**
  * A stamp travelling between poses: across the stage, and growing into focus.
@@ -86,9 +103,15 @@ const INSTANT = { duration: 0 } as const;
 
 export interface StampCollectionProps {
   className?: string;
+  /** a folder holding `sun.webp`, `wave.webp` and `kiku.webp`, 3:4 portraits */
+  imageBase?: string;
 }
 
-export default function StampCollection({ className }: StampCollectionProps) {
+export default function StampCollection({
+  className,
+  imageBase = HOSTED,
+}: StampCollectionProps) {
+  const stamps = useMemo(() => stampsAt(imageBase), [imageBase]);
   const [phase, setPhase] = useState<Phase>({ kind: "fan", lead: null });
   const [stage, setStage] = useState({ width: 0, height: 0 });
 
@@ -321,7 +344,7 @@ export default function StampCollection({ className }: StampCollectionProps) {
       />
 
       {stage.width > 0 &&
-        STAMPS.map((stamp, index) => (
+        stamps.map((stamp, index) => (
           <Stamp
             key={stamp.id}
             stamp={stamp}
@@ -329,7 +352,7 @@ export default function StampCollection({ className }: StampCollectionProps) {
             transition={reduce ? INSTANT : SETTLE}
             parallax={{ x: driftX, y: driftY }}
             tilt={{ x: tiltX, y: tiltY }}
-            pose={pose({ index, count: STAMPS.length, phase, stage })}
+            pose={pose({ index, count: stamps.length, phase, stage })}
             /*
              * The lift belongs to the fan and nowhere else. A stamp that is
              * selected has nowhere to rise to, and one still gathering is in
