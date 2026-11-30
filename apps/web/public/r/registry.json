@@ -4145,6 +4145,32 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "photo-stack",
+      "type": "registry:ui",
+      "title": "Photo Stack",
+      "description": "A pile of photos: drag the top one aside to send it to the back, or press any photo to open it as a carousel.",
+      "dependencies": ["lucide-react", "motion", "react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/photo-stack/index.tsx",
+          "path": "registry/ui/photo-stack/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/photo-stack/photos.ts",
+          "path": "registry/ui/photo-stack/photos.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/photo-stack/stack.ts",
+          "path": "registry/ui/photo-stack/stack.ts"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "shelf-drop",
       "type": "registry:ui",
       "title": "Shelf Drop",

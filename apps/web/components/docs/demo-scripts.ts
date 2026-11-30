@@ -142,3 +142,34 @@ export const forecastListScript: DemoScript = async (d) => {
   d.say("");
   await d.sleep(400);
 };
+
+export const photoStackScript: DemoScript = async (d) => {
+  // the pile's front card is the one the keyboard can reach
+  const top = () => d.find('button[aria-label^="Open"][tabindex="0"]');
+
+  await d.sleep(600);
+  d.say("Drag the top photo aside");
+  await d.drag(top(), [0.5, 0.5], [190, 16], 150);
+  await d.sleep(1500);
+  d.say("It goes to the back of the pile");
+  await d.sleep(900);
+  d.say("Either side works");
+  await d.drag(top(), [0.5, 0.5], [-190, 16], 150);
+  await d.sleep(1600);
+  d.say("Press any photo to open it");
+  await d.hover(top(), 700);
+  await d.sleep(400);
+  await d.click();
+  await d.sleep(1800);
+  d.say("Arrows walk the carousel");
+  d.key("ArrowRight");
+  await d.sleep(1100);
+  d.key("ArrowRight");
+  await d.sleep(1100);
+  d.say("Esc puts the pile back");
+  await d.sleep(700);
+  d.key("Escape");
+  await d.sleep(1800);
+  d.say("");
+  await d.sleep(400);
+};
