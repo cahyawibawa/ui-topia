@@ -408,7 +408,8 @@ export function DemoPlayer({
           />
 
           {stage && (
-            // film-subtitle style: centred near the foot of the stage, each line
+            // film-subtitle style: centred near the foot of the stage, or near its top
+            // with `captionAt="top"`, each line
             // its own dark band. The text stays while the line fades out, so it
             // never empties before it has gone.
             <div
