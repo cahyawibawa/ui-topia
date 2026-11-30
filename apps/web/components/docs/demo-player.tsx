@@ -176,7 +176,10 @@ export function DemoPlayer({
         cursor.current.style.transform = `translate(${x - hx}px, ${y - hy}px)`;
       }
       if (ring.current) {
-        ring.current.style.transform = `translate(${x}px, ${y}px)`;
+        // `translate`, not `transform`: the pop-in uses `scale`, which applies
+        // after `translate` and before `transform`, so a `transform` offset would
+        // be shrunk with it and the ring would land short of the cursor
+        ring.current.style.translate = `${x}px ${y}px`;
       }
     };
 

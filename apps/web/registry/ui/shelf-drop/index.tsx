@@ -514,15 +514,25 @@ function Picture({ print }: { print: Print }) {
     >
       <span
         className="relative block size-full overflow-hidden rounded-[3px]"
-        style={{
-          background: `radial-gradient(58% 44% at ${print.lightAt}, ${print.light} 0%, transparent 62%), linear-gradient(180deg, ${print.sky} 0%, ${print.sky} 54%, ${print.ground} 54%, ${print.ground} 100%)`,
-        }}
+        style={
+          print.src
+            ? {
+                backgroundImage: `url(${print.src})`,
+                backgroundPosition: "center",
+                backgroundSize: "cover",
+              }
+            : {
+                background: `radial-gradient(58% 44% at ${print.lightAt}, ${print.light} 0%, transparent 62%), linear-gradient(180deg, ${print.sky} 0%, ${print.sky} 54%, ${print.ground} 54%, ${print.ground} 100%)`,
+              }
+        }
       >
         {/* the horizon, which is the one line that makes the two bands a place */}
-        <span
-          className="absolute inset-x-0 top-[54%] h-px"
-          style={{ background: "rgb(0 0 0 / 0.16)" }}
-        />
+        {!print.src && (
+          <span
+            className="absolute inset-x-0 top-[54%] h-px"
+            style={{ background: "rgb(0 0 0 / 0.16)" }}
+          />
+        )}
         {/* the sheen on the paper, so a print reads as a surface catching light */}
         <span
           className="absolute inset-0"
