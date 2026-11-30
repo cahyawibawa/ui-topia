@@ -83,7 +83,11 @@ function polar(a: number, radius: number): string {
  * the control from the chord, so a control at `2 (radius + bulge) - chord`
  * puts the crest exactly `bulge` proud of the circle.
  */
-function scalloped(count: number, radius: number, bulge: number): string {
+export function scalloped(
+  count: number,
+  radius: number,
+  bulge: number,
+): string {
   const step = (Math.PI * 2) / count;
   const chord = radius * Math.cos(step / 2);
   const control = 2 * (radius + bulge) - chord;
@@ -97,7 +101,7 @@ function scalloped(count: number, radius: number, bulge: number): string {
 }
 
 /** an n-pointed star, first point up */
-function star(points: number, outer: number, inner: number): string {
+export function star(points: number, outer: number, inner: number): string {
   const step = Math.PI / points;
   let d = "";
 
@@ -108,10 +112,10 @@ function star(points: number, outer: number, inner: number): string {
   return `${d} Z`;
 }
 
-const SQUIRCLE =
+export const SQUIRCLE =
   "M -26 -42 H 26 A 16 16 0 0 1 42 -26 V 26 A 16 16 0 0 1 26 42 H -26 A 16 16 0 0 1 -42 26 V -26 A 16 16 0 0 1 -26 -42 Z";
 
-const DISC = "M 0 -44 A 44 44 0 1 1 0 44 A 44 44 0 1 1 0 -44 Z";
+export const DISC = "M 0 -44 A 44 44 0 1 1 0 44 A 44 44 0 1 1 0 -44 Z";
 
 /** pointy top, which is the one a hexagon sticker is cut to */
 const HEX = "M 0 -46 L 39.84 -23 L 39.84 23 L 0 46 L -39.84 23 L -39.84 -23 Z";
@@ -122,7 +126,8 @@ const BUBBLE =
 const ROSETTE = scalloped(12, 39, 4);
 
 /**
- * Where the five lie at rest.
+ * Where the five lie at rest. This is the original icon set; `streetwear.tsx`
+ * holds the default one.
  *
  * Placed by hand rather than scattered by a generator. A scatter has to be
  * rejected and re-rolled until nothing overlaps and nothing lines up, which is
@@ -130,7 +135,7 @@ const ROSETTE = scalloped(12, 39, 4);
  * whether it was chosen or not. These are held apart by more than their own
  * widths, none of the angles repeats, and no three of them sit on a line.
  */
-export const STICKERS: StickerDef[] = [
+export const ICONS: StickerDef[] = [
   {
     id: "bolt",
     label: "Lightning sticker",
