@@ -38,7 +38,7 @@ function Chem({ f, className }: { f: Formula; className?: string }) {
 }
 
 /** ten segments, full up to the low end and half through the high end */
-function Mohs({ range: [lo, hi] }: { range: Specimen["mohs"] }) {
+function Menace({ range: [lo, hi] }: { range: Specimen["menace"] }) {
   return (
     <span className="flex gap-[3px]">
       {Array.from({ length: 10 }, (_, k) => k + 1).map((k) => (
@@ -151,26 +151,26 @@ export const Card = memo(function Card({
           <span className="flex justify-between font-mono text-[10px] text-muted-foreground tracking-[0.04em]">
             <span>Menace</span>
             <span className="font-medium text-foreground">
-              {s.mohs[0] === s.mohs[1]
-                ? s.mohs[0]
-                : `${s.mohs[0]}–${s.mohs[1]}`}
+              {s.menace[0] === s.menace[1]
+                ? s.menace[0]
+                : `${s.menace[0]}–${s.menace[1]}`}
             </span>
           </span>
-          <Mohs range={s.mohs} />
+          <Menace range={s.menace} />
         </span>
         <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-[14px] gap-y-[7px] border-border border-t pt-[12px] text-[12px]">
           <dt className="text-muted-foreground">Origin</dt>
-          <dd className="m-0 text-right font-medium normal-case">{s.system}</dd>
+          <dd className="m-0 text-right font-medium normal-case">{s.origin}</dd>
           <dt className="text-muted-foreground">Material</dt>
-          <dd className="m-0 text-right font-medium normal-case">{s.luster}</dd>
+          <dd className="m-0 text-right font-medium normal-case">
+            {s.material}
+          </dd>
           <dt className="text-muted-foreground">Weight</dt>
           <dd className="m-0 text-right font-medium font-mono normal-case">
-            {s.sg}
+            {s.weight}
           </dd>
           <dt className="text-muted-foreground">Bearer</dt>
-          <dd className="m-0 text-right font-medium normal-case">
-            {s.locality}
-          </dd>
+          <dd className="m-0 text-right font-medium normal-case">{s.bearer}</dd>
         </dl>
         {/* the relic's surface, close up, since the back is where it is studied */}
         <span

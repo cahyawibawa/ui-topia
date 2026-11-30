@@ -22,15 +22,15 @@ export interface Specimen {
   /** the line under the name: a list of parts, where a one-item tuple is a subscript */
   formula: Formula;
   /** the low and high ends of its menace, out of ten */
-  mohs: readonly [number, number];
+  menace: readonly [number, number];
   /** where it was made */
-  system: string;
+  origin: string;
   /** what it is made of */
-  luster: string;
+  material: string;
   /** how heavy it is, with its unit */
-  sg: string;
+  weight: string;
   /** who carries it */
-  locality: string;
+  bearer: string;
   /** the relic's own colour, for the swatch on the back of its card */
   hue: string;
   note: string;
@@ -51,11 +51,11 @@ export const specimensAt = (base: string = HOSTED): readonly Specimen[] => [
     src: `${base}/berserker-helm.webp`,
     texture: `${base}/berserker-helm-texture.webp`,
     formula: ["Armor of the Berserker"],
-    mohs: [8, 9],
-    system: "Hill of Swords",
-    luster: "Cursed iron",
-    sg: "11 kg",
-    locality: "Guts",
+    menace: [8, 9],
+    origin: "Hill of Swords",
+    material: "Cursed iron",
+    weight: "11 kg",
+    bearer: "Guts",
     hue: "#c2261b",
     note: "A wolf-faced helm that feeds on its wearer. It dulls pain and fear, and leaves only the rage.",
   },
@@ -65,11 +65,11 @@ export const specimensAt = (base: string = HOSTED): readonly Specimen[] => [
     src: `${base}/dragon-slayer.webp`,
     texture: `${base}/dragon-slayer-texture.webp`,
     formula: ["Too big to be called a sword"],
-    mohs: [9, 10],
-    system: "Godot's forge",
-    luster: "Raw iron",
-    sg: "200 kg",
-    locality: "Guts",
+    menace: [9, 10],
+    origin: "Godot's forge",
+    material: "Raw iron",
+    weight: "200 kg",
+    bearer: "Guts",
     hue: "#6f6a66",
     note: "A slab of iron more than a sword. It is not for cutting, but for crushing what it hits.",
   },
@@ -79,11 +79,11 @@ export const specimensAt = (base: string = HOSTED): readonly Specimen[] => [
     src: `${base}/crimson-behelit.webp`,
     texture: `${base}/crimson-behelit-texture.webp`,
     formula: ["Egg of the King"],
-    mohs: [10, 10],
-    system: "Unknown",
-    luster: "Blood stone",
-    sg: "0.3 kg",
-    locality: "Griffith",
+    menace: [10, 10],
+    origin: "Unknown",
+    material: "Blood stone",
+    weight: "0.3 kg",
+    bearer: "Griffith",
     hue: "#a3121a",
     note: "Its face is never quite in line. Bled upon at the hour of eclipse, it opens a door to the Godhand.",
   },
@@ -93,11 +93,11 @@ export const specimensAt = (base: string = HOSTED): readonly Specimen[] => [
     src: `${base}/falcon-mask.webp`,
     texture: `${base}/falcon-mask-texture.webp`,
     formula: ["Falcon of Light"],
-    mohs: [7, 8],
-    system: "Band of the Hawk",
-    luster: "White lacquer",
-    sg: "2 kg",
-    locality: "Griffith",
+    menace: [7, 8],
+    origin: "Band of the Hawk",
+    material: "White lacquer",
+    weight: "2 kg",
+    bearer: "Griffith",
     hue: "#e2ded6",
     note: "A beaked white mask with feathers swept back like blades. It hides the face of a man who meant to be a king.",
   },
@@ -107,11 +107,11 @@ export const specimensAt = (base: string = HOSTED): readonly Specimen[] => [
     src: `${base}/brand-of-sacrifice.webp`,
     texture: `${base}/brand-of-sacrifice-texture.webp`,
     formula: ["Mark of the damned"],
-    mohs: [6, 8],
-    system: "The Godhand",
-    luster: "Obsidian ink",
-    sg: "Weightless",
-    locality: "The Branded",
+    menace: [6, 8],
+    origin: "The Godhand",
+    material: "Obsidian ink",
+    weight: "Weightless",
+    bearer: "The Branded",
     hue: "#e8210f",
     note: "A glowing sigil burned into the skin. It bleeds at dusk and calls every spirit to the one it marks.",
   },

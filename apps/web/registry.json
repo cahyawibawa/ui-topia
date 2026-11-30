@@ -4177,8 +4177,7 @@
       "description": "A fan of dark-fantasy relic cards: drag, scroll sideways or use the arrows to browse, and press the card in front to lift it out and turn it over to its data sheet.",
       "dependencies": ["lucide-react", "motion", "react"],
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/utils.json",
-        "https://uitopia.vercel.app/r/tooltip.json"
+        "https://uitopia.vercel.app/r/utils.json"
       ],
       "files": [
         {

@@ -10,12 +10,6 @@ import { useReducedMotion } from "motion/react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import {
-  Tooltip,
-  TooltipPopup,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/registry/ui/tooltip";
 import { CARD, Card } from "./card";
 import { formulaText, pad, type Specimen, specimensAt } from "./specimens";
 
@@ -68,6 +62,7 @@ export default function SpecimenStack({
   specimens = DEFAULT_SPECIMENS,
   ...props
 }: SpecimenStackProps) {
+  if (specimens.length === 0) return null;
   // a new set of specimens starts a new fan, so nothing carries over from the last
   return (
     <Fan
@@ -353,7 +348,7 @@ function Fan({
       l.flipT = 180;
       setSel(i);
       setSaid(
-        `${s.name}. ${formulaText(s.formula)}. Menace ${s.mohs.join(" to ")} out of ten. Origin ${s.system}, ${s.luster.toLowerCase()}, weighing ${s.sg}, carried by ${s.locality}. ${s.note}`,
+        `${s.name}. ${formulaText(s.formula)}. Menace ${s.menace.join(" to ")} out of ten. Origin ${s.origin}, ${s.material.toLowerCase()}, weighing ${s.weight}, carried by ${s.bearer}. ${s.note}`,
       );
       kick();
     },
@@ -438,6 +433,13 @@ function Fan({
       if (!r || (!l.pointer.inside && !r.contains(document.activeElement)))
         return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const a = document.activeElement;
+      if (
+        a instanceof HTMLElement &&
+        !r.contains(a) &&
+        (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))
+      )
+        return;
       const onNav =
         document.activeElement instanceof HTMLElement &&
         document.activeElement.dataset.nav !== undefined;
@@ -644,55 +646,41 @@ function Fan({
           </button>
         ))}
 
-        <TooltipProvider delay={200}>
-          <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-3.5">
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    data-nav=""
-                    aria-label="Previous card"
-                    aria-disabled={active === 0}
-                    onClick={() => go(live.current.target - 1)}
-                    className={NAV}
-                  />
-                }
-              >
-                <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
-              </TooltipTrigger>
-              <TooltipPopup side="top">Previous (←)</TooltipPopup>
-            </Tooltip>
-            <div
-              aria-hidden="true"
-              className="flex min-w-36 flex-col items-center gap-0.5 overflow-hidden text-center"
-            >
-              <span ref={nameEl} className="text-foreground text-sm">
-                {s?.name}
-              </span>
-              <span className="font-mono text-muted-foreground text-xs tabular-nums">
-                {pad(active + 1)} / {pad(N)}
-              </span>
-            </div>
-            <Tooltip>
-              <TooltipTrigger
-                render={
-                  <button
-                    type="button"
-                    data-nav=""
-                    aria-label="Next card"
-                    aria-disabled={active === N - 1}
-                    onClick={() => go(live.current.target + 1)}
-                    className={NAV}
-                  />
-                }
-              >
-                <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
-              </TooltipTrigger>
-              <TooltipPopup side="top">Next (→)</TooltipPopup>
-            </Tooltip>
+        <div className="absolute inset-x-0 bottom-5 flex items-center justify-center gap-3.5">
+          <button
+            type="button"
+            data-nav=""
+            aria-label="Previous card"
+            aria-disabled={active === 0}
+            title="Previous (←)"
+            onClick={() => go(live.current.target - 1)}
+            className={NAV}
+          >
+            <ChevronLeft aria-hidden="true" className="size-4 shrink-0" />
+          </button>
+          <div
+            aria-hidden="true"
+            className="flex min-w-36 flex-col items-center gap-0.5 overflow-hidden text-center"
+          >
+            <span ref={nameEl} className="text-foreground text-sm">
+              {s?.name}
+            </span>
+            <span className="font-mono text-muted-foreground text-xs tabular-nums">
+              {pad(active + 1)} / {pad(N)}
+            </span>
           </div>
-        </TooltipProvider>
+          <button
+            type="button"
+            data-nav=""
+            aria-label="Next card"
+            aria-disabled={active === N - 1}
+            title="Next (→)"
+            onClick={() => go(live.current.target + 1)}
+            className={NAV}
+          >
+            <ChevronRight aria-hidden="true" className="size-4 shrink-0" />
+          </button>
+        </div>
 
         <span aria-live="polite" className="sr-only">
           {said}

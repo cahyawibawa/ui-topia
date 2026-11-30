@@ -283,6 +283,12 @@ export const specimenStackScript: DemoScript = async (d) => {
   // the card in front is the one the keyboard can reach
   const front = () => d.find('button[data-card][tabindex="0"]');
   const nav = (label: string) => d.find(`button[aria-label="${label}"]`);
+  // a press on a card: the stage hears the pointer, so a synthetic click on top would press it twice
+  const tap = async () => {
+    d.down();
+    await d.sleep(150);
+    d.up();
+  };
   const stage = () => front().parentElement?.getBoundingClientRect();
 
   await d.sleep(1400);
@@ -299,7 +305,7 @@ export const specimenStackScript: DemoScript = async (d) => {
   await d.sleep(1300);
   await d.drag(front(), [0.5, 0.5], [-140, 0], 150);
   await d.sleep(1300);
-  d.say("A flick carries on");
+  d.say("Let go and it settles on a card");
   await d.drag(front(), [0.5, 0.5], [180, 0], 0);
   await d.sleep(1500);
   d.say("The arrows and keys step one card");
@@ -312,12 +318,12 @@ export const specimenStackScript: DemoScript = async (d) => {
   d.say("Press the front card to inspect it");
   await d.hover(front(), 700);
   await d.sleep(350);
-  await d.click();
+  await tap();
   await d.sleep(1700);
   d.say("Its data sheet is on the back");
   await d.sleep(1700);
   d.say("Press again to turn it back");
-  await d.click();
+  await tap();
   await d.sleep(1600);
   d.say("Esc puts it back in the fan");
   d.key("Escape");
