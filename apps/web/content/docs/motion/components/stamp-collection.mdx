@@ -64,4 +64,12 @@ import StampCollection from "@/components/ui/stamp-collection";
 <StampCollection />;
 ```
 
-The collection draws its own stage, a dark 3:2 table that fills the width of its container, and every pose is worked out from its size. Pass `className` to change the stage. The stamps are the `STAMPS` array in `index.tsx`, the prints are in `motifs.tsx`, and the geometry and timings are in `poses.ts`. The prints keep their own palette, since a postage stamp's colours are the object.
+The collection draws its own stage, a 3:2 table that follows the theme and fills the width of its container, and every pose is worked out from its size. Pass `className` to change the stage, and `imageBase` to point at your own folder of three 3:4 pictures named `sun.webp`, `wave.webp` and `kiku.webp`. The stamps are `stampsAt` in `index.tsx`, the geometry and timings are in `poses.ts`, and a stamp with no `src` falls back to the drawn prints in `motifs.tsx`. The prints keep their own palette, since a postage stamp's colours are the object.
+
+## Pictures
+
+The three stamps carry public-domain works from the Metropolitan Museum of Art's [Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) collection, released under CC0. Each is cropped to 3:4 and lightly graded, and they are hosted on this site, so the component adds no image weight to your bundle. Pass `imageBase` for anything you ship.
+
+- **Rising sun**: Katsushika Hokusai, [South Wind, Clear Sky](https://www.metmuseum.org/art/collection/search/55736), ca. 1830-32
+- **Wave crest**: Katsushika Hokusai, [Under the Wave off Kanagawa](https://www.metmuseum.org/art/collection/search/39799), ca. 1830-32
+- **Chrysanthemum**: Kuang Xü, [Chrysanthemum](https://www.metmuseum.org/art/collection/search/63623), printed 1922

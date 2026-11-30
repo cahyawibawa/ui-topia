@@ -31,6 +31,11 @@ export interface StampDef {
   /** the denomination, top right */
   value: string;
   kind: MotifKind;
+  /**
+   * A picture for the window, in place of the drawn motif. It is shown to fill the
+   * window and its bleed, so a portrait 3:4 works best.
+   */
+  src?: string;
   /** type colour, which depends on what the print's field is */
   ink: string;
 }
@@ -179,14 +184,23 @@ export function Stamp({
              */}
             <motion.g style={{ x: parallax.x, y: parallax.y }}>
               <g transform={`translate(${FIELD.x} ${FIELD.y})`}>
-                <Motif kind={stamp.kind} id={waveId} />
+                {stamp.src ? (
+                  <image
+                    href={stamp.src}
+                    width={FIELD.width}
+                    height={FIELD.height}
+                    preserveAspectRatio="xMidYMid slice"
+                  />
+                ) : (
+                  <Motif kind={stamp.kind} id={waveId} />
+                )}
               </g>
             </motion.g>
           </g>
         </g>
       </>
     ),
-    [stamp.kind, perfId, windowId, waveId, parallax.x, parallax.y],
+    [stamp.kind, stamp.src, perfId, windowId, waveId, parallax.x, parallax.y],
   );
 
   return (
