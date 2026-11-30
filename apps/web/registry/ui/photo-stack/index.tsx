@@ -16,7 +16,14 @@ import {
   useReducedMotion,
   type ValueAnimationTransition,
 } from "motion/react";
-import { useCallback, useEffect, useId, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "@/lib/utils";
 import { DEFAULT_ASPECT, PHOTOS, type Photo } from "./photos";
 import {
@@ -84,6 +91,8 @@ const TWIST = 0.05;
 const THROW_SHARE = 0.3;
 /** how far a swipe has to go, as a share of the open photo, to turn a page */
 const PAGE_SHARE = 0.2;
+/** a flick only counts if the last move was this recent, in ms */
+const FLICK_WINDOW = 100;
 /** a flick faster than this, in pixels a second, counts however short */
 const FLICK = 500;
 
@@ -107,6 +116,8 @@ interface Values {
 
 interface Gesture {
   id: number;
+  /** the pointer that started it, so a second finger cannot end it */
+  pointerId: number;
   mode: "stack" | "carousel";
   startX: number;
   startY: number;
@@ -164,12 +175,12 @@ export default function PhotoStack({
   /* a different set of photos is a different pile, and every card's state
      belongs to the old one. Compared by contents, so an inline array literal
      does not reset the pile on every render */
-  const identity = photos.map((photo) => photo.id).join("\u0000");
+  const identity = JSON.stringify(photos.map((photo) => photo.id));
   return (
     <PhotoStackInner
       key={identity}
       photos={photos}
-      aspect={aspect > 0 ? aspect : DEFAULT_ASPECT}
+      aspect={Number.isFinite(aspect) && aspect > 0 ? aspect : DEFAULT_ASPECT}
       hint={hint}
       className={className}
     />
@@ -220,7 +231,12 @@ function PhotoStackInner({
   const leaveFrame = useRef(0);
   const swapTimer = useRef(0);
 
-  const size = stage ? sizes(stage.w, stage.h, aspect) : null;
+  /* memoised, so a parent re-render is not a new size and cannot interrupt
+     a drag with a settle */
+  const size = useMemo(
+    () => (stage ? sizes(stage.w, stage.h, aspect) : null),
+    [stage, aspect],
+  );
 
   useEffect(() => {
     orderRef.current = order;
@@ -329,7 +345,10 @@ function PhotoStackInner({
     (dir: 1 | -1) => {
       const s = sizeRef.current;
       const id = orderRef.current[0];
-      if (!s || id === undefined || count < 2) return;
+      /* one throw at a time: a second would overwrite the first in flight */
+      if (!s || id === undefined || count < 2 || leavingRef.current !== null) {
+        return;
+      }
       const next = orderRef.current[1];
       const keyboard = byKeyboard();
       setOrder(toBack(orderRef.current, id));
@@ -448,12 +467,18 @@ function PhotoStackInner({
       const s = sizeRef.current;
       if (!g?.live || !s) return;
 
+      /* a flick that has been held still is not a flick */
+      if (performance.now() - g.lastT > FLICK_WINDOW) g.velocity = 0;
       const dir: 1 | -1 = (g.dx || g.velocity) > 0 ? 1 : -1;
       const flung =
         Math.abs(g.velocity) > FLICK && Math.sign(g.velocity) === dir;
 
       if (g.mode === "stack") {
-        if (commit && (Math.abs(g.dx) > s.cardW * THROW_SHARE || flung)) {
+        if (
+          commit &&
+          count > 1 &&
+          (Math.abs(g.dx) > s.cardW * THROW_SHARE || flung)
+        ) {
           throwBack(dir);
           return;
         }
@@ -477,7 +502,7 @@ function PhotoStackInner({
     const onMove = (event: PointerEvent) => {
       const g = gestureRef.current;
       const s = sizeRef.current;
-      if (!g || !s) return;
+      if (!g || !s || event.pointerId !== g.pointerId) return;
       if (event.buttons === 0) {
         end(false);
         return;
@@ -528,8 +553,16 @@ function PhotoStackInner({
       }
     };
 
-    const onUp = () => end(true);
-    const onCancel = () => end(false);
+    const onUp = (event: PointerEvent) => {
+      if (event.pointerId === gestureRef.current?.pointerId) end(true);
+    };
+    const onCancel = (event: Event) => {
+      const g = gestureRef.current;
+      if (event instanceof PointerEvent && event.pointerId !== g?.pointerId) {
+        return;
+      }
+      end(false);
+    };
 
     window.addEventListener("pointermove", onMove);
     window.addEventListener("pointerup", onUp);
@@ -558,6 +591,7 @@ function PhotoStackInner({
     }
     gestureRef.current = {
       id: i,
+      pointerId: event.pointerId,
       mode: opened === null ? "stack" : "carousel",
       startX: event.clientX,
       startY: event.clientY,
@@ -571,7 +605,7 @@ function PhotoStackInner({
 
   const click = (i: number, event: React.MouseEvent) => {
     /* a drag ends in a click on the card it started on */
-    if (draggedRef.current) {
+    if (draggedRef.current && event.detail !== 0) {
       draggedRef.current = false;
       return;
     }

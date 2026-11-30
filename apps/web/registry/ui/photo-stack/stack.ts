@@ -35,6 +35,9 @@ export interface Size {
 /** room kept above and below the open photo for the controls and the caption */
 const CHROME = 112;
 
+/** how much of a neighbour shows past the open photo at the stage's edge */
+const PEEK = 40;
+
 /** the tallest an open photo gets, however big the stage is */
 export const MAX_OPEN = 360;
 
@@ -45,9 +48,10 @@ export const MAX_OPEN = 360;
  * visible step up in size rather than a nudge. `aspect` is width over height.
  */
 export function sizes(stageW: number, stageH: number, aspect: number): Size {
+  const gap = Math.max(16, stageW * 0.04);
   const bigH = Math.max(
     0,
-    Math.min(stageH - CHROME, (stageW - CHROME) / aspect, MAX_OPEN),
+    Math.min(stageH - CHROME, (stageW - 2 * (gap + PEEK)) / aspect, MAX_OPEN),
   );
   const cardH = bigH * 0.6;
   return {
@@ -55,7 +59,7 @@ export function sizes(stageW: number, stageH: number, aspect: number): Size {
     bigH,
     cardW: cardH * aspect,
     cardH,
-    gap: Math.max(16, stageW * 0.04),
+    gap,
   };
 }
 
@@ -76,12 +80,18 @@ const SHIFT_Y = [0, -0.035, -0.05, -0.065, -0.075] as const;
 export const SPREAD = 1.45;
 
 export function stackPose(depth: number, size: Size, spread: boolean): Pose {
-  const d = Math.max(0, Math.min(depth, TILT.length - 1));
+  const d = Math.max(0, depth);
+  /* past the presets the leans and shifts cycle through the cards behind the
+     front one, while each step further back still climbs a little higher, so
+     no two cards sit in the same place */
+  const last = TILT.length - 1;
+  const p = d <= last ? d : 1 + ((d - 1) % last);
   const fan = spread && d > 0 ? SPREAD : 1;
+  const climb = d <= last ? 0 : (d - last) * 0.012;
   return {
-    cx: (SHIFT_X[d] ?? 0) * size.cardW * fan,
-    cy: (SHIFT_Y[d] ?? 0) * size.cardH + size.cardH * 0.04,
-    rotate: (TILT[d] ?? 0) * fan,
+    cx: (SHIFT_X[p] ?? 0) * size.cardW * fan,
+    cy: ((SHIFT_Y[p] ?? 0) - climb) * size.cardH + size.cardH * 0.04,
+    rotate: (TILT[p] ?? 0) * fan,
     width: size.cardW,
     height: size.cardH,
     opacity: 1,
