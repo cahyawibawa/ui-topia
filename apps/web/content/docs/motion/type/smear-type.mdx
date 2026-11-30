@@ -8,7 +8,7 @@ maker: arlan
 
 <SmearTypeDemo />
 
-Two lines of heavy capitals sit on a saturated ground. A soft cloud in the ground's own colour uncovers them, its edge glowing a hotter hue. Where the type is half hidden it smears sideways, then slides the last few pixels into place, while pale ribbons churn through the ground and blobs of ink streak across.
+Two lines of heavy capitals sit on a near-black ground. A soft cloud in the ground's own colour uncovers them, its edge glowing a hotter hue. Where the type is half hidden it smears sideways, then slides the last few pixels into place, while grey ribbons churn through the ground and blobs of ink streak across.
 
 ## How it works
 
@@ -65,7 +65,7 @@ Then copy `layers.webp` and `ink.webp` into `public/smear-type/`. They are the t
 import SmearType from "@/components/ui/smear-type";
 
 <div className="aspect-square">
-  <SmearType lines={["DESIGN THAT", "MOVES YOU"]} />
+  <SmearType lines={["RUNNING", "CULT MEMBER"]} />
 </div>;
 ```
 
@@ -73,8 +73,8 @@ The effect fills its box and is drawn for a 1:1 scene, so the box should keep th
 
 | Prop | Default | What it changes |
 |-|-|-|
-| `lines` | `["DESIGN THAT", "MOVES YOU"]` | The two lines. |
-| `colours` | blue ground, cyan rim | `ground`, `ribbon`, `rim`, `type` and `ink`. The rim reads best as a hotter shift of the ground. |
+| `lines` | `["RUNNING", "CULT MEMBER"]` | The two lines. |
+| `colours` | near-black ground, grey ribbons, white type | `ground`, `ribbon`, `rim`, `type` and `ink`. The rim reads best as a hotter shift of the ground. |
 | `weight` | `500` | The weight the face is drawn at. |
 | `speed` | `1` | Playback rate of the 48-frame loop. |
 | `fontVar` | `--font-sans` | The CSS variable holding the font family. |

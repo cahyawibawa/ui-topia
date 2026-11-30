@@ -7,7 +7,7 @@ export const SCENE = 600;
 export const KEY_MS = 50;
 export const LOOP_KEYS = 48;
 
-export const DEFAULT_LINES = ["DESIGN THAT", "MOVES YOU"] as const;
+export const DEFAULT_LINES = ["RUNNING", "CULT MEMBER"] as const;
 export const CAP = 45;
 export const LINE_TOP = [250, 300] as const;
 export const WIDE = 410;
@@ -45,10 +45,10 @@ export const BLUR = [30, 8] as const;
 export const SOFT = 1.1;
 export const TAPS = 32;
 
-export const DEFAULT_GROUND = "#1d1cf0";
-export const DEFAULT_RIBBON = "#8d90ff";
-export const DEFAULT_RIM = "#19c3ff";
-export const DEFAULT_TYPE = "#080616";
+export const DEFAULT_GROUND = "#141415";
+export const DEFAULT_RIBBON = "#55565b";
+export const DEFAULT_RIM = "#d4d4d8";
+export const DEFAULT_TYPE = "#f5f5f5";
 export const DEFAULT_INK = "#000000";
 
 export const STILL_KEY = 37;
