@@ -46,6 +46,33 @@ const GESTURES = {
       await wait(3600);
     },
   },
+  "smear-type": {
+    path: "/docs/motion/type/smear-type",
+    target: '[data-preview-target="smear-type"]',
+    clip: { height: 280, width: 448 },
+    async perform() {
+      // a 48-frame loop of 2.4s: let two of them run
+      await wait(5000);
+    },
+  },
+  "shutter-type": {
+    path: "/docs/motion/type/shutter-type",
+    target: '[data-preview-target="shutter-type"]',
+    clip: { height: 378, width: 605 },
+    async perform() {
+      // a 2.72s loop: let two of them run
+      await wait(5600);
+    },
+  },
+  "roll-type": {
+    path: "/docs/motion/type/roll-type",
+    target: '[data-preview-target="roll-type"]',
+    clip: { height: 378, width: 605 },
+    async perform() {
+      // three phrases in a 6.24s loop: let it run once round
+      await wait(6800);
+    },
+  },
   "tear-calendar": {
     path: "/docs/motion/components/tear-calendar",
     target: '[data-preview-target="tear-calendar"]',
