@@ -92,14 +92,14 @@ export const shelfDropScript: DemoScript = async (d) => {
 
   await d.sleep(600);
   d.say("Press a print to knock it off");
-  await knock("Pine");
+  await knock("Crane");
   await d.sleep(1500);
   d.say("It falls in front or behind the shelf");
-  await knock("Dune");
+  await knock("Shower");
   await d.sleep(1500);
-  await knock("Slate");
+  await knock("Moon");
   await d.sleep(1500);
-  await knock("Kiln");
+  await knock("Cypress");
   await d.sleep(1600);
   d.say("Put them back sets them down again");
   await d.hover(byText(d, "Put them back"), 800);
