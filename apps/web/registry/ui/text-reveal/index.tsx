@@ -96,7 +96,7 @@ const Copy = memo(function Copy({
     >
       {layout.layout.map((words, l) => (
         <div
-          key={words.map((w) => w.text).join(" ")}
+          key={l}
           ref={(el) => {
             if (el) nodes.wraps[l] = el;
           }}

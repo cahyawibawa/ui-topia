@@ -28,7 +28,7 @@ The patterns, in order of how much machinery each one needs:
 - **The copy is split once.** Lines, words and characters are numbered in reading order, and React never touches the text a pattern rewrites. `reset` takes every style off again, so switching patterns cannot leave one pattern's styles on another's frame.
 - **Type is held still while it changes.** The copy is set with kerning and ligatures off, so splitting a word into characters moves nothing. Patterns that change a glyph or a weight hold every character at its resting width, measured in ems, so the line does not shiver.
 - **The dots are sampled from the real type.** `assemble` draws the copy's own letters onto an offscreen canvas where each character sits in the DOM, reads it back on a grid, and flies the points in from a cloud. The handover to the type is a crossfade between two drawings of the same glyphs.
-- **The noise is not random.** `decode` and the dots use an integer hash of the character and the frame, so a replay shows the same noise.
+- **The noise is not random.** `decode` hashes the character and the frame, and the dots hash their own index, so a replay shows the same noise.
 - **Reduced motion** swaps every pattern for one calm reveal: the lines come up together in place, on opacity alone. Nothing travels, blurs, flickers or changes weight, and the picker steps out of the way, leaving a replay button.
 
 The copy is read out once by assistive technology as plain text; the animated copy is hidden from it, since its letters are being rewritten.
@@ -75,7 +75,7 @@ import TextReveal from "@/components/ui/text-reveal";
 <TextReveal />;
 ```
 
-The component draws its own stage, a 3:2 card that follows the theme and fills the width of its container. The copy takes its size from the stage, so keep each line short enough to sit on one row.
+The component draws its own stage, an 8:5 card that follows the theme and fills the width of its container. The copy takes its size from the stage, so keep each line short enough to sit on one row.
 
 ```tsx
 <TextReveal

@@ -23,6 +23,17 @@ export interface Segment {
   hl?: boolean;
 }
 
+/** A word as its grapheme clusters, so a combining mark stays with its letter. */
+function graphemes(text: string): string[] {
+  if (typeof Intl !== "undefined" && "Segmenter" in Intl) {
+    return Array.from(
+      new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text),
+      (part) => part.segment,
+    );
+  }
+  return [...text];
+}
+
 /** the copy: lines of segments, the last of which is usually the emphasis */
 export type Lines = readonly (readonly Segment[])[];
 
@@ -65,7 +76,10 @@ export function buildLayout(lines: Lines): Layout {
         .filter(Boolean)
         .map((text) => {
           const first = char;
-          const letters = [...text].map((ch, i) => ({ ch, index: first + i }));
+          const letters = graphemes(text).map((ch, i) => ({
+            ch,
+            index: first + i,
+          }));
           const w: Word = {
             text,
             hl: segment.hl === true,

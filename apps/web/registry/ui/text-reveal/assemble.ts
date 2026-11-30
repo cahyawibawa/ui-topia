@@ -83,8 +83,7 @@ export function sample(
     // line box, which is CSS half leading
     const base = y + (r.height - (ascent + descent)) / 2 + ascent;
     ctx.fillStyle = meta.hl ? "#00ff00" : "#ff0000";
-    // the stylesheet's lowercase does not reach a canvas
-    ctx.fillText(meta.ch.toLowerCase(), x, base);
+    ctx.fillText(meta.ch, x, base);
     top = Math.min(top, y);
     bottom = Math.max(bottom, y + r.height);
     left = Math.min(left, x);
@@ -107,7 +106,7 @@ export function sample(
       const o = (py * w + px) * 4;
       const red = data[o] ?? 0;
       const green = data[o + 1] ?? 0;
-      if (red < 110 && green < 110) continue;
+      if ((data[o + 3] ?? 0) < 128 || (red < 110 && green < 110)) continue;
       xs.push(px);
       ys.push(py);
       tones.push(green > red ? 1 : 0);
