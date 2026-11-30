@@ -1,0 +1,108 @@
+---
+title: Specimen Stack
+description: A fan of dark-fantasy relic cards. Drag, scroll sideways or use the arrows to browse, and press the card in front to lift it out and turn it over to its data sheet.
+order: 11
+publishedAt: "2026-11-30"
+maker: sanyam
+new: true
+---
+
+<SpecimenStackDemo />
+
+Five relic cards fan out under a fixed centre. Drag sideways, throw the fan, scroll sideways on a trackpad, or use the arrows under it, and the cards slide past while the name below follows the one in front. That card leans toward the pointer, with a glare that follows it.
+
+Press the card in front and it lifts out of the fan and turns over to its data sheet: epithet, menace, origin, material, weight and who carries it. Press it again to turn it back. `Escape`, or a press anywhere else, puts it back in the fan.
+
+With the keyboard, `←` and `→` browse, `Home` and `End` jump to either end, `Enter` or `Space` inspects the card in front and turns it over, and `Escape` closes it. The keys belong to the demo while the pointer is over it or focus is inside it, and to the page everywhere else.
+
+## How it works
+
+- **One number places every card.** Each card's pose is a function of `pos`, the index under the centre, so a drag, a throw, a key and a press all move that one number and the fan follows it on a spring.
+- **Three springs carry the rest.** One for the lift, one for the turn, and one pointer tilt per card. A single frame loop writes a transform and five custom properties per card and stops once everything has settled, so nothing renders while the fan moves.
+- **A throw lands where its momentum would carry it.** Release a drag and the fan settles on the card the velocity points at. Dragged past either end, the fan gives a little and springs back.
+- **The card is drawn once, at a fixed size, and scaled.** Its back is laid out a single time, so it cannot reflow or overflow at a small size. The perspective scales with it, so the fan looks the same at every size.
+- **The glare is two custom properties.** `--gx` and `--gy` place a radial light that follows the tilt, mirrored on the back since it faces away.
+- **Each relic brings two pictures.** `src` is the front, shown full-bleed, and `texture` is the close-up strip on the back. Leave `texture` out and the strip crops `src` instead. The art is dark, so the name and subtitle on the front are light.
+- **The sheet is one list of facts.** `mohs`, `system`, `luster`, `sg` and `locality` fill the back as Menace, Origin, Material, Weight and Bearer, so the same layout holds a relic, a mineral or anything else with five facts.
+- **Reduced motion** drops the springs: the fan, the lift and the turn jump to where they are going, and the pointer tilt switches off.
+
+Each card is a real button, and a polite live region reads out the card in front as it changes, then the whole data sheet when a card is opened.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="specimen-stack"/>
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion lucide-react
+```
+
+<Step>Copy and paste the following code into your project, then update the import paths to match your setup.</Step>
+
+<ComponentSource name="specimen-stack" title="components/ui/specimen-stack/index.tsx" />
+
+</Steps>
+
+</TabsPanel>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import SpecimenStack from "@/components/ui/specimen-stack";
+
+<SpecimenStack />;
+```
+
+The component draws its own stage, nav row and hint. Pass your own cards with `specimens`. The line under the name, `formula`, is a list of parts, where a string is set on the line and a one-item tuple is a subscript, so the markup is real `<sub>` elements. A new set of ids starts a new fan; a new array with the same ids does not.
+
+```tsx
+<SpecimenStack
+  specimens={[
+    {
+      id: "behelit",
+      name: "Crimson Behelit",
+      src: "/relics/behelit.webp",
+      texture: "/relics/behelit-texture.webp",
+      formula: ["Egg of the King"],
+      mohs: [10, 10],
+      system: "Unknown",
+      luster: "Blood stone",
+      sg: "0.3 kg",
+      locality: "Griffith",
+      hue: "#a3121a",
+      note: "Its face is never quite in line.",
+    },
+  ]}
+/>
+```
+
+## API
+
+| Prop        | Type                  | Default       | Description                                                                         |
+| ----------- | --------------------- | ------------- | ----------------------------------------------------------------------------------- |
+| `specimens` | `readonly Specimen[]` | five relics | The fan, first card first. See the fields below.                                    |
+| `hint`      | `string \| false`     | a short line  | The line under the stage. `false` hides it.                                         |
+| `className` | `string`              | -             | Classes for the outer wrapper.                                                      |
+
+A `Specimen` is `{ id, name, src, texture?, formula, mohs, system, luster, sg, locality, hue, note }`. `mohs` is the low and high ends of its menace out of ten, `system` is its origin, `luster` its material, `sg` its weight with the unit, and `locality` who carries it. `texture` is the close-up strip on the back, and falls back to a crop of `src`. `hue` is the colour of the swatch on the back of its card.
+
+## Artwork
+
+The default five are original SVG illustrations, rendered to webp: a wolf-faced helm, a slab of a greatsword, an egg-shaped stone with a face that sits slightly out of true, a white beaked falcon mask, and a glowing brand on obsidian. Each has a matching texture for the back of its card. They are hosted on this site, so the component adds no image weight to your bundle. The cards are fan art for the manga Berserk by Kentaro Miura. Pass your own `specimens` for anything you ship.

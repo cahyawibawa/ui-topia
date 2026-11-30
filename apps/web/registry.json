@@ -4171,6 +4171,35 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "specimen-stack",
+      "type": "registry:ui",
+      "title": "Specimen Stack",
+      "description": "A fan of dark-fantasy relic cards: drag, scroll sideways or use the arrows to browse, and press the card in front to lift it out and turn it over to its data sheet.",
+      "dependencies": ["lucide-react", "motion", "react"],
+      "registryDependencies": [
+        "https://uitopia.vercel.app/r/utils.json",
+        "https://uitopia.vercel.app/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/specimen-stack/index.tsx",
+          "path": "registry/ui/specimen-stack/index.tsx"
+        },
+        {
+          "type": "registry:ui",
+          "target": "components/ui/specimen-stack/card.tsx",
+          "path": "registry/ui/specimen-stack/card.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/specimen-stack/specimens.ts",
+          "path": "registry/ui/specimen-stack/specimens.ts"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "morphing-toolbar",
       "type": "registry:ui",
       "title": "Morphing Toolbar",

@@ -21,6 +21,7 @@ import { MorphingToolbarDemo } from "@/components/docs/demos/morphing-toolbar";
 import { PhotoStackDemo } from "@/components/docs/demos/photo-stack";
 import { ShelfDropDemo } from "@/components/docs/demos/shelf-drop";
 import { SmoothCaretDemo } from "@/components/docs/demos/smooth-caret";
+import { SpecimenStackDemo } from "@/components/docs/demos/specimen-stack";
 import { StampCollectionDemo } from "@/components/docs/demos/stamp-collection";
 import { StickerPeelDemo } from "@/components/docs/demos/sticker-peel";
 import {
@@ -62,6 +63,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     MorphingToolbarDemo,
     PhotoStackDemo,
     ShelfDropDemo,
+    SpecimenStackDemo,
     StampCollectionDemo,
     StickerPeelDemo,
     TearCalendarDemo,
