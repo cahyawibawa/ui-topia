@@ -4399,6 +4399,32 @@
       "categories": ["motion", "react", "type"]
     },
     {
+      "name": "shutter-type",
+      "type": "registry:ui",
+      "title": "Shutter Type",
+      "description": "Type seen through a rolling shutter: whatever moves tears into sliding bands, whatever is still stays whole.",
+      "dependencies": ["react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/shutter-type/index.tsx",
+          "path": "registry/ui/shutter-type/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/shutter-type/engine.ts",
+          "path": "registry/ui/shutter-type/engine.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/shutter-type/params.ts",
+          "path": "registry/ui/shutter-type/params.ts"
+        }
+      ],
+      "categories": ["motion", "react", "type"]
+    },
+    {
       "name": "smear-type",
       "type": "registry:ui",
       "title": "Smear Type",
