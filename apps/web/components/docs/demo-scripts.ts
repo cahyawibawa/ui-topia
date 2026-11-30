@@ -438,3 +438,40 @@ export const morphingToolbarScript: DemoScript = async (d) => {
   d.say("");
   await settle(400);
 };
+
+export const textRevealScript: DemoScript = async (d) => {
+  const control = (label: string) => d.find(`button[aria-label="${label}"]`);
+  // the picker names the pattern in its live region, so the caption can too
+  const pattern = () =>
+    d.root.querySelector("output, .sr-only")?.textContent ?? "";
+  const named = () => {
+    const live = Array.from(d.root.querySelectorAll("output, .sr-only"))
+      .map((el) => el.textContent ?? "")
+      .find((text) => /^Pattern \d of \d/.test(text));
+    return live?.replace(/^Pattern (\d) of \d, /, "$1 · ") ?? pattern();
+  };
+
+  await d.sleep(600);
+  d.say("Use the chevrons to step through the patterns");
+  await d.hover(control("Next pattern"), 700);
+  await d.sleep(350);
+  // eight presses visit every pattern once, whichever one it started on
+  for (let i = 0; i < 8; i++) {
+    await d.click();
+    d.say(`Pattern ${named()}`);
+    await d.sleep(i === 7 ? 4200 : 3000);
+  }
+  d.say("Press the name to play it again");
+  await d.hover(control("Replay the reveal"), 700);
+  await d.sleep(350);
+  await d.click();
+  await d.sleep(3600);
+  d.say("Or step back");
+  await d.hover(control("Previous pattern"), 700);
+  await d.sleep(350);
+  await d.click();
+  d.say(`Pattern ${named()}`);
+  await d.sleep(3200);
+  d.say("");
+  await d.sleep(400);
+};
