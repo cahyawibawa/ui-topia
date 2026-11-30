@@ -27,7 +27,7 @@ export default function SmearTypeCard({
 }: SmearTypeProps) {
   const box = useRef<HTMLDivElement>(null);
   // by value, so an inline `lines` tuple or `colours` object doesn't rebuild the engine each render
-  const linesKey = lines.join("\n");
+  const linesKey = JSON.stringify(lines);
   const coloursKey = JSON.stringify(colours ?? {});
   const engine = useRef<SmearType | null>(null);
   const running = usePause(box, (run) =>
@@ -42,10 +42,7 @@ export default function SmearTypeCard({
     const element = document.createElement("canvas");
     element.style.cssText = "display:block;width:100%;height:100%";
     host.appendChild(element);
-    const lineValues = linesKey.split("\n") as unknown as readonly [
-      string,
-      string,
-    ];
+    const lineValues = JSON.parse(linesKey) as readonly [string, string];
     const colourValues = JSON.parse(coloursKey) as SmearColours;
     let cancelled = false;
     const probe = document.createElement("span");

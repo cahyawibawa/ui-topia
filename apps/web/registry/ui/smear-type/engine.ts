@@ -248,6 +248,8 @@ export class SmearType {
     };
     this.weight = opts.weight ?? FONT_WEIGHT;
     this.speed = opts.speed && opts.speed > 0 ? opts.speed : 1;
+    // a bad colour throws here, before the context, listener and textures exist
+    for (const hex of Object.values(this.colours)) rgb(hex);
     const gl = canvas.getContext("webgl", {
       alpha: false,
       antialias: false,
