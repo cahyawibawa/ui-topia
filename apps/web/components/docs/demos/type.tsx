@@ -1,5 +1,6 @@
 "use client";
 
+import ShutterType from "@/registry/ui/shutter-type";
 import SmearType from "@/registry/ui/smear-type";
 import StackType from "@/registry/ui/stack-type";
 import WarpType from "@/registry/ui/warp-type";
@@ -34,6 +35,17 @@ export function SmearTypeDemo() {
       data-preview-target="smear-type"
     >
       <SmearType />
+    </figure>
+  );
+}
+
+export function ShutterTypeDemo() {
+  return (
+    <figure
+      className="not-prose my-8 aspect-video overflow-hidden rounded-2xl"
+      data-preview-target="shutter-type"
+    >
+      <ShutterType />
     </figure>
   );
 }
