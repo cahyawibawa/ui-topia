@@ -97,6 +97,7 @@ export function DemoPlayer({
   const run = useRef<AbortController | null>(null);
   const [playing, setPlaying] = useState(false);
   const [caption, setCaption] = useState("");
+  const [shown, setShown] = useState("");
   const [stage, setStage] = useState<Box | null>(null);
 
   const measure = useCallback((): Box | null => {
@@ -242,7 +243,10 @@ export function DemoPlayer({
       },
       findAll: <T extends Element = HTMLElement>(selector: string) =>
         Array.from(node.querySelectorAll<T>(selector)),
-      say: setCaption,
+      say: (text) => {
+        setCaption(text);
+        if (text) setShown(text);
+      },
       sleep,
       at: (el, fx = 0.5, fy = 0.5) => {
         const r = el.getBoundingClientRect();
@@ -344,19 +348,32 @@ export function DemoPlayer({
           />
 
           {stage && (
-            <p
-              aria-live="polite"
-              className={cn(
-                "absolute rounded-full border border-white/15 bg-black/70 px-3 py-1.5 font-medium text-white text-xs backdrop-blur-sm transition-[opacity,translate] duration-200 ease-out",
-                caption
-                  ? "translate-y-0 opacity-100"
-                  : "translate-y-1 opacity-0",
-              )}
-              data-demo-caption
-              style={{ left: stage.left + 16, top: stage.top + 16 }}
+            // film-subtitle style: centred near the foot of the stage, each line
+            // its own dark band. The text stays while the line fades out, so it
+            // never empties before it has gone.
+            <div
+              className="-translate-y-full pointer-events-none absolute"
+              style={{
+                left: stage.left,
+                top: stage.top + stage.height - 22,
+                width: stage.width,
+              }}
             >
-              {caption}
-            </p>
+              <p
+                aria-live="polite"
+                className={cn(
+                  "mx-auto w-fit max-w-[78%] text-balance text-center transition-[opacity,translate] duration-200 ease-out",
+                  caption
+                    ? "translate-y-0 opacity-100"
+                    : "translate-y-1 opacity-0",
+                )}
+                data-demo-caption
+              >
+                <span className="bg-black/75 box-decoration-clone px-2.5 py-[3px] font-medium text-[15px] text-white leading-[1.75] [text-shadow:0_1px_1px_rgb(0_0_0/0.5)]">
+                  — {shown}
+                </span>
+              </p>
+            </div>
           )}
         </div>
 
