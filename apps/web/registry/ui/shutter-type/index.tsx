@@ -81,7 +81,7 @@ export default function ShutterTypeCard({
     <div
       ref={box}
       role="img"
-      aria-label="Sky blue type on warm paper, seen through a rolling shutter. The words 'Design is thinking' shake into place, each word cut into horizontal bands that lag behind it, then the colours invert to paper type on sky blue, the line swells slightly and lifts off the top. A tall stack of 'made visual' takes its place, scrolling up one row at a time; with each scroll the letters tear into sliding bands and knit back together, and the ground swaps back to sky blue for the last beats."
+      aria-label="Two-colour type seen through a rolling shutter. The words 'Design is thinking' shake into place, each word cut into horizontal bands that lag behind it, then the two colours swap, the line swells slightly and lifts off the top. A tall stack of 'made visual' takes its place, scrolling up one row at a time; with each scroll the letters tear into sliding bands and knit back together, and the colours swap back for the last beats."
       className={className}
       style={{ width: "100%", height: "100%", backgroundColor: paper }}
     >
