@@ -11,11 +11,11 @@ new: true
 
 A cassette that plays. Press play and the two reels turn while the tape winds from the left pack to the right. The bar on the label is the seek bar, and the keys under the case play and pause, wind back to the start, and mute.
 
-Tab to the bar and use the arrow keys to move through the track, or `Page Up` and `Page Down` for bigger steps. Each key has a label, so a screen reader hears "Play One Small Step" and "Restart track" rather than an icon.
+Tab to the bar and use the arrow keys to move a second at a time, or `Page Up` and `Page Down` for bigger steps. Each key has a label, so a screen reader hears "Play One Small Step" and "Restart track" rather than an icon.
 
 ## How it works
 
-- **The reels never wait on React.** The turn of the hubs and the size of the two tape packs are three custom properties (`--reel-rotation`, `--left-tape-scale`, `--right-tape-scale`) written straight to the case from a frame loop. Only the clock under the bar is state.
+- **The reels never wait on React.** The turn of the hubs and the size of the two tape packs are three custom properties (`--reel-rotation`, `--left-tape-scale`, `--right-tape-scale`) written straight to the case from a frame loop. Only the clock and the bar are state.
 - **A frame loop, not `timeupdate`.** The browser reports the time a few times a second, which would make a reel step. While the track plays, a `requestAnimationFrame` loop reads `currentTime` every frame so the reels turn smoothly.
 - **The tape is a ratio.** Progress through the track is the only input. The left pack shrinks from full to 60% as the right grows from 60% to full, so the tape appears to move across the window.
 - **Everything is sized in the case.** The window, the reels and the keys use container units, so the cassette scales to its width and keeps its proportions at any size.
@@ -91,6 +91,7 @@ With no props it plays the bundled clip. Pass an `audioSrc` and a `trackTitle` f
 | `archiveLabel`     | `string`                              | `"Archive 11"`    | The small line above the title.                     |
 | `sideLabel`        | `string`                              | `"Side A"`        | The pill at the top right of the label.             |
 | `catalogueNumber`  | `string`                              | `"200769"`        | The number under the pill.                          |
+| `crossOrigin`      | `"anonymous" \| "use-credentials"`    | set for the hosted clip | Set it when audio and captions come from another origin that sends CORS headers. |
 | `initialVolume`    | `number`                              | `0.78`            | From 0 to 1.                                        |
 | `loop`             | `boolean`                             | `true`            | Start again when the track ends.                    |
 | `preload`          | `"auto" \| "metadata" \| "none"`      | `"metadata"`      | Passed to the audio element.                        |

@@ -546,7 +546,15 @@ export const cassettePlayerScript: DemoScript = async (d) => {
   await d.sleep(2200);
   d.say("Restart winds it back");
   await press(d, key("Restart"), 700);
-  await d.sleep(1800);
+  // the key reads Pause once it has wound back and plays on, which a slow load can hold up
+  for (
+    let i = 0;
+    i < 30 && !d.root.querySelector('button[aria-label^="Pause"]');
+    i++
+  ) {
+    await d.sleep(100);
+  }
+  await d.sleep(1200);
   d.say("Pause stops the reels");
   await press(d, key("Pause"), 600);
   await d.sleep(1200);

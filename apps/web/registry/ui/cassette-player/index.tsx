@@ -61,6 +61,8 @@ export type CassettePlayerProps = Omit<
   archiveLabel?: string;
   audioSrc?: string;
   captionTracks?: readonly CassetteCaptionTrack[];
+  /** set when the audio and captions come from another origin that sends CORS headers. The hosted default sets it for you. */
+  crossOrigin?: "anonymous" | "use-credentials";
   /** the number set small under the side label */
   catalogueNumber?: string;
   /** 0 to 1 */
@@ -98,6 +100,10 @@ function normalizeVolume(volume: number) {
     ? Math.min(Math.max(volume, 0), 1)
     : DEFAULT_VOLUME;
 }
+
+/** a play() that a pause, a load or a new source cuts short rejects with this, and is no fault */
+const isAbort = (error: unknown) =>
+  error instanceof DOMException && error.name === "AbortError";
 
 /** a reel hub: six teeth that turn with the tape. Its size is a share of the window's height */
 function Reel({ className }: { className: string }) {
@@ -174,6 +180,7 @@ export default function CassettePlayer({
   captionTracks,
   catalogueNumber = "200769",
   className,
+  crossOrigin,
   initialVolume = DEFAULT_VOLUME,
   loop = true,
   onPlaybackChange,
@@ -199,6 +206,8 @@ export default function CassettePlayer({
   const isPlayingRef = useRef(false);
   const previousSourceRef = useRef(audioSrc);
   const rewindAnimationRef = useRef<number | null>(null);
+  /** where the rewind has got to, since state can lag the last frame */
+  const rewindTimeRef = useRef(0);
   const resumeAfterRewindRef = useRef(false);
   const resumeAfterScrubRef = useRef(false);
 
@@ -329,8 +338,9 @@ export default function CassettePlayer({
     resumeAfterRewindRef.current = false;
     const audio = audioRef.current;
     if (audio) {
-      audio.currentTime = currentTime;
-      updatePlaybackVisuals(currentTime);
+      audio.currentTime = rewindTimeRef.current;
+      setCurrentTime(rewindTimeRef.current);
+      updatePlaybackVisuals(rewindTimeRef.current);
     }
   }
 
@@ -344,6 +354,9 @@ export default function CassettePlayer({
       try {
         await audio.play();
       } catch (error) {
+        if (isAbort(error)) {
+          return;
+        }
         updatePlaybackState(false);
         reportPlaybackError(
           error,
@@ -384,6 +397,9 @@ export default function CassettePlayer({
       resumeAfterRewindRef.current = false;
       if (shouldResume) {
         audioElement.play().catch((error) => {
+          if (isAbort(error)) {
+            return;
+          }
           updatePlaybackState(false);
           reportPlaybackError(
             error,
@@ -408,6 +424,7 @@ export default function CassettePlayer({
     function animateRewind(now: number) {
       const linearProgress = Math.min((now - startedAt) / rewindDuration, 1);
       const nextTime = rewindFrom * (1 - easeInOutCubic(linearProgress));
+      rewindTimeRef.current = nextTime;
       updatePlaybackVisuals(nextTime);
       setCurrentTime(nextTime);
       if (linearProgress < 1) {
@@ -456,12 +473,31 @@ export default function CassettePlayer({
     try {
       await audio.play();
     } catch (error) {
+      if (isAbort(error)) {
+        return;
+      }
       updatePlaybackState(false);
       reportPlaybackError(
         error,
         "Playback could not resume after seeking the track.",
       );
     }
+  }
+
+  /** an arrow moves a second, since the bar's own step is fine enough for the pointer and no use to a key */
+  function stepWithArrows(event: React.KeyboardEvent) {
+    const direction =
+      event.key === "ArrowRight" || event.key === "ArrowUp"
+        ? 1
+        : event.key === "ArrowLeft" || event.key === "ArrowDown"
+          ? -1
+          : 0;
+    if (direction === 0 || duration <= 0) {
+      return;
+    }
+    event.preventDefault();
+    event.stopPropagation();
+    seek(currentTime + direction);
   }
 
   function changeVolume(nextVolume: number) {
@@ -491,6 +527,10 @@ export default function CassettePlayer({
       {/* Caption tracks are supplied through the public captionTracks prop. */}
       {/* biome-ignore lint/a11y/useMediaCaption: Dynamic tracks support reusable media sources and languages. */}
       <audio
+        crossOrigin={
+          crossOrigin ??
+          (audioSrc === DEFAULT_AUDIO_SOURCE ? "anonymous" : undefined)
+        }
         loop={loop}
         onDurationChange={(event) => updateMediaDuration(event.currentTarget)}
         onEnded={() => {
@@ -621,7 +661,13 @@ export default function CassettePlayer({
               <Slider.Control
                 className="flex h-6 w-full cursor-pointer touch-none items-center data-disabled:cursor-default"
                 onPointerCancel={finishScrubbing}
-                onPointerDown={startScrubbing}
+                onKeyDownCapture={stepWithArrows}
+                onPointerDown={(event) => {
+                  // only a primary press scrubs. A right click opens a menu and never commits.
+                  if (event.button === 0) {
+                    startScrubbing();
+                  }
+                }}
               >
                 <Slider.Track className="relative h-[3px] w-full translate-y-0.5 rounded-full bg-card-foreground/25">
                   <Slider.Indicator className="h-full rounded-full bg-card-foreground" />
