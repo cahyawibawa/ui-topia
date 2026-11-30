@@ -1,0 +1,144 @@
+import type { DemoApi, DemoScript } from "@/components/docs/demo-player";
+
+/**
+ * The scripted tours behind each Play button. A script only says what a hand
+ * would do and what to call it; the player does the moving and the dispatching.
+ * Every caption describes something the component really does.
+ */
+
+const labelled = (d: DemoApi, prefix: string) =>
+  d.find(`button[aria-label^="${prefix}"]`);
+
+const byText = (d: DemoApi, text: string) => {
+  const el = d
+    .findAll("button")
+    .find((button) => button.textContent?.trim().startsWith(text));
+  if (!el) throw new Error(`Demo: no button reads ${text}`);
+  return el;
+};
+
+export const stampCollectionScript: DemoScript = async (d) => {
+  const open = async (
+    label: string,
+    [hover, press, tilt, close]: [string, string, string, string],
+  ) => {
+    d.say(hover);
+    await d.hover(labelled(d, label), 650, 0.5, 0.45);
+    await d.sleep(550);
+    d.say(press);
+    await d.sleep(350);
+    await d.click();
+    await d.sleep(1200);
+    d.say(tilt);
+    const r = d.root.getBoundingClientRect();
+    await d.moveTo(r.left + r.width * 0.4, r.top + r.height * 0.36, 600);
+    await d.moveTo(r.left + r.width * 0.62, r.top + r.height * 0.64, 800);
+    await d.moveTo(r.left + r.width * 0.52, r.top + r.height * 0.5, 450);
+    d.say(close);
+    await d.sleep(500);
+    d.key("Escape");
+    await d.sleep(1300);
+  };
+
+  await d.sleep(600);
+  await open("Rising sun", [
+    "Hover a stamp to lift it",
+    "Press to bring it forward",
+    "Move the pointer to tilt it",
+    "Esc puts them back",
+  ]);
+  await open("Wave crest", [
+    "Every stamp opens the same way",
+    "Press it",
+    "Move to tilt",
+    "Esc to close",
+  ]);
+  await open("Chrysanthemum", [
+    "Try the last one",
+    "Press it",
+    "Move to tilt",
+    "Esc to close",
+  ]);
+  d.say("");
+  await d.sleep(400);
+};
+
+export const stickerPeelScript: DemoScript = async (d) => {
+  const sticker = (name: string) => labelled(d, `${name} sticker`);
+
+  await d.sleep(600);
+  d.say("Press a sticker and pull");
+  await d.drag(sticker("Star"), [0.8, 0.55], [150, -40], 900);
+  d.say("Let go to stick it somewhere new");
+  await d.sleep(1300);
+  d.say("Peel any sticker, in any direction");
+  await d.drag(sticker("Lightning"), [0.8, 0.55], [150, 10], 900);
+  await d.sleep(900);
+  await d.drag(sticker("Speech bubble"), [0.8, 0.55], [-90, 60], 800);
+  await d.sleep(900);
+  d.say("Each one is cut to its own shape");
+  await d.drag(sticker("Orbit"), [0.8, 0.55], [130, 50], 900);
+  await d.sleep(1500);
+  d.say("");
+  await d.sleep(400);
+};
+
+export const shelfDropScript: DemoScript = async (d) => {
+  const knock = async (name: string) => {
+    await d.hover(labelled(d, `Knock ${name} off`), 650);
+    await d.sleep(350);
+    await d.click();
+  };
+
+  await d.sleep(600);
+  d.say("Press a print to knock it off");
+  await knock("Pine");
+  await d.sleep(1500);
+  d.say("It falls in front or behind the shelf");
+  await knock("Dune");
+  await d.sleep(1500);
+  await knock("Slate");
+  await d.sleep(1500);
+  await knock("Kiln");
+  await d.sleep(1600);
+  d.say("Put them back sets them down again");
+  await d.hover(byText(d, "Put them back"), 800);
+  await d.sleep(300);
+  await d.click();
+  await d.sleep(2400);
+  d.say("");
+  await d.sleep(400);
+};
+
+export const forecastListScript: DemoScript = async (d) => {
+  const rowPoint = (text: string): [number, number] => {
+    const r = byText(d, text).getBoundingClientRect();
+    return [r.left + 70, r.top + r.height / 2];
+  };
+  const visit = async (text: string, ms: number, dwell: number) => {
+    const [x, y] = rowPoint(text);
+    await d.moveTo(x, y, ms);
+    await d.sleep(dwell);
+  };
+
+  await d.sleep(700);
+  d.say("Point at a day");
+  await visit("Clear skies", 800, 1500);
+  d.say("Its sky opens beside the list");
+  await visit("Sea fog", 600, 1700);
+  d.say("The word takes the weather");
+  await visit("Light rain", 600, 1800);
+  await visit("First snow", 600, 1900);
+  d.say("Move on and the weather sheds");
+  await visit("Thunder", 600, 2200);
+  d.say("The card stays until you close it");
+  const r = d.root.getBoundingClientRect();
+  await d.moveTo(r.left + r.width - 90, r.top + 70, 900);
+  await d.sleep(1500);
+  d.say("Esc closes the card");
+  await visit("Light rain", 700, 1100);
+  d.key("Escape");
+  await d.sleep(1500);
+  d.say("");
+  await d.sleep(400);
+};
