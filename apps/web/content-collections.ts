@@ -71,7 +71,7 @@ const docs = defineCollection({
     maker: z.string().optional(),
     order: z.number().default(0),
     publishedAt: z.string().optional(),
-    /** Shows the "new" tag next to this doc in the sidebar. */
+    /** Opts in to the "new" tag in the sidebar; it lapses a week after `publishedAt`. */
     new: z.boolean().optional(),
     status: z.enum(["draft", "soon", "published"]).default("published"),
   }),
