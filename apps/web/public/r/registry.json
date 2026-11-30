@@ -4171,6 +4171,37 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "morphing-toolbar",
+      "type": "registry:ui",
+      "title": "Morphing Toolbar",
+      "description": "A drawing board with one dark toolbar that morphs into each tool's options, its glyph flying across to become the way back.",
+      "dependencies": ["motion", "react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/morphing-toolbar/index.tsx",
+          "path": "registry/ui/morphing-toolbar/index.tsx"
+        },
+        {
+          "type": "registry:ui",
+          "target": "components/ui/morphing-toolbar/toolbar.tsx",
+          "path": "registry/ui/morphing-toolbar/toolbar.tsx"
+        },
+        {
+          "type": "registry:ui",
+          "target": "components/ui/morphing-toolbar/glyphs.tsx",
+          "path": "registry/ui/morphing-toolbar/glyphs.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/morphing-toolbar/canvas.ts",
+          "path": "registry/ui/morphing-toolbar/canvas.ts"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "shelf-drop",
       "type": "registry:ui",
       "title": "Shelf Drop",
