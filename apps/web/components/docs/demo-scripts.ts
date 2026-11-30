@@ -279,6 +279,59 @@ export const photoStackScript: DemoScript = async (d) => {
   await d.sleep(400);
 };
 
+export const specimenStackScript: DemoScript = async (d) => {
+  // the card in front is the one the keyboard can reach
+  const front = () => d.find('button[data-card][tabindex="0"]');
+  const nav = (label: string) => d.find(`button[aria-label="${label}"]`);
+  // a press on a card: the stage hears the pointer, so a synthetic click on top would press it twice
+  const tap = async () => {
+    d.down();
+    await d.sleep(150);
+    d.up();
+  };
+  const stage = () => front().parentElement?.getBoundingClientRect();
+
+  await d.sleep(1400);
+  d.say("The card in front leans toward the pointer");
+  const r = stage();
+  if (r) {
+    await d.moveTo(r.left + r.width * 0.5, r.top + r.height * 0.4, 700);
+    await d.moveTo(r.left + r.width * 0.56, r.top + r.height * 0.52, 700);
+    await d.moveTo(r.left + r.width * 0.46, r.top + r.height * 0.34, 700);
+  }
+  await d.sleep(400);
+  d.say("Drag sideways to browse");
+  await d.drag(front(), [0.5, 0.5], [-140, 0], 150);
+  await d.sleep(1300);
+  await d.drag(front(), [0.5, 0.5], [-140, 0], 150);
+  await d.sleep(1300);
+  d.say("Let go and it settles on a card");
+  await d.drag(front(), [0.5, 0.5], [180, 0], 0);
+  await d.sleep(1500);
+  d.say("The arrows and keys step one card");
+  await press(d, nav("Next card"), 600);
+  await d.sleep(900);
+  d.key("ArrowRight");
+  await d.sleep(1000);
+  d.key("ArrowLeft");
+  await d.sleep(1100);
+  d.say("Press the front card to inspect it");
+  await d.hover(front(), 700);
+  await d.sleep(350);
+  await tap();
+  await d.sleep(1700);
+  d.say("Its data sheet is on the back");
+  await d.sleep(1700);
+  d.say("Press again to turn it back");
+  await tap();
+  await d.sleep(1600);
+  d.say("Esc puts it back in the fan");
+  d.key("Escape");
+  await d.sleep(1700);
+  d.say("");
+  await d.sleep(400);
+};
+
 export const morphingToolbarScript: DemoScript = async (d) => {
   const tool = (name: string) => open(d, name);
   // the toolbar's tour has the most to show, so it moves a little quicker
