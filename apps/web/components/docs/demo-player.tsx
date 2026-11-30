@@ -40,8 +40,13 @@ export interface DemoApi {
     by: [number, number],
     hold?: number,
   ) => Promise<void>;
-  /** A key press on the window. */
-  key: (key: string) => void;
+  /** A key press, on the window or on an element that handles its own keys. */
+  key: (key: string, target?: Element) => void;
+  /** Type into a field a character at a time, so each one is seen to land. */
+  type: (
+    field: HTMLInputElement | HTMLTextAreaElement,
+    text: string,
+  ) => Promise<void>;
 }
 
 export type DemoScript = (d: DemoApi) => Promise<void>;
@@ -312,10 +317,24 @@ export function DemoPlayer({
         await sleep(hold);
         up();
       },
-      key: (key) => {
-        window.dispatchEvent(
+      key: (key, target) => {
+        (target ?? window).dispatchEvent(
           new KeyboardEvent("keydown", { key, bubbles: true }),
         );
+      },
+      type: async (field, text) => {
+        const proto =
+          field instanceof HTMLTextAreaElement
+            ? HTMLTextAreaElement.prototype
+            : HTMLInputElement.prototype;
+        // React tracks the value it last saw, so the native setter is the one
+        // that makes its change event fire
+        const set = Object.getOwnPropertyDescriptor(proto, "value")?.set;
+        for (const char of text) {
+          set?.call(field, field.value + char);
+          field.dispatchEvent(new Event("input", { bubbles: true }));
+          await sleep(95);
+        }
       },
     };
 
@@ -408,7 +427,8 @@ export function DemoPlayer({
           />
 
           {stage && (
-            // film-subtitle style: centred near the foot of the stage, each line
+            // film-subtitle style: centred near the foot of the stage, or near its top
+            // with `captionAt="top"`, each line
             // its own dark band. The text stays while the line fades out, so it
             // never empties before it has gone.
             <div

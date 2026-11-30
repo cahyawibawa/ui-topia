@@ -22,6 +22,7 @@ import {
   move,
   type Obj,
   type Point,
+  scaleAll,
 } from "./canvas";
 import {
   COLORS,
@@ -51,6 +52,17 @@ const KEYS: Record<string, Tool> = {
   t: "text",
   e: "eraser",
 };
+
+const SLIDER_KEYS = new Set([
+  "ArrowLeft",
+  "ArrowRight",
+  "ArrowUp",
+  "ArrowDown",
+  "Home",
+  "End",
+  "PageUp",
+  "PageDown",
+]);
 
 interface Edit {
   x: number;
@@ -88,7 +100,7 @@ export default function MorphingToolbar({
 
   const [s, setS] = useState<Settings>({
     tool: "pen",
-    color: "ink",
+    color: colors[0]?.[0] ?? "ink",
     penW: 4,
     shape: "rect",
     fill: false,
@@ -118,6 +130,8 @@ export default function MorphingToolbar({
     hover: null as Point | null,
     inside: false,
     editing: null as Obj | null,
+    /** where the text being edited sat in the draw order, so it goes back there */
+    editAt: -1,
     /** the open run of text, mirrored here so a commit can never run twice */
     edit: null as Edit | null,
     queued: 0,
@@ -195,26 +209,6 @@ export default function MorphingToolbar({
     syncHistory();
   }, [syncHistory]);
 
-  const undo = useCallback(() => {
-    const l = live.current;
-    if (l.index === 0) return;
-    l.index--;
-    l.objects = cloneAll(l.history[l.index] ?? []);
-    l.sel = null;
-    syncHistory();
-    request();
-  }, [request, syncHistory]);
-
-  const redo = useCallback(() => {
-    const l = live.current;
-    if (l.index >= l.history.length - 1) return;
-    l.index++;
-    l.objects = cloneAll(l.history[l.index] ?? []);
-    l.sel = null;
-    syncHistory();
-    request();
-  }, [request, syncHistory]);
-
   const go = useCallback((stack: View[]) => {
     setNav((n) => ({
       stack,
@@ -243,7 +237,9 @@ export default function MorphingToolbar({
     if (!e) return;
     const text = (editor.current?.value ?? e.value).replace(/\s+$/, "");
     if (text) {
-      l.objects.push({
+      // an edited run goes back to where it was drawn, not on top of the rest
+      const at = l.editing && l.editAt >= 0 ? l.editAt : l.objects.length;
+      l.objects.splice(Math.min(at, l.objects.length), 0, {
         type: "text",
         color: l.s.color,
         x: e.x,
@@ -258,6 +254,7 @@ export default function MorphingToolbar({
       commit();
     }
     l.editing = null;
+    l.editAt = -1;
     openEdit(null);
     request();
   }, [commit, measure, openEdit, request]);
@@ -265,11 +262,38 @@ export default function MorphingToolbar({
   const cancelEditor = useCallback(() => {
     const l = live.current;
     if (!l.edit) return;
-    if (l.editing) l.objects.push(l.editing);
+    if (l.editing) {
+      l.objects.splice(Math.min(l.editAt, l.objects.length), 0, l.editing);
+    }
     l.editing = null;
+    l.editAt = -1;
     openEdit(null);
     request();
   }, [openEdit, request]);
+
+  // history settles an open run of text first, so the next blur cannot put the
+  // edited object back after the step has gone by
+  const undo = useCallback(() => {
+    const l = live.current;
+    commitEditor();
+    if (l.index === 0) return;
+    l.index--;
+    l.objects = cloneAll(l.history[l.index] ?? []);
+    l.sel = null;
+    syncHistory();
+    request();
+  }, [commitEditor, request, syncHistory]);
+
+  const redo = useCallback(() => {
+    const l = live.current;
+    commitEditor();
+    if (l.index >= l.history.length - 1) return;
+    l.index++;
+    l.objects = cloneAll(l.history[l.index] ?? []);
+    l.sel = null;
+    syncHistory();
+    request();
+  }, [commitEditor, request, syncHistory]);
 
   const openEditor = useCallback(
     (p: Point) => {
@@ -279,6 +303,7 @@ export default function MorphingToolbar({
         .find((o) => o.type === "text" && inBox(p, bbox(o), 4));
       if (hit && hit.type === "text") {
         l.editing = hit;
+        l.editAt = l.objects.indexOf(hit);
         l.objects = l.objects.filter((o) => o !== hit);
         setS((v) => ({
           ...v,
@@ -289,6 +314,7 @@ export default function MorphingToolbar({
         openEdit({ x: hit.x, y: hit.y, value: hit.text });
       } else {
         l.editing = null;
+        l.editAt = -1;
         openEdit({ x: p.x, y: p.y - lineHeight(l.s.textSize) / 2, value: "" });
       }
       request();
@@ -377,8 +403,22 @@ export default function MorphingToolbar({
     });
     const size = () => {
       l.dpr = Math.min(2, window.devicePixelRatio || 1);
-      l.w = node.clientWidth;
-      l.h = node.clientHeight;
+      const w = node.clientWidth;
+      const h = node.clientHeight;
+      // the objects are in stage pixels, so a new size scales them and every
+      // saved step of history along with it
+      if (l.w > 0 && l.h > 0 && w > 0 && h > 0 && (w !== l.w || h !== l.h)) {
+        const sx = w / l.w;
+        const sy = h / l.h;
+        scaleAll(l.objects, sx, sy);
+        for (const step of l.history) scaleAll(step, sx, sy);
+        if (l.edit) {
+          l.edit = { ...l.edit, x: l.edit.x * sx, y: l.edit.y * sy };
+          setEdit(l.edit);
+        }
+      }
+      l.w = w;
+      l.h = h;
       c.width = Math.round(l.w * l.dpr);
       c.height = Math.round(l.h * l.dpr);
       paint();
@@ -409,8 +449,12 @@ export default function MorphingToolbar({
       if (!node) return;
       if (!l.inside && !node.contains(document.activeElement)) return;
       const t = e.target;
-      if (t instanceof HTMLElement && t.closest("textarea, [role='slider']"))
-        return;
+      if (t instanceof HTMLElement) {
+        // typing is the field's own
+        if (t.closest("textarea, input")) return;
+        // a slider keeps the keys it moves with, and everything else is still ours
+        if (t.closest("[role='slider']") && SLIDER_KEYS.has(e.key)) return;
+      }
       const mod = e.metaKey || e.ctrlKey;
       const k = e.key.toLowerCase();
       if (mod && k === "z") {

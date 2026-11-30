@@ -200,9 +200,84 @@ export function hits(o: Obj, p: Point, r: number) {
     return false;
   }
   if (o.type === "line" || o.type === "arrow") {
-    return distSeg(p, { x: o.x0, y: o.y0 }, { x: o.x1, y: o.y1 }) < r + o.w;
+    return distSeg(p, { x: o.x0, y: o.y0 }, { x: o.x1, y: o.y1 }) < r + o.w / 2;
   }
+  if (o.type === "rect" || o.type === "ellipse") return hitsShape(o, p, r);
   return inBox(p, bbox(o), r);
+}
+
+/**
+ * Contact with a rectangle or an ellipse. A filled one is the area, an outline
+ * is only its stroke, so an eraser dragged through the empty middle of an outline
+ * leaves it alone. The ellipse's distance is the first-order estimate
+ * `|f| / |grad f|` of its implicit equation, which is exact at the stroke itself,
+ * where it matters, and close enough away from it.
+ */
+function hitsShape(
+  o: Extract<Obj, { x0: number }>,
+  p: Point,
+  r: number,
+): boolean {
+  const x0 = Math.min(o.x0, o.x1);
+  const x1 = Math.max(o.x0, o.x1);
+  const y0 = Math.min(o.y0, o.y1);
+  const y1 = Math.max(o.y0, o.y1);
+  const reach = r + o.w / 2;
+
+  if (o.type === "rect") {
+    const outer = inBox(p, { x: x0, y: y0, w: x1 - x0, h: y1 - y0 }, reach);
+    if (o.fill) return outer;
+    const inner =
+      p.x > x0 + reach &&
+      p.x < x1 - reach &&
+      p.y > y0 + reach &&
+      p.y < y1 - reach;
+    return outer && !inner;
+  }
+
+  const rx = (x1 - x0) / 2;
+  const ry = (y1 - y0) / 2;
+  // a squashed ellipse is a line
+  if (rx < 1 || ry < 1) {
+    return distSeg(p, { x: x0, y: y0 }, { x: x1, y: y1 }) < reach;
+  }
+  const dx = p.x - (x0 + rx);
+  const dy = p.y - (y0 + ry);
+  const f = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry) - 1;
+  if (o.fill && f <= 0) return true;
+  const grad = Math.hypot((2 * dx) / (rx * rx), (2 * dy) / (ry * ry));
+  // dead centre has no gradient, and the stroke is a full radius away
+  if (grad < 1e-9) return Math.min(rx, ry) <= reach;
+  return Math.abs(f) / grad <= reach;
+}
+
+/**
+ * Scale every object by the same factor on each axis, in place. The board keeps
+ * its drawings in stage pixels, so a stage that resizes has to carry them with it
+ * or they clip, or sit at the wrong size.
+ */
+export function scaleAll(objects: Obj[], sx: number, sy: number) {
+  const s = Math.min(sx, sy);
+  for (const o of objects) {
+    if (o.type === "pen") {
+      for (const p of o.pts) {
+        p.x *= sx;
+        p.y *= sy;
+      }
+      o.w *= s;
+    } else if (o.type === "text") {
+      o.x *= sx;
+      o.y *= sy;
+      o.size *= s;
+      o.width *= s;
+    } else {
+      o.x0 *= sx;
+      o.x1 *= sx;
+      o.y0 *= sy;
+      o.y1 *= sy;
+      o.w *= s;
+    }
+  }
 }
 
 /** the topmost object under a point, with a little slack for thin lines */
