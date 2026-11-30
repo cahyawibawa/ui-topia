@@ -30,7 +30,7 @@ export function WarpTypeDemo() {
 export function SmearTypeDemo() {
   return (
     <figure
-      className="not-prose mx-auto my-8 aspect-square max-w-xl overflow-hidden rounded-2xl"
+      className="not-prose mx-auto my-8 aspect-square max-w-md overflow-hidden rounded-2xl"
       data-preview-target="smear-type"
     >
       <SmearType />
