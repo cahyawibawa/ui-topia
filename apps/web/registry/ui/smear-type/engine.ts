@@ -191,11 +191,19 @@ void main() {
   gl_FragColor = vec4(col, 1.0);
 }`;
 
-const rgb = (hex: string): [number, number, number] => [
-  parseInt(hex.slice(1, 3), 16) / 255,
-  parseInt(hex.slice(3, 5), 16) / 255,
-  parseInt(hex.slice(5, 7), 16) / 255,
-];
+/** `#rgb` or `#rrggbb`. Anything else is a mistake worth saying so, not NaN in a shader. */
+const rgb = (hex: string): [number, number, number] => {
+  const full = /^#([\da-f])([\da-f])([\da-f])$/i.test(hex)
+    ? `#${hex[1]}${hex[1]}${hex[2]}${hex[2]}${hex[3]}${hex[3]}`
+    : hex;
+  if (!/^#[\da-f]{6}$/i.test(full))
+    throw new Error(`smear-type: colour "${hex}" must be #rgb or #rrggbb`);
+  return [
+    Number.parseInt(full.slice(1, 3), 16) / 255,
+    Number.parseInt(full.slice(3, 5), 16) / 255,
+    Number.parseInt(full.slice(5, 7), 16) / 255,
+  ];
+};
 
 export class SmearType {
   readonly ok: boolean = false;
@@ -233,7 +241,10 @@ export class SmearType {
       rim: DEFAULT_RIM,
       type: DEFAULT_TYPE,
       ink: DEFAULT_INK,
-      ...opts.colours,
+      // an explicit undefined must not wipe a default
+      ...Object.fromEntries(
+        Object.entries(opts.colours ?? {}).filter(([, v]) => v !== undefined),
+      ),
     };
     this.weight = opts.weight ?? FONT_WEIGHT;
     this.speed = opts.speed && opts.speed > 0 ? opts.speed : 1;
@@ -321,6 +332,7 @@ export class SmearType {
         this.loaded++;
         if (!this.running) this.renderStill();
       };
+      img.onerror = () => console.warn("[smear-type] could not load", url);
       img.src = url;
     });
     this.resize();
@@ -459,7 +471,7 @@ export class SmearType {
   }
 
   start() {
-    if (this.running || !this.ok) return;
+    if (this.running || this.disposed || !this.ok) return;
     this.running = true;
     this.t0 = performance.now() - this.elapsed / this.speed;
     const tick = (now: number) => {

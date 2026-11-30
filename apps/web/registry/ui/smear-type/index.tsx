@@ -26,15 +26,27 @@ export default function SmearTypeCard({
   className,
 }: SmearTypeProps) {
   const box = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null);
+  // by value, so an inline `lines` tuple or `colours` object doesn't rebuild the engine each render
+  const linesKey = lines.join("\n");
+  const coloursKey = JSON.stringify(colours ?? {});
   const engine = useRef<SmearType | null>(null);
   const running = usePause(box, (run) =>
     run ? engine.current?.start() : engine.current?.stop(),
   );
 
   useEffect(() => {
-    const element = canvas.current;
-    if (!element) return;
+    const host = box.current;
+    if (!host) return;
+    // a fresh canvas per build: destroy() loses the WebGL context, and a lost
+    // context can't be got again from the same element
+    const element = document.createElement("canvas");
+    element.style.cssText = "display:block;width:100%;height:100%";
+    host.appendChild(element);
+    const lineValues = linesKey.split("\n") as unknown as readonly [
+      string,
+      string,
+    ];
+    const colourValues = JSON.parse(coloursKey) as SmearColours;
     let cancelled = false;
     const probe = document.createElement("span");
     probe.style.cssText = `position:absolute;visibility:hidden;font-family:var(${fontVar})`;
@@ -47,8 +59,8 @@ export default function SmearTypeCard({
       if (cancelled) return;
       const next = new SmearType(element, {
         family,
-        lines,
-        colours,
+        lines: lineValues,
+        colours: colourValues,
         weight,
         speed,
       });
@@ -62,20 +74,22 @@ export default function SmearTypeCard({
       document.fonts.load(`${weight} 1em "${first}"`).then(build, build);
     else build();
 
+    // the box itself, not the window: a container can resize on its own
     let timer = 0;
-    const onResize = () => {
+    const observer = new ResizeObserver(() => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => engine.current?.resize(), 120);
-    };
-    window.addEventListener("resize", onResize);
+    });
+    observer.observe(host);
     return () => {
       cancelled = true;
-      window.removeEventListener("resize", onResize);
+      observer.disconnect();
       window.clearTimeout(timer);
       engine.current?.destroy();
       engine.current = null;
+      element.remove();
     };
-  }, [lines, colours, weight, speed, fontVar, running]);
+  }, [linesKey, coloursKey, weight, speed, fontVar, running]);
 
   return (
     <div
@@ -89,11 +103,6 @@ export default function SmearTypeCard({
         backgroundColor: colours?.ground ?? DEFAULT_GROUND,
         userSelect: "none",
       }}
-    >
-      <canvas
-        ref={canvas}
-        style={{ display: "block", width: "100%", height: "100%" }}
-      />
-    </div>
+    />
   );
 }
