@@ -58,15 +58,19 @@ export default function ShutterTypeCard({
 
     // the box itself, not the window: a container can resize on its own
     let timer = 0;
-    const observer = new ResizeObserver(() => {
+    const onResize = () => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => engine.current?.resize(), 120);
-    });
+    };
+    const observer = new ResizeObserver(onResize);
     if (box.current) observer.observe(box.current);
+    // browser zoom and moving between screens change the pixel ratio with no box resize
+    window.addEventListener("resize", onResize);
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
       observer.disconnect();
+      window.removeEventListener("resize", onResize);
       window.clearTimeout(timer);
       engine.current?.destroy();
       engine.current = null;
