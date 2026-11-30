@@ -17,6 +17,7 @@ import {
   FontSmoothingWeightsDemo,
 } from "@/components/docs/demos/font-smoothing";
 import { ForecastListDemo } from "@/components/docs/demos/forecast-list";
+import { PhotoStackDemo } from "@/components/docs/demos/photo-stack";
 import { ShelfDropDemo } from "@/components/docs/demos/shelf-drop";
 import { SmoothCaretDemo } from "@/components/docs/demos/smooth-caret";
 import { StampCollectionDemo } from "@/components/docs/demos/stamp-collection";
@@ -56,6 +57,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     SmoothCaretDemo,
     StackTypeDemo,
     ForecastListDemo,
+    PhotoStackDemo,
     ShelfDropDemo,
     StampCollectionDemo,
     StickerPeelDemo,
