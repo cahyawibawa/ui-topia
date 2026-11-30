@@ -1,12 +1,14 @@
 "use client";
 
+import { DemoPlayer } from "@/components/docs/demo-player";
+import { stampCollectionScript } from "@/components/docs/demo-scripts";
 import StampCollection from "@/registry/ui/stamp-collection";
 
-/** The collection draws its own stage. */
+/** The collection draws its own stage. The player adds a Play button that tours it. */
 export function StampCollectionDemo() {
   return (
-    <figure className="not-prose my-8" data-preview-target="stamp-collection">
+    <DemoPlayer script={stampCollectionScript} slug="stamp-collection">
       <StampCollection />
-    </figure>
+    </DemoPlayer>
   );
 }
