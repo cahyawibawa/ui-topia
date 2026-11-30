@@ -69,6 +69,16 @@ const pointerEvent = (type: string, x: number, y: number, down: boolean) =>
     clientY: y,
   });
 
+/** Where each cursor's tip is inside its own box, in px. */
+const HOTSPOT = { arrow: [1.2, 1.2], hand: [8.8, 0.7] } as const;
+
+const clickable = (el: Element) => {
+  const target = el.closest("button, a, [role=button]");
+  return (
+    !!target && !target.hasAttribute("disabled") && !target.closest("[inert]")
+  );
+};
+
 const aborted = () => new DOMException("The demo was stopped", "AbortError");
 
 /**
@@ -93,6 +103,8 @@ export function DemoPlayer({
   const root = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
+  const arrow = useRef<SVGSVGElement>(null);
+  const hand = useRef<SVGSVGElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const run = useRef<AbortController | null>(null);
   const [playing, setPlaying] = useState(false);
@@ -153,16 +165,30 @@ export function DemoPlayer({
     let over: Element | null = null;
     let pressed: Element | null = null;
 
+    let kind: keyof typeof HOTSPOT = "arrow";
+
     const place = () => {
       const r = node.getBoundingClientRect();
       const x = pos.x - r.left;
       const y = pos.y - r.top;
+      const [hx, hy] = HOTSPOT[kind];
       if (cursor.current) {
-        cursor.current.style.transform = `translate(${x - 5}px, ${y - 3}px)`;
+        cursor.current.style.transform = `translate(${x - hx}px, ${y - hy}px)`;
       }
       if (ring.current) {
         ring.current.style.transform = `translate(${x}px, ${y}px)`;
       }
+    };
+
+    // the arrow over bare stage, the pointing hand over anything you can press
+    const setKind = (next: keyof typeof HOTSPOT) => {
+      if (next === kind) return;
+      kind = next;
+      if (arrow.current)
+        arrow.current.style.opacity = next === "arrow" ? "1" : "0";
+      if (hand.current)
+        hand.current.style.opacity = next === "hand" ? "1" : "0";
+      place();
     };
 
     const sleep = (ms: number) =>
@@ -209,6 +235,7 @@ export function DemoPlayer({
           send(pressed, "pointermove", true);
         } else {
           const target = under();
+          setKind(clickable(target) ? "hand" : "arrow");
           if (target !== over) {
             if (over) send(over, "pointerout");
             send(target, "pointerover");
@@ -223,6 +250,7 @@ export function DemoPlayer({
 
     const down = () => {
       pressed = under();
+      setKind(clickable(pressed) ? "hand" : "arrow");
       setRing(true);
       send(pressed, "pointerdown", true);
     };
@@ -298,6 +326,7 @@ export function DemoPlayer({
       up();
       if (over) send(over, "pointerout");
       if (cursor.current) cursor.current.style.opacity = "0";
+      setKind("arrow");
       setCaption("");
       run.current = null;
       setPlaying(false);
@@ -325,24 +354,49 @@ export function DemoPlayer({
             data-demo-cursor
             ref={cursor}
           >
+            {/* the macOS arrow: black, edged in white */}
             <svg
-              className="drop-shadow-[0_2px_3px_rgb(0_0_0/0.4)]"
-              height="28"
-              viewBox="0 0 24 24"
-              width="28"
+              className="drop-shadow-[0_1px_1.5px_rgb(0_0_0/0.35)]"
+              height="20"
+              ref={arrow}
+              viewBox="0 0 14 20"
+              width="14"
             >
               <path
-                d="M5 3l14 8-6 2 4 7-3 1.5-4-7-5 4z"
-                fill="#fff"
-                stroke="#111"
+                d="M1.2 1.2V16.4L5 12.9L7.7 18.9L10.2 17.8L7.5 11.9H12.6Z"
+                fill="#000"
+                stroke="#fff"
                 strokeLinejoin="round"
-                strokeWidth="1.3"
+                strokeWidth="1.1"
+              />
+            </svg>
+            {/* the pointing hand: a white glove, edged in black */}
+            <svg
+              className="absolute top-0 left-0 opacity-0 drop-shadow-[0_1px_1.5px_rgb(0_0_0/0.35)]"
+              height="22"
+              ref={hand}
+              viewBox="0 0 22 24"
+              width="20"
+            >
+              <path
+                d="M8 2.2C8 1.2 9 .6 9.8 .6S11.5 1.2 11.5 2.2V9C12 8.7 12.6 8.6 13.1 8.7C13.9 8.9 14.4 9.4 14.5 9.9C15.1 9.6 15.7 9.6 16.3 9.8C17.1 10.1 17.5 10.6 17.6 11.2C18.2 11 18.8 11.1 19.3 11.3C20.2 11.7 20.5 12.4 20.5 13.1V17C20.5 19.6 19.2 21.4 18.6 22.4C18.5 22.6 18.3 22.8 18 22.8H10.6C10.3 22.8 10.1 22.6 9.9 22.4C8.5 20.4 5.3 15.8 4.4 14.2C4 13.5 4.2 12.8 4.7 12.5C5.3 12.1 6.1 12.2 6.7 12.9L8 14.4Z"
+                fill="#fff"
+                stroke="#000"
+                strokeLinejoin="round"
+                strokeWidth="1.1"
+              />
+              <path
+                d="M11.5 11.4V14.6M14.5 11.4V14.6M17.6 12.2V14.6"
+                fill="none"
+                stroke="#000"
+                strokeLinecap="round"
+                strokeWidth="0.9"
               />
             </svg>
           </div>
           <div
             aria-hidden
-            className="-mt-[22px] -ml-[22px] absolute top-0 left-0 size-11 scale-50 rounded-full border-2 border-foreground/60 bg-foreground/10 opacity-0 transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-[on=true]:scale-100"
+            className="-mt-3.5 -ml-3.5 absolute top-0 left-0 size-7 scale-50 rounded-full border-2 border-foreground/60 bg-foreground/10 opacity-0 transition-[opacity,scale] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] data-[on=true]:scale-100"
             data-demo-cursor
             ref={ring}
           />
