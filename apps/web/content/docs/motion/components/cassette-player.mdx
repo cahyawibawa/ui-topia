@@ -1,0 +1,105 @@
+---
+title: Cassette Player
+description: An audio player built into a cassette. The reels turn as it plays, the tape moves from one pack to the other, and the label is the seek bar.
+order: 12
+publishedAt: "2026-11-30"
+maker: dqnamo
+new: true
+---
+
+<CassettePlayerDemo />
+
+A cassette that plays. Press play and the two reels turn while the tape winds from the left pack to the right. The bar on the label is the seek bar, and the keys under the case play and pause, wind back to the start, and mute.
+
+Tab to the bar and use the arrow keys to move through the track, or `Page Up` and `Page Down` for bigger steps. Each key has a label, so a screen reader hears "Play One Small Step" and "Restart track" rather than an icon.
+
+## How it works
+
+- **The reels never wait on React.** The turn of the hubs and the size of the two tape packs are three custom properties (`--reel-rotation`, `--left-tape-scale`, `--right-tape-scale`) written straight to the case from a frame loop. Only the clock under the bar is state.
+- **A frame loop, not `timeupdate`.** The browser reports the time a few times a second, which would make a reel step. While the track plays, a `requestAnimationFrame` loop reads `currentTime` every frame so the reels turn smoothly.
+- **The tape is a ratio.** Progress through the track is the only input. The left pack shrinks from full to 60% as the right grows from 60% to full, so the tape appears to move across the window.
+- **Everything is sized in the case.** The window, the reels and the keys use container units, so the cassette scales to its width and keeps its proportions at any size.
+- **Restart is a rewind.** It does not jump. The time eases back to zero over 220 to 1000 ms, longer the further there is to go, and the reels spin back with it. If it was playing, it plays on from the start.
+- **Scrubbing holds the tape.** A press on the bar pauses the audio, so you hear nothing smeared while you drag, and it plays again on release if it was playing.
+- **The case is an object, the label is paper.** The case keeps its own dark colours in either theme, as a real one would. The label reads the theme's `card`, `primary` and `success`/`info` tokens.
+- **Reduced motion** skips the rewind and stops the reels turning.
+
+A source that fails to load, or a browser that blocks playback, shows its reason under the case rather than failing quietly.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="cassette-player"/>
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui-components/react lucide-react motion
+```
+
+<Step>Copy and paste the following code into your project, then update the import paths to match your setup.</Step>
+
+<ComponentSource name="cassette-player" title="components/ui/cassette-player/index.tsx" />
+
+</Steps>
+
+</TabsPanel>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import CassettePlayer from "@/components/ui/cassette-player";
+
+<CassettePlayer
+  audioSrc="/audio/one-small-step.mp3"
+  captionTracks={[
+    {
+      default: true,
+      label: "English",
+      src: "/audio/one-small-step.vtt",
+      srcLang: "en",
+    },
+  ]}
+  trackTitle="One Small Step"
+/>;
+```
+
+With no props it plays the bundled clip. Pass an `audioSrc` and a `trackTitle` for your own, and a `captionTracks` list for its captions.
+
+## API
+
+| Prop               | Type                                  | Default           | Description                                         |
+| ------------------ | ------------------------------------- | ----------------- | --------------------------------------------------- |
+| `audioSrc`         | `string`                              | the bundled clip  | The audio file. A new value is loaded as a new tape. |
+| `trackTitle`       | `string`                              | `"One Small Step"` or `"Untitled track"` | The title on the label.        |
+| `captionTracks`    | `readonly CassetteCaptionTrack[]`     | the clip's track  | `{ label, src, srcLang, default? }`, as `<track>` elements. |
+| `archiveLabel`     | `string`                              | `"Archive 11"`    | The small line above the title.                     |
+| `sideLabel`        | `string`                              | `"Side A"`        | The pill at the top right of the label.             |
+| `catalogueNumber`  | `string`                              | `"200769"`        | The number under the pill.                          |
+| `initialVolume`    | `number`                              | `0.78`            | From 0 to 1.                                        |
+| `loop`             | `boolean`                             | `true`            | Start again when the track ends.                    |
+| `preload`          | `"auto" \| "metadata" \| "none"`      | `"metadata"`      | Passed to the audio element.                        |
+| `onPlaybackChange` | `(isPlaying: boolean) => void`        | -                 | Called when it starts or stops.                     |
+| `onPlaybackError`  | `(error: unknown) => void`            | -                 | Called when a source fails or playback is blocked.  |
+| `className`        | `string`                              | -                 | Classes for the outer section.                      |
+
+## Audio
+
+The default clip is Neil Armstrong's first words on the Moon, 20 July 1969, from NASA's [historical sounds](https://www.nasa.gov/historical-sounds/) collection. NASA's audio is not copyrighted. The component loads it from `uitopia.vercel.app`, so an installed copy plays before you add your own.
+
+The design and the code are adapted from [dqnamo's cassette player](https://www.dqnamo.com/lab/cassette-player), restyled with this library's tokens.

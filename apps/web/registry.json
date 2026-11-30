@@ -4171,6 +4171,27 @@
       "categories": ["motion", "react"]
     },
     {
+      "name": "cassette-player",
+      "type": "registry:ui",
+      "title": "Cassette Player",
+      "description": "An audio player built into a cassette: the reels turn, the tape moves from one pack to the other, and the label doubles as the seek bar.",
+      "dependencies": [
+        "@base-ui-components/react",
+        "lucide-react",
+        "motion",
+        "react"
+      ],
+      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/cassette-player/index.tsx",
+          "path": "registry/ui/cassette-player/index.tsx"
+        }
+      ],
+      "categories": ["motion", "react"]
+    },
+    {
       "name": "specimen-stack",
       "type": "registry:ui",
       "title": "Specimen Stack",

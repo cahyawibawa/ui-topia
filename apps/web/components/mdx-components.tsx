@@ -6,6 +6,7 @@ import { ComponentPreview } from "@/components/component-preview";
 import { ComponentCollapse } from "@/components/component-preview-collapse";
 import { ComponentSource } from "@/components/component-source";
 import { CardStackTuner } from "@/components/docs/demos/card-stack-tuner";
+import { CassettePlayerDemo } from "@/components/docs/demos/cassette-player";
 import {
   ConcentricCardDemo,
   ConcentricPlaygroundDemo,
@@ -68,6 +69,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ForecastListDemo,
     MorphingToolbarDemo,
     PhotoStackDemo,
+    CassettePlayerDemo,
     ShelfDropDemo,
     SpecimenStackDemo,
     StampCollectionDemo,
