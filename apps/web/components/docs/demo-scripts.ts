@@ -179,3 +179,75 @@ export const photoStackScript: DemoScript = async (d) => {
   d.say("");
   await d.sleep(400);
 };
+
+export const morphingToolbarScript: DemoScript = async (d) => {
+  // every view's buttons stay in the DOM, so only the ones in the open view count
+  const tool = (name: string) => {
+    const el = d
+      .findAll(`button[aria-label="${name}"]`)
+      .find((button) => !button.closest("[inert]"));
+    if (!el) throw new Error(`Demo: no open button named ${name}`);
+    return el;
+  };
+  const press = async (name: string, ms = 650) => {
+    await d.hover(tool(name), ms);
+    await d.sleep(250);
+    await d.click();
+  };
+  // a path across the board, in shares of its width and height
+  const stroke = async (points: [number, number][]) => {
+    const r = d.find("canvas").getBoundingClientRect();
+    const at = ([fx, fy]: [number, number]): [number, number] => [
+      r.left + r.width * fx,
+      r.top + r.height * fy,
+    ];
+    const [first, ...rest] = points;
+    if (!first) return;
+    await d.moveTo(...at(first), 650);
+    await d.sleep(150);
+    d.down();
+    for (const point of rest) await d.moveTo(...at(point), 260);
+    d.up();
+  };
+
+  await d.sleep(600);
+  d.say("Pick the pen");
+  await press("Pen");
+  await d.sleep(1200);
+  d.say("Its options open in the same bar");
+  await press("Orange", 600);
+  await d.sleep(600);
+  d.say("Draw on the board");
+  await stroke([
+    [0.2, 0.55],
+    [0.28, 0.3],
+    [0.36, 0.6],
+    [0.44, 0.3],
+    [0.52, 0.6],
+    [0.6, 0.34],
+    [0.7, 0.5],
+  ]);
+  await d.sleep(800);
+  d.say("The pen's glyph flies across to become Back");
+  await press("Back to tools");
+  await d.sleep(1400);
+  d.say("Shapes have their own view");
+  await press("Shapes");
+  await d.sleep(1200);
+  await press("Ellipse", 600);
+  await d.sleep(500);
+  await stroke([
+    [0.62, 0.18],
+    [0.84, 0.5],
+  ]);
+  await d.sleep(800);
+  await press("Back to tools");
+  await d.sleep(1300);
+  d.say("Undo takes it back");
+  await press("Undo");
+  await d.sleep(900);
+  await press("Undo", 300);
+  await d.sleep(1200);
+  d.say("");
+  await d.sleep(400);
+};

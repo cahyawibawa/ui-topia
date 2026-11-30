@@ -94,11 +94,14 @@ export function DemoPlayer({
   children,
   script,
   slug,
+  captionAt = "bottom",
 }: {
   children: React.ReactNode;
   script: DemoScript;
   /** The preview this figure is recorded for. */
   slug: string;
+  /** Where the subtitle sits, for a demo whose action is at the foot of the stage. */
+  captionAt?: "bottom" | "top";
 }) {
   const root = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -409,10 +412,16 @@ export function DemoPlayer({
             // its own dark band. The text stays while the line fades out, so it
             // never empties before it has gone.
             <div
-              className="-translate-y-full pointer-events-none absolute"
+              className={cn(
+                "pointer-events-none absolute",
+                captionAt === "bottom" && "-translate-y-full",
+              )}
               style={{
                 left: stage.left,
-                top: stage.top + stage.height - 22,
+                top:
+                  captionAt === "bottom"
+                    ? stage.top + stage.height - 22
+                    : stage.top + 22,
                 width: stage.width,
               }}
             >
