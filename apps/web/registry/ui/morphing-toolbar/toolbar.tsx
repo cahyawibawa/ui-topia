@@ -457,22 +457,28 @@ export function Toolbar({
   const fitScale = useMotionValue(1);
   const target = useRef(0);
   const prev = useRef<View>(view);
-  const ghosts = useRef<Animation[]>([]);
+  /** each running flight's way of ending itself, in order, right now */
+  const ghosts = useRef<Array<() => void>>([]);
   const fly = useRef(springEasing(640, 44));
+
+  // on a stage narrower than the view, the whole dock shrinks to fit, though
+  // never below half, so a very narrow stage can still clip it
+  const scaleFor = useCallback((w: number) => {
+    const host = dock.current?.closest<HTMLElement>("[data-board]");
+    const room = host ? host.clientWidth - 16 : w;
+    return w > 0 ? Math.min(1, Math.max(0.5, room / w)) : 1;
+  }, []);
 
   const fit = useCallback(
     (w: number, jump: boolean) => {
       target.current = w;
       if (jump) barW.jump(w);
       else animate(barW, w, WIDTH);
-      // on a stage narrower than the view, the whole dock shrinks to fit
-      const host = dock.current?.closest<HTMLElement>("[data-board]");
-      const room = host ? host.clientWidth - 16 : w;
-      const next = w > 0 ? Math.min(1, Math.max(0.5, room / w)) : 1;
+      const next = scaleFor(w);
       if (jump) fitScale.jump(next);
       else animate(fitScale, next, WIDTH);
     },
-    [barW, fitScale],
+    [barW, fitScale, scaleFor],
   );
 
   // and a stage that resizes under a still view refits it
@@ -489,12 +495,14 @@ export function Toolbar({
   // first width once the font has landed, and the dock's rise on arrival
   const rose = useRef(false);
   useEffect(() => {
+    // closed once the work has run, not once it was scheduled: StrictMode runs
+    // this effect twice, and the first run is cancelled before its font is ready
     if (rose.current) return;
-    rose.current = true;
     let alive = true;
     const el = views.current.main;
     document.fonts.ready.then(() => {
       if (!alive || !el) return;
+      rose.current = true;
       fit(el.offsetWidth, true);
       if (!reduce && dock.current) {
         const rise = springEasing(480, 34);
@@ -575,14 +583,19 @@ export function Toolbar({
       });
       host.append(g);
 
-      // the chosen tool's background is the row's glider, not the button
-      const glider =
-        dst.dataset.active === "true"
-          ? dst.parentElement?.querySelector<HTMLElement>(":scope > span")
+      // the chosen tool's background is the row's glider, not the button, and
+      // either end can be the chosen one: the main view's tool on the way in,
+      // the same tool on the way back
+      const gliderOf = (el: HTMLElement) =>
+        el.dataset.active === "true"
+          ? el.parentElement?.querySelector<HTMLElement>(":scope > span")
           : null;
+      const gliders = [gliderOf(dst), gliderOf(src)].filter(
+        (el): el is HTMLElement => el != null,
+      );
       dst.style.visibility = "hidden";
       src.style.visibility = "hidden";
-      if (glider) glider.style.visibility = "hidden";
+      for (const el of gliders) el.style.visibility = "hidden";
 
       const ax = a.left - d.left;
       const ay = a.top - d.top;
@@ -617,12 +630,19 @@ export function Toolbar({
       const done = () => {
         dst.style.visibility = "";
         src.style.visibility = "";
-        if (glider) glider.style.visibility = "";
+        for (const el of gliders) el.style.visibility = "";
         g.remove();
       };
       geo.onfinish = done;
       geo.oncancel = done;
-      ghosts.current.push(geo);
+      // `finish()` settles on a later task, which can be after a newer flight has
+      // hidden the same buttons and would unhide them mid-air. This settles now.
+      ghosts.current.push(() => {
+        geo.onfinish = null;
+        geo.oncancel = null;
+        geo.cancel();
+        done();
+      });
     },
     [],
   );
@@ -637,7 +657,7 @@ export function Toolbar({
     const newV = views.current[view];
     if (!oldV || !newV) return;
 
-    for (const a of ghosts.current) a.finish();
+    for (const settle of ghosts.current) settle();
     ghosts.current = [];
 
     const active = document.activeElement;
@@ -663,6 +683,21 @@ export function Toolbar({
         a: src.getBoundingClientRect(),
         b: dst.getBoundingClientRect(),
       }));
+
+    // The dock scales about its centre as it fits, so the destination moves
+    // while the clone travels. Land on where it will be, which is its rect
+    // carried through the same scale about the same point.
+    const bar = dock.current?.getBoundingClientRect();
+    const k = scaleFor(newV.offsetWidth) / (fitScale.get() || 1);
+    const cx = bar ? bar.left + bar.width / 2 : 0;
+    const cy = bar ? bar.top + bar.height / 2 : 0;
+    const landing = (r: DOMRect) =>
+      DOMRect.fromRect({
+        x: cx + (r.left - cx) * k,
+        y: cy + (r.top - cy) * k,
+        width: r.width * k,
+        height: r.height * k,
+      });
 
     fit(newV.offsetWidth, reduce);
 
@@ -690,7 +725,7 @@ export function Toolbar({
         ],
         { duration: 220, delay: 25, easing: EASE_OUT, fill: "backwards" },
       );
-      for (const p of pairs) flyAcross(p.src, p.dst, p.a, p.b);
+      for (const p of pairs) flyAcross(p.src, p.dst, p.a, landing(p.b));
     } else {
       // fewer and gentler, not none: the views cross-fade, nothing travels
       oldV.animate([{ opacity: oldOpacity }, { opacity: 0 }], {
@@ -709,7 +744,7 @@ export function Toolbar({
         .querySelector<HTMLElement>("button:not(:disabled), [tabindex='0']")
         ?.focus({ preventScroll: true });
     }
-  }, [dir, fit, flyAcross, reduce, view]);
+  }, [dir, fit, fitScale, flyAcross, reduce, scaleFor, view]);
 
   const on = (v: View) => view === v;
   const viewClass = cn(
