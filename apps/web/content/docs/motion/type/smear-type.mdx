@@ -1,0 +1,80 @@
+---
+title: Smear Type
+description: Two lines of heavy capitals uncovered by a glowing cloud, smeared sideways while half hidden.
+order: 5
+publishedAt: "2026-11-30"
+maker: arlan
+---
+
+<SmearTypeDemo />
+
+Two lines of heavy capitals sit on a saturated ground. A soft cloud in the ground's own colour uncovers them, its edge glowing a hotter hue. Where the type is half hidden it smears sideways, then slides the last few pixels into place, while pale ribbons churn through the ground and blobs of ink streak across.
+
+## How it works
+
+The motion is not computed. Every frame of a 48-frame loop, 50ms a frame, was traced into five grey layers on a 5 pixel grid, and the shader plays them back a frame at a time.
+
+- **Ribbons.** The ground mixes toward the ribbon colour by this layer.
+- **Rim.** Where the cloud's glowing edge lies.
+- **Reveal.** How much of the type shows.
+- **Smudge.** How much of it is still sharp. The rest of the reveal is drawn smeared 30 by 8 pixels.
+- **Streaks.** The ghost streaks outside the lines.
+- **Ink.** Traced at 3 pixels, on the seven frames that have it.
+
+Only the type is the visual's own, so any two lines work. Over the lines the traced layers only say where and when: the cloud's shape is the type itself blurred 26 by 12 pixels into one long mass. The two lines then slide the last 20 and 40 pixels into place, on frames 19 to 22 and 26 to 29.
+
+It pauses off screen and on a hidden tab. Under reduced motion it draws frame 37 once, both lines in with a small cloud over their middle, and never starts the loop. The canvas pixel ratio is capped at 2, and the WebGL context is released on unmount.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="smear-type"/>
+
+Then copy `layers.webp` and `ink.webp` into `public/smear-type/`. They are the traced layers the effect plays, and they are served as static files.
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="smear-type" title="components/ui/smear-type/index.tsx" />
+
+<Step>Add `engine.ts`, `params.ts` and `dispose.ts` next to it, and the `use-pause` hook. Then update the import paths to match your project setup.</Step>
+
+<Step>Serve `layers.webp` and `ink.webp` from `public/smear-type/`, or change `LAYERS_URL` and `INK_URL` in `params.ts` to where you put them.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import SmearType from "@/components/ui/smear-type";
+
+<div className="aspect-square">
+  <SmearType lines={["DESIGN THAT", "MOVES YOU"]} />
+</div>;
+```
+
+The effect fills its box and is drawn for a 1:1 scene, so the box should keep that ratio. It takes exactly two lines, and any two work. Capitals read best, and a line wider than the scene allows is set smaller. The type comes from `--font-sans`, and the layout is measured from the live font. A wide grotesque reads best.
+
+| Prop | Default | What it changes |
+|-|-|-|
+| `lines` | `["DESIGN THAT", "MOVES YOU"]` | The two lines. |
+| `colours` | blue ground, cyan rim | `ground`, `ribbon`, `rim`, `type` and `ink`. The rim reads best as a hotter shift of the ground. |
+| `weight` | `500` | The weight the face is drawn at. |
+| `speed` | `1` | Playback rate of the 48-frame loop. |
+| `fontVar` | `--font-sans` | The CSS variable holding the font family. |

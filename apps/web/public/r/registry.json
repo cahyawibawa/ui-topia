@@ -4399,6 +4399,37 @@
       "categories": ["motion", "react", "type"]
     },
     {
+      "name": "smear-type",
+      "type": "registry:ui",
+      "title": "Smear Type",
+      "description": "Two lines of heavy capitals uncovered by a glowing cloud, smeared sideways while half hidden, over churning ribbons and streaks of ink.",
+      "dependencies": ["react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/smear-type/index.tsx",
+          "path": "registry/ui/smear-type/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/smear-type/engine.ts",
+          "path": "registry/ui/smear-type/engine.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/smear-type/params.ts",
+          "path": "registry/ui/smear-type/params.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/smear-type/dispose.ts",
+          "path": "registry/ui/smear-type/dispose.ts"
+        }
+      ],
+      "categories": ["motion", "react", "type"]
+    },
+    {
       "name": "text-loop",
       "type": "registry:component",
       "title": "Text Loop",

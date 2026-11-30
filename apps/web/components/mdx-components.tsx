@@ -31,7 +31,11 @@ import {
 } from "@/components/docs/demos/tabular-numbers";
 import { TearCalendarDemo } from "@/components/docs/demos/tear-calendar";
 import { TextRevealDemo } from "@/components/docs/demos/text-reveal";
-import { StackTypeDemo, WarpTypeDemo } from "@/components/docs/demos/type";
+import {
+  SmearTypeDemo,
+  StackTypeDemo,
+  WarpTypeDemo,
+} from "@/components/docs/demos/type";
 import { MakerCredit } from "@/components/docs/maker-credit";
 import { Callout, DocsPre, Step, Steps } from "@/components/docs/mdx";
 import { ResourceGroup } from "@/components/docs/resources";
@@ -68,6 +72,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     StickerPeelDemo,
     TearCalendarDemo,
     TextRevealDemo,
+    SmearTypeDemo,
     WarpTypeDemo,
     ConcentricPlaygroundDemo,
     FontSmoothingCompareDemo,
