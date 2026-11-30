@@ -178,7 +178,7 @@ export const Card = memo(function Card({
           className="min-h-0 flex-1 shadow-[inset_0_0_0_1px_rgb(0_0_0/0.06)]"
           style={{
             borderRadius: CARD.r * 0.55,
-            backgroundImage: `url(${s.texture ?? s.src})`,
+            backgroundImage: `url(${JSON.stringify(s.texture ?? s.src)})`,
             backgroundSize: s.texture ? "cover" : "260%",
             backgroundPosition: s.texture ? "50% 50%" : "50% 58%",
           }}

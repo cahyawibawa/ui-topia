@@ -465,8 +465,22 @@ function Fan({
         close();
       }
     };
+    // some browsers click a button on Space keyup even after keydown was handled
+    const onKeyUp = (e: KeyboardEvent) => {
+      const el = document.activeElement;
+      if (
+        e.key === " " &&
+        el instanceof HTMLElement &&
+        el.dataset.card !== undefined
+      )
+        e.preventDefault();
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keyup", onKeyUp);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("keyup", onKeyUp);
+    };
   }, [close, flipOver, go, open]);
 
   // a sideways wheel browses, and a vertical one is left to the page
@@ -525,10 +539,13 @@ function Fan({
     const d = l.down;
     if (!d) return;
     const dx = e.clientX - d.x;
-    if (!d.moved && Math.abs(dx) > 6 && l.sel < 0) {
+    if (!d.moved && Math.abs(dx) > 6) {
       d.moved = true;
-      l.dragging = true;
-      stage.current?.setAttribute("data-carry", "true");
+      // an inspected card holds the fan still, but the slide still is not a press
+      if (l.sel < 0) {
+        l.dragging = true;
+        stage.current?.setAttribute("data-carry", "true");
+      }
     }
     if (!l.dragging) return;
     const step = l.W * 0.55;
@@ -553,10 +570,11 @@ function Fan({
     if (!d) return;
     if (l.dragging) {
       // a throw lands where its momentum would carry it
-      const v = clamp(l.dragV, -14, 14);
+      // a pause before release is not a throw
+      const v = performance.now() - l.lastT > 90 ? 0 : clamp(l.dragV, -14, 14);
       l.target = clamp(Math.round(l.pos.x + v * 0.22), 0, N - 1);
       l.pos.v = v;
-    } else if (e.type === "pointerup") {
+    } else if (e.type === "pointerup" && !d.moved) {
       if (d.card >= 0) press(d.card);
       else if (l.liftT) close();
     }
@@ -571,7 +589,7 @@ function Fan({
     "relative inline-flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full bg-background text-muted-foreground shadow-[0_0_0_1px_rgba(0,0,0,0.08),0_1px_2px_rgba(0,0,0,0.06)] transition-[background-color,color,scale] duration-150 ease-out dark:shadow-[0_0_0_1px_rgba(255,255,255,0.1)]",
     // a 40px hit area around the 32px button
     "after:absolute after:-inset-1 after:content-['']",
-    "hover:bg-card hover:text-foreground active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-50 disabled:active:scale-100",
+    "hover:bg-card hover:text-foreground active:scale-[0.96] aria-disabled:cursor-not-allowed aria-disabled:opacity-50 aria-disabled:active:scale-100",
     "focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2",
   );
 
@@ -635,7 +653,7 @@ function Fan({
                     type="button"
                     data-nav=""
                     aria-label="Previous card"
-                    disabled={active === 0}
+                    aria-disabled={active === 0}
                     onClick={() => go(live.current.target - 1)}
                     className={NAV}
                   />
@@ -663,7 +681,7 @@ function Fan({
                     type="button"
                     data-nav=""
                     aria-label="Next card"
-                    disabled={active === N - 1}
+                    aria-disabled={active === N - 1}
                     onClick={() => go(live.current.target + 1)}
                     className={NAV}
                   />
