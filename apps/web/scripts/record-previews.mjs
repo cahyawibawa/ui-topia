@@ -48,7 +48,7 @@ const GESTURES = {
   },
   "smear-type": {
     path: "/docs/motion/type/smear-type",
-    loop: 4.8,
+    loop: 2.4,
     target: '[data-preview-target="smear-type"]',
     clip: { height: 280, width: 448 },
     async perform() {
