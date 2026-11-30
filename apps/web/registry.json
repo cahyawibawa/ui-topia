@@ -4399,6 +4399,32 @@
       "categories": ["motion", "react", "type"]
     },
     {
+      "name": "roll-type",
+      "type": "registry:ui",
+      "title": "Roll Type",
+      "description": "Short phrases taking turns word by word, each word rolling up off an unseen drum through glass as the next phrase rolls in.",
+      "dependencies": ["react"],
+      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "files": [
+        {
+          "type": "registry:ui",
+          "target": "components/ui/roll-type/index.tsx",
+          "path": "registry/ui/roll-type/index.tsx"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/roll-type/engine.ts",
+          "path": "registry/ui/roll-type/engine.ts"
+        },
+        {
+          "type": "registry:lib",
+          "target": "components/ui/roll-type/params.ts",
+          "path": "registry/ui/roll-type/params.ts"
+        }
+      ],
+      "categories": ["motion", "react", "type"]
+    },
+    {
       "name": "shutter-type",
       "type": "registry:ui",
       "title": "Shutter Type",

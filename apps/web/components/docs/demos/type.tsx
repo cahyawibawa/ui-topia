@@ -1,5 +1,6 @@
 "use client";
 
+import RollType from "@/registry/ui/roll-type";
 import ShutterType from "@/registry/ui/shutter-type";
 import SmearType from "@/registry/ui/smear-type";
 import StackType from "@/registry/ui/stack-type";
@@ -46,6 +47,17 @@ export function ShutterTypeDemo() {
       data-preview-target="shutter-type"
     >
       <ShutterType />
+    </figure>
+  );
+}
+
+export function RollTypeDemo() {
+  return (
+    <figure
+      className="not-prose my-8 aspect-video overflow-hidden rounded-2xl"
+      data-preview-target="roll-type"
+    >
+      <RollType />
     </figure>
   );
 }
