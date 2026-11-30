@@ -156,7 +156,7 @@ const isEditable = (target: EventTarget | null) =>
     target.matches("input, textarea, select, [contenteditable]"));
 
 export interface PhotoStackProps {
-  /** the pile, front first. Defaults to five drawn places. */
+  /** the pile, front first. Defaults to six pictures hosted on the UI/TOPIA site. */
   photos?: readonly Photo[];
   /** width over height of every photo in `photos` */
   aspect?: number;
@@ -724,7 +724,7 @@ function PhotoStackInner({
                     front ? "cursor-grab" : "cursor-pointer",
                   )}
                 >
-                  {/* biome-ignore lint/performance/noImgElement: a drawn data URI or a caller's own URL, which next/image has nothing to optimise */}
+                  {/* biome-ignore lint/performance/noImgElement: a pre-sized file or a caller's own URL, which next/image has nothing to optimise */}
                   <img
                     src={photo.src}
                     alt=""

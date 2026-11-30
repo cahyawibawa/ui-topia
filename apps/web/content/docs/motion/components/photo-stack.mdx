@@ -9,7 +9,7 @@ new: true
 
 <PhotoStackDemo />
 
-Five photos sit in a loose pile. Drag the top one off either side and it carries on out, then tucks in at the back while the next comes forward. Press any photo, the top one or a sliver of one behind it, and it opens at full size with its neighbours beside it as a carousel. Swipe the carousel, use its arrows, or press `Escape` to put the pile back.
+Six photos sit in a loose pile. Drag the top one off either side and it carries on out, then tucks in at the back while the next comes forward. Press any photo, the top one or a sliver of one behind it, and it opens at full size with its neighbours beside it as a carousel. Swipe the carousel, use its arrows, or press `Escape` to put the pile back.
 
 With the keyboard, `Tab` to the top photo, press `←` or `→` to send it to the back, or `Enter` to open it. Once a photo is open, `←` and `→` walk the carousel and `Escape` closes it.
 
@@ -83,7 +83,18 @@ The component draws its own stage and fits the photos to it. Pass your own pile 
 
 | Prop        | Type                | Default        | Description                                            |
 | ----------- | ------------------- | -------------- | ------------------------------------------------------ |
-| `photos`    | `readonly Photo[]`  | five drawings  | The pile, top first. A photo is `{ id, title, src }`.  |
+| `photos`    | `readonly Photo[]`  | six pictures   | The pile, top first. A photo is `{ id, title, src }`.  |
 | `aspect`    | `number`            | `0.8`          | Width over height of every photo.                      |
 | `hint`      | `string \| false`   | a short line   | The line under the stage. `false` hides it.            |
 | `className` | `string`            | -              | Classes for the outer wrapper.                         |
+
+## Photos
+
+The default pile is six public-domain works from the Metropolitan Museum of Art's [Open Access](https://www.metmuseum.org/about-the-met/policies-and-documents/open-access) collection, released under CC0. Each is cropped to a 4:5 portrait, softened, saturated and grained so they read as one set, and they are hosted on this site, so the component adds no image weight to your bundle. Pass your own `photos` for anything you ship.
+
+- **Hawkmoth**: Nicolaas Struyk, [A Moth](https://www.metmuseum.org/art/collection/search/400112)
+- **Iris**: Goodwin & Company, [Iris (Iris Germanica)](https://www.metmuseum.org/art/collection/search/400593), 1890
+- **Turquoise wave**: Christopher Dresser, [Wave bowl](https://www.metmuseum.org/art/collection/search/210899), ca. 1880
+- **Peacock feather**: [Peacock feather brooch](https://www.metmuseum.org/art/collection/search/719116), late 19th century
+- **Mountain mist**: Soga Shōhaku, [Mountain Landscape](https://www.metmuseum.org/art/collection/search/49079), ca. 1761-63
+- **Phoenix**: [Rank Badge with Peacock](https://www.metmuseum.org/art/collection/search/69078), 18th century
