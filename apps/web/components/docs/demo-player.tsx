@@ -383,21 +383,21 @@ export function DemoPlayer({
               render={
                 <button
                   aria-label={playing ? "Stop demo" : "Play demo"}
-                  className="absolute z-50 grid size-10 place-items-center rounded-full bg-background text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.08)] outline-none transition-[background-color,scale] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]"
+                  className="after:-inset-1 absolute z-50 grid size-8 place-items-center rounded-full bg-background/50 text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.08)] outline-none backdrop-blur-sm transition-[background-color,scale] duration-150 after:absolute hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]"
                   data-demo-play
                   onClick={play}
                   style={{
-                    left: stage.left + stage.width - 40 - 12,
-                    top: stage.top + stage.height - 40 - 12,
+                    left: stage.left + stage.width - 32 - 12,
+                    top: stage.top + stage.height - 32 - 12,
                   }}
                   type="button"
                 />
               }
             >
               {playing ? (
-                <Square className="size-3.5 fill-current" />
+                <Square className="size-3 fill-current" />
               ) : (
-                <Play className="size-4 translate-x-px fill-current" />
+                <Play className="size-3.5 translate-x-px fill-current" />
               )}
             </TooltipTrigger>
             <TooltipPopup side="top">

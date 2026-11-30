@@ -224,7 +224,7 @@ export default function ShelfDrop({
             }}
             inert={!anyFallen}
             className={cn(
-              "min-h-10 rounded-full bg-background px-4 text-muted-foreground text-xs outline-none ring-1 ring-border transition-colors duration-150 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+              "after:-inset-1.5 relative min-h-7 rounded-full bg-background/50 px-3 text-[11px] text-muted-foreground outline-none ring-1 ring-border backdrop-blur-sm transition-colors duration-150 after:absolute hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
               anyFallen && "pointer-events-auto cursor-pointer",
             )}
             initial={false}
