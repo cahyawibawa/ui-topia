@@ -64,20 +64,26 @@ export const stampCollectionScript: DemoScript = async (d) => {
 };
 
 export const stickerPeelScript: DemoScript = async (d) => {
-  const sticker = (name: string) => labelled(d, `${name} sticker`);
+  // by position and not by name, so the tour works on whichever set is swapped in
+  const sticker = (n: number) => {
+    const all = d.findAll("button[aria-describedby]");
+    const el = all[n % all.length];
+    if (!el) throw new Error("Demo: no stickers on the board");
+    return el;
+  };
 
   await d.sleep(600);
   d.say("Press a sticker and pull");
-  await d.drag(sticker("Star"), [0.8, 0.55], [150, -40], 900);
+  await d.drag(sticker(0), [0.8, 0.55], [150, -40], 900);
   d.say("Let go to stick it somewhere new");
   await d.sleep(1300);
   d.say("Peel any sticker, in any direction");
-  await d.drag(sticker("Lightning"), [0.8, 0.55], [150, 10], 900);
+  await d.drag(sticker(3), [0.2, 0.55], [-130, 30], 900);
   await d.sleep(900);
-  await d.drag(sticker("Speech bubble"), [0.8, 0.55], [-90, 60], 800);
+  await d.drag(sticker(6), [0.2, 0.55], [-110, -60], 800);
   await d.sleep(900);
   d.say("Each one is cut to its own shape");
-  await d.drag(sticker("Orbit"), [0.8, 0.55], [130, 50], 900);
+  await d.drag(sticker(5), [0.8, 0.55], [130, -45], 900);
   await d.sleep(1500);
   d.say("");
   await d.sleep(400);

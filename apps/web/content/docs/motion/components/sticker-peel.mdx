@@ -1,6 +1,6 @@
 ---
 title: Sticker Peel
-description: Five die-cut stickers on a board. Press one and pull to peel it back over itself.
+description: Die-cut stickers on a board, in a set you can swap. Press one and pull to peel it back over itself.
 order: 6
 publishedAt: "2026-11-29"
 maker: sanyam
@@ -9,7 +9,7 @@ new: true
 
 <StickerPeelDemo />
 
-Five printed vinyl stickers lie loose on a board. Press one and pull: the paper under your hand folds back over the rest of itself and what shows is its own backing. Keep pulling and the last of the adhesive lets go, after which the sticker follows you with the fold trailing behind. Let go and it lies down flat wherever you dropped it, leaving a dashed die-cut outline where it was while it is up.
+Printed vinyl stickers lie loose on a board. Press one and pull: the paper under your hand folds back over the rest of itself and what shows is its own backing. Keep pulling and the last of the adhesive lets go, after which the sticker follows you with the fold trailing behind. Let go and it lies down flat wherever you dropped it, leaving a dashed die-cut outline where it was while it is up.
 
 With the keyboard, tab to a sticker and use the arrow keys. A tap moves it a step with a small curl, and holding a key builds a longer peel.
 
@@ -64,4 +64,34 @@ import StickerPeel from "@/components/ui/sticker-peel";
 <StickerPeel />;
 ```
 
-The component draws its own board, a light 1.55:1 surface that fills the width of its container, with a short hint underneath. Pass `className` to change the outer wrapper. The stickers are the `STICKERS` array in `motifs.tsx`, each a single die-cut path plus its print, and the fold geometry and its constants are in `peel.ts`. The sticker inks keep their own palette, since a printed sticker's colours are the object.
+The component draws its own board, a light 1.55:1 surface that fills the width of its container, with a short hint underneath. Pass `className` to change the outer wrapper, and `stickers` to change what lies on it. A sticker is a single die-cut path, its print, its inks and where it rests, defined by the `StickerDef` type in `motifs.tsx`, and the fold geometry and its constants are in `peel.ts`. The sticker inks keep their own palette, since a printed sticker's colours are the object.
+
+## Swapping the stickers
+
+The default set is eight streetwear stickers in `streetwear.tsx`. `ICONS` in `motifs.tsx` is the original five, and the toggle above swaps between them.
+
+```tsx
+import StickerPeel from "@/components/ui/sticker-peel";
+import { ICONS } from "@/components/ui/sticker-peel/motifs";
+
+<StickerPeel stickers={ICONS} />;
+```
+
+A new set of ids is a new board and the pile starts over; the same ids in a new array do not. To make your own, write a `StickerDef`: a `cut` path drawn in a 100 unit box centred on the origin, an `ink` for the vinyl, its gloss, its edge and its print, and the `art` itself as SVG in the same box. `scalloped` and `star` in `motifs.tsx` draw the two shapes that are tedious by hand.
+
+```tsx
+const sticker: StickerDef = {
+  id: "moon",
+  label: "Moon sticker",
+  cut: "M 0 -44 A 44 44 0 1 1 0 44 A 44 44 0 1 1 0 -44 Z",
+  ink: { face: "#1b2a5a", glow: "#4c63b6", edge: "#0e1735", mark: "#f6efd6" },
+  art: <circle r="18" fill="#f6efd6" />,
+  at: { x: 0.5, y: 0.5 },
+  size: 0.32,
+  angle: -6,
+};
+```
+
+### About the streetwear set
+
+Every sticker in it is original. They are drawn from genres, such as the box logo, the outdoor-tech shield and the workwear label, and the names on them are invented. None copies a real brand's mark, lettering or colours. A real logo is somebody's trademark and its artwork is copyrighted, so it does not belong in a registry that other projects copy from. Pass your own `stickers` for artwork you have the rights to.
