@@ -68,11 +68,15 @@ const NEW_MAX = 3;
 const newUrls = new Set(
   publishedDocs
     .flatMap((doc) =>
-      doc.new === true && doc.publishedAt
+      doc.new === true && doc.status !== "soon" && doc.publishedAt
         ? [{ at: new Date(doc.publishedAt).getTime(), url: doc.url }]
         : [],
     )
-    .filter(({ at }) => Date.now() - at <= NEW_DAYS * 24 * 60 * 60 * 1000)
+    // not in the future either: a page dated ahead of time hasn't shipped yet
+    .filter(
+      ({ at }) =>
+        at <= Date.now() && Date.now() - at <= NEW_DAYS * 24 * 60 * 60 * 1000,
+    )
     .sort((a, b) => b.at - a.at)
     .slice(0, NEW_MAX)
     .map(({ url }) => url),
@@ -81,7 +85,8 @@ const newUrls = new Set(
 /**
  * Whether the sidebar tags a doc "new": opt in with `new: true` in its
  * frontmatter. The tag lapses NEW_DAYS after `publishedAt` and is capped at the
- * NEW_MAX newest docs, so nothing needs cleaning up by hand.
+ * NEW_MAX newest docs, so nothing needs cleaning up by hand. It is read when the
+ * site is built, so a tag can outlive its week until the next deploy.
  */
 export function isNew(doc: Doc) {
   return newUrls.has(doc.url);
