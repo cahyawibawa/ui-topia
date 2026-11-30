@@ -8,7 +8,7 @@
 import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { STICKERS } from "./motifs";
+import type { StickerDef } from "./motifs";
 import {
   ARM,
   add,
@@ -27,9 +27,10 @@ import {
   type Vec,
 } from "./peel";
 import { type Paint, Sticker } from "./sticker";
+import { STREETWEAR } from "./streetwear";
 
 /*
- * Five stickers loose on a board. Press one and pull, and it peels: the paper
+ * Stickers loose on a board. Press one and pull, and it peels: the paper
  * under your hand folds back over the rest of itself and what is on top is its
  * own backing. Keep pulling and the last of it lets go, after which it follows
  * you with the fold trailing behind, and it lies down flat wherever it is
@@ -134,16 +135,42 @@ function toward(from: Vec, to: Vec, k: number): Vec {
 export interface StickerPeelProps {
   /** classes for the outer wrapper, which holds the board and its hint */
   className?: string;
+  /**
+   * What lies on the board, back to front. Any set of die cuts and prints: the
+   * default is `STREETWEAR` and `ICONS` is the original five. A different set of
+   * ids is a different board, so the pile starts over; the same ids in a new
+   * array do not.
+   */
+  stickers?: readonly StickerDef[];
 }
 
-export default function StickerPeel({ className }: StickerPeelProps) {
+export default function StickerPeel({
+  className,
+  stickers = STREETWEAR,
+}: StickerPeelProps) {
+  // every body, paint and pile slot is sized to the set, so a new set is a new board
+  const identity = JSON.stringify(stickers.map((sticker) => sticker.id));
+  return <Board className={className} key={identity} stickers={stickers} />;
+}
+
+function Board({
+  className,
+  stickers,
+}: {
+  className?: string;
+  stickers: readonly StickerDef[];
+}) {
   // colons are legal in an id and awkward inside `url(#...)`, so they go
   const uid = useId().replace(/:/g, "");
   const hintId = `${uid}-hint`;
   const [stage, setStage] = useState<Board>({ width: 0, height: 0 });
   /* The pile order, and the only state in this component: a press puts one
      sticker on top, and nothing else here renders at all. */
-  const [order, setOrder] = useState(() => STICKERS.map((_, i) => i));
+  const [order, setOrder] = useState(() => stickers.map((_, i) => i));
+  /* The callbacks and the frame loop read the set from here, so a parent that
+     passes a fresh array each render does not rebuild them. */
+  const defs = useRef(stickers);
+  defs.current = stickers;
 
   const boardRef = useRef<HTMLDivElement>(null);
   const paints = useRef<Paint[]>([]);
@@ -193,7 +220,7 @@ export default function StickerPeel({ className }: StickerPeelProps) {
     let busy = false;
 
     bodies.current.forEach((body, index) => {
-      const def = STICKERS[index];
+      const def = defs.current[index];
       if (!def) return;
       const width = def.size * size.height;
       const px = width / BOX;
@@ -347,7 +374,7 @@ export default function StickerPeel({ className }: StickerPeelProps) {
    * The scatter, and what a resize does to an arrangement someone has made.
    *
    * The bodies are kept in board pixels, since that is what every frame reads,
-   * so a resize rescales them rather than re-seeding. Putting five stickers
+   * so a resize rescales them rather than re-seeding. Putting the stickers
    * back where they started because a window was dragged wider is the one thing
    * this cannot do.
    */
@@ -357,7 +384,7 @@ export default function StickerPeel({ className }: StickerPeelProps) {
     board.current = stage;
 
     if (bodies.current.length === 0) {
-      bodies.current = STICKERS.map((def) => {
+      bodies.current = defs.current.map((def) => {
         const at = { x: def.at.x * stage.width, y: def.at.y * stage.height };
         return {
           base: at,
@@ -400,7 +427,7 @@ export default function StickerPeel({ className }: StickerPeelProps) {
     (index: number, event: React.PointerEvent<HTMLButtonElement>) => {
       const node = boardRef.current;
       const body = bodies.current[index];
-      const def = STICKERS[index];
+      const def = defs.current[index];
       if (!node || !body || !def || held.current !== null) return;
       // a mouse drags with the primary button only; touch and pen report 0
       if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -470,7 +497,7 @@ export default function StickerPeel({ className }: StickerPeelProps) {
     (index: number, event: React.KeyboardEvent<HTMLButtonElement>) => {
       const dir = ARROWS[event.key];
       const body = bodies.current[index];
-      const def = STICKERS[index];
+      const def = defs.current[index];
       if (!dir || !body || !def || held.current !== null) return;
       event.preventDefault();
 
@@ -520,7 +547,7 @@ export default function StickerPeel({ className }: StickerPeelProps) {
         }}
       >
         {stage.height > 0 &&
-          STICKERS.map((def, index) => (
+          stickers.map((def, index) => (
             <Sticker
               key={def.id}
               def={def}

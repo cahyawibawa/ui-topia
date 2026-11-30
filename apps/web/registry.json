@@ -4231,7 +4231,7 @@
       "name": "sticker-peel",
       "type": "registry:ui",
       "title": "Sticker Peel",
-      "description": "Five die-cut stickers on a board: press one and pull and it peels back over itself to show its backing, then lets go and follows your hand.",
+      "description": "Die-cut stickers on a board, in a swappable set: press one and pull and it peels back over itself to show its backing, then lets go and follows your hand.",
       "dependencies": ["motion", "react"],
       "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
@@ -4249,6 +4249,11 @@
           "type": "registry:ui",
           "target": "components/ui/sticker-peel/motifs.tsx",
           "path": "registry/ui/sticker-peel/motifs.tsx"
+        },
+        {
+          "type": "registry:ui",
+          "target": "components/ui/sticker-peel/streetwear.tsx",
+          "path": "registry/ui/sticker-peel/streetwear.tsx"
         },
         {
           "type": "registry:lib",
