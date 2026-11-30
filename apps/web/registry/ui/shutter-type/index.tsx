@@ -23,9 +23,12 @@ export default function ShutterTypeCard({
   const box = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const engine = useRef<ShutterType | null>(null);
-  const running = usePause(box, (run) =>
-    run ? engine.current?.start() : engine.current?.stop(),
-  );
+  const running = usePause(box, (run) => {
+    if (run) return engine.current?.start();
+    engine.current?.stop();
+    // reduced motion switched on after mount: leave the still, not a frozen mid-frame
+    if (prefersReducedMotion()) engine.current?.renderStill();
+  });
 
   useEffect(() => {
     const element = canvas.current;
@@ -53,16 +56,17 @@ export default function ShutterTypeCard({
       );
     });
 
+    // the box itself, not the window: a container can resize on its own
     let timer = 0;
-    const onResize = () => {
+    const observer = new ResizeObserver(() => {
       window.clearTimeout(timer);
       timer = window.setTimeout(() => engine.current?.resize(), 120);
-    };
-    window.addEventListener("resize", onResize);
+    });
+    if (box.current) observer.observe(box.current);
     return () => {
       cancelled = true;
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", onResize);
+      observer.disconnect();
       window.clearTimeout(timer);
       engine.current?.destroy();
       engine.current = null;
