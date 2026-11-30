@@ -60,9 +60,31 @@ function sectionOf(doc: Doc) {
 /** Everything except drafts: nav, sitemap and static params read this. */
 export const publishedDocs = allDocs.filter((doc) => doc.status !== "draft");
 
-/** Whether the sidebar tags a doc "new": opt in with `new: true` in its frontmatter. */
+/** How long a doc keeps its "new" tag, counted from `publishedAt`. */
+const NEW_DAYS = 7;
+/** At most this many docs wear the tag at once, newest first, so a busy week stays quiet. */
+const NEW_MAX = 3;
+
+const newUrls = new Set(
+  publishedDocs
+    .flatMap((doc) =>
+      doc.new === true && doc.publishedAt
+        ? [{ at: new Date(doc.publishedAt).getTime(), url: doc.url }]
+        : [],
+    )
+    .filter(({ at }) => Date.now() - at <= NEW_DAYS * 24 * 60 * 60 * 1000)
+    .sort((a, b) => b.at - a.at)
+    .slice(0, NEW_MAX)
+    .map(({ url }) => url),
+);
+
+/**
+ * Whether the sidebar tags a doc "new": opt in with `new: true` in its
+ * frontmatter. The tag lapses NEW_DAYS after `publishedAt` and is capped at the
+ * NEW_MAX newest docs, so nothing needs cleaning up by hand.
+ */
 export function isNew(doc: Doc) {
-  return doc.new === true;
+  return newUrls.has(doc.url);
 }
 
 export function getDoc(slug: string[]) {
