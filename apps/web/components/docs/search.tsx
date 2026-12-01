@@ -9,6 +9,19 @@ import type { SearchItem } from "@/lib/docs";
 import { playSound } from "@/lib/sounds";
 import { cn } from "@/lib/utils";
 
+/** Items matching a lowercased, trimmed query, title-prefix matches first. */
+export function matchSearchItems(items: SearchItem[], q: string) {
+  return items
+    .filter((item) =>
+      `${item.title} ${item.description}`.toLowerCase().includes(q),
+    )
+    .sort(
+      (a, b) =>
+        Number(b.title.toLowerCase().startsWith(q)) -
+        Number(a.title.toLowerCase().startsWith(q)),
+    );
+}
+
 export function DocsSearch({ items }: { items: SearchItem[] }) {
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -54,15 +67,7 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
         (a, b) => order.indexOf(a.group) - order.indexOf(b.group),
       );
     }
-    return items
-      .filter((item) =>
-        `${item.title} ${item.description}`.toLowerCase().includes(q),
-      )
-      .sort(
-        (a, b) =>
-          Number(b.title.toLowerCase().startsWith(q)) -
-          Number(a.title.toLowerCase().startsWith(q)),
-      );
+    return matchSearchItems(items, q);
   }, [items, query]);
 
   const grouped = query.trim() === "";
