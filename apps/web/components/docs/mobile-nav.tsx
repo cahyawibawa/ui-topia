@@ -57,6 +57,7 @@ export function MobileNav({
   const reduceMotion = useReducedMotion();
   const dragControls = useDragControls();
   const inputRef = useRef<HTMLInputElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
   // Search from the dock focuses the field; Menu leaves the keyboard down.
   const focusSearch = useRef(false);
   const keyboard = useKeyboard(open);
@@ -103,7 +104,7 @@ export function MobileNav({
         )}
       >
         <button
-          aria-label="Open navigation"
+          aria-label={`${current?.title ?? "Menu"}, open navigation`}
           className={cn(dockButton, "min-w-0")}
           onClick={() => show(false)}
           type="button"
@@ -127,7 +128,10 @@ export function MobileNav({
         <Dialog.Backdrop className="fixed inset-0 z-50 bg-black/30 backdrop-blur-[2px] transition-[opacity] duration-300 ease-out data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-200 md:hidden" />
         <Dialog.Popup
           className="fixed inset-x-0 bottom-0 z-50 outline-none transition-[translate,bottom] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:translate-y-full data-starting-style:translate-y-full data-ending-style:duration-200 motion-reduce:transition-none md:hidden"
-          initialFocus={() => (focusSearch.current ? inputRef.current : false)}
+          initialFocus={() =>
+            focusSearch.current ? inputRef.current : popupRef.current
+          }
+          ref={popupRef}
           style={{ bottom: keyboard.inset }}
         >
           <Dialog.Title className="sr-only">Navigation</Dialog.Title>
@@ -157,6 +161,7 @@ export function MobileNav({
                   <Search className="size-4 shrink-0" />
                   <input
                     className="h-full min-w-0 flex-1 bg-transparent text-base text-foreground outline-none placeholder:text-muted-foreground"
+                    aria-label="Search documentation"
                     onChange={(event) => setQuery(event.target.value)}
                     placeholder="Search documentation..."
                     ref={inputRef}
@@ -185,7 +190,11 @@ export function MobileNav({
                       <Link
                         className="flex min-h-11 items-center justify-between gap-4 rounded-xl px-3 py-2 active:bg-accent"
                         href={item.url}
-                        onClick={() => playSound("navigate")}
+                        onClick={() => {
+                          playSound("navigate");
+                          // Same page: the route doesn't change, so close here.
+                          setOpen(false);
+                        }}
                       >
                         <span>{item.title}</span>
                         <span className="text-muted-foreground text-xs">
@@ -197,8 +206,15 @@ export function MobileNav({
                 </ul>
               ) : (
                 <>
-                  <GroupTabs groups={groups} />
-                  <SidebarNav className="mt-6" groups={groups} />
+                  <GroupTabs
+                    groups={groups}
+                    onNavigate={() => setOpen(false)}
+                  />
+                  <SidebarNav
+                    className="mt-6"
+                    groups={groups}
+                    onNavigate={() => setOpen(false)}
+                  />
                 </>
               )}
             </div>
