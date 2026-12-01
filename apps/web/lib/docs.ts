@@ -8,13 +8,8 @@ export type DocGroup = {
   description: string;
 };
 
-/** Top-level folders of `content/docs`, in tab order. */
+/** Top-level folders of `content/docs`, in tab order. The first is where `/docs` lands: motion is the collection's core. */
 const GROUPS: DocGroup[] = [
-  {
-    id: "ui",
-    title: "Base",
-    description: "A collection of Base UI components.",
-  },
   {
     id: "motion",
     title: "Motion",
@@ -24,6 +19,11 @@ const GROUPS: DocGroup[] = [
     id: "vault",
     title: "Vault",
     description: "Learning in public: notes on building components.",
+  },
+  {
+    id: "ui",
+    title: "Base",
+    description: "A collection of Base UI components.",
   },
 ];
 

@@ -96,7 +96,7 @@ export const Header = () => {
           />
           <div className="mt-4 flex flex-row gap-2">
             <a
-              href="/docs/ui"
+              href="/docs/motion"
               className="customButton button-shadow button-link relative inline-flex h-7 w-fit items-center justify-center whitespace-nowrap rounded-full px-3 py-1 font-medium text-[13px] text-white no-underline transition-colors hover:bg-foreground/80 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50"
             >
               Docs

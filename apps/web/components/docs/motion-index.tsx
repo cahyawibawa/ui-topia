@@ -3,17 +3,7 @@ import { VideoCard } from "@/components/docs/video-card";
 import { getSections } from "@/lib/docs";
 import { darkPreviewSlugs, previewSlugs } from "@/lib/previews";
 
-const formatDate = (value?: string) =>
-  value
-    ? new Date(value).toLocaleDateString("en-US", {
-        day: "numeric",
-        month: "short",
-        timeZone: "UTC",
-        year: "numeric",
-      })
-    : undefined;
-
-/** Showcase grid for the Motion group: by section, newest first, undated last. */
+/** Showcase grid for the Motion group: by section, newest first by publish date, which is not shown. */
 export function MotionIndex() {
   const clips = previewSlugs();
   const darkClips = darkPreviewSlugs();
@@ -44,7 +34,6 @@ export function MotionIndex() {
               const slug = doc.slug.at(-1) ?? "";
               return (
                 <VideoCard
-                  date={formatDate(doc.publishedAt)}
                   href={doc.url}
                   key={doc.url}
                   slug={clips.has(slug) ? slug : undefined}
