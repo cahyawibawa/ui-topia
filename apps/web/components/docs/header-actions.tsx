@@ -1,11 +1,17 @@
 "use client";
 
-import { Monitor, Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import {
+  DesktopIcon,
+  GithubLogoIcon,
+  MoonIcon,
+  SpeakerHighIcon,
+  SpeakerXIcon,
+  SunIcon,
+} from "@phosphor-icons/react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { siteConfig } from "@/config/site";
 import { isMuted, playSound, setMuted } from "@/lib/sounds";
-import { Icons } from "@/registry/components/icons";
 import { Button } from "@/registry/ui/button";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "@/registry/ui/tooltip";
 
@@ -53,10 +59,10 @@ export function ThemeCycleButton({ className }: { className?: string }) {
   const next = THEME_CYCLE[(THEME_CYCLE.indexOf(current) + 1) % 3] ?? "system";
   const Icon =
     !mounted || current === "system"
-      ? Monitor
+      ? DesktopIcon
       : current === "light"
-        ? Sun
-        : Moon;
+        ? SunIcon
+        : MoonIcon;
 
   return (
     <Action
@@ -77,7 +83,7 @@ export function SoundToggle({ className }: { className?: string }) {
   const [muted, setMutedState] = useState(true);
   useEffect(() => setMutedState(isMuted()), []);
 
-  const Icon = muted ? VolumeX : Volume2;
+  const Icon = muted ? SpeakerXIcon : SpeakerHighIcon;
 
   return (
     <Action
@@ -105,7 +111,7 @@ export function GithubButton({ className }: { className?: string }) {
         window.open(siteConfig.links.github, "_blank", "noopener,noreferrer");
       }}
     >
-      <Icons.gitHub className="size-4" />
+      <GithubLogoIcon className="size-4" />
     </Action>
   );
 }
