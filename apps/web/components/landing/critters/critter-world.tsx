@@ -155,7 +155,8 @@ export default function CritterWorld({
     } catch {
       return; // no WebGL: the wordmark and links still work, just without the critters
     }
-    gl.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+    // fur is soft and anti-aliased: 1.5x reads the same as 2x on retina for ~44% fewer pixels
+    gl.setPixelRatio(Math.min(1.5, window.devicePixelRatio || 1));
     gl.setClearColor(0x000000, 0);
     gl.domElement.className = "critters-canvas";
     stage.appendChild(gl.domElement);
