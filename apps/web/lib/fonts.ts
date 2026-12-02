@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Young_Serif } from "next/font/google";
 import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
 
@@ -34,9 +34,18 @@ export const Redaction = localFont({
   variable: "--font-redaction",
 });
 
+/** The landing's wordmark: a heavy display serif with ball terminals */
+export const youngSerif = Young_Serif({
+  weight: "400",
+  subsets: ["latin"],
+  variable: "--font-young-serif",
+  display: "swap",
+});
+
 export const fontVariables = cn(
   geistSans.variable,
   inter.variable,
   geistMono.variable,
   Redaction.variable,
+  youngSerif.variable,
 );
