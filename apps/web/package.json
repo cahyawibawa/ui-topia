@@ -48,6 +48,7 @@
     "shiki": "^3.14.0",
     "tailwind-merge": "^2.5.5",
     "tailwindcss-animate": "^1.0.7",
+    "three": "^0.187.0",
     "usehooks-ts": "^3.1.1",
     "zod": "^4.1.12"
   },
@@ -58,6 +59,7 @@
     "@types/node": "^22.10.5",
     "@types/react": "^19.2.2",
     "@types/react-dom": "^19.2.2",
+    "@types/three": "^0.187.0",
     "@uitopia/tsconfig": "workspace:*",
     "playwright-core": "^1.65.0",
     "postcss": "^8.5.3",
