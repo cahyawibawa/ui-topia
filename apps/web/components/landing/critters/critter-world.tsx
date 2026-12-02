@@ -208,9 +208,8 @@ export default function CritterWorld({
       const x = signCanvas.getContext("2d");
       if (!x) return;
       const serif =
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--font-young-serif")
-          .trim() || "Georgia, serif";
+        getComputedStyle(root).getPropertyValue("--font-young-serif").trim() ||
+        "Georgia, serif";
       x.clearRect(0, 0, 512, 280);
       x.beginPath();
       x.roundRect(10, 10, 492, 260, 36);
@@ -625,10 +624,23 @@ export default function CritterWorld({
       track(e);
       if (Math.hypot(hx - grabAt.x, hy - grabAt.y) > 6) moved = true;
     };
+    /** The browser took the gesture back (a scroll, a system swipe): just let go */
+    const cancel = () => {
+      window.removeEventListener("pointermove", dragMove);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", cancel);
+      root.classList.remove("critters-grab");
+      const b = bodies[held];
+      held = -1;
+      if (b) {
+        b.held = false;
+        b.vx = b.vy = 0;
+      }
+    };
     const release = () => {
       window.removeEventListener("pointermove", dragMove);
       window.removeEventListener("pointerup", release);
-      window.removeEventListener("pointercancel", release);
+      window.removeEventListener("pointercancel", cancel);
       root.classList.remove("critters-grab");
       const i = held;
       held = -1;
@@ -686,7 +698,7 @@ export default function CritterWorld({
       root.classList.add("critters-grab");
       window.addEventListener("pointermove", dragMove);
       window.addEventListener("pointerup", release);
-      window.addEventListener("pointercancel", release);
+      window.addEventListener("pointercancel", cancel);
     };
     root.addEventListener("pointermove", track);
     root.addEventListener("pointerleave", leave);
@@ -700,7 +712,10 @@ export default function CritterWorld({
         b.x = Math.min(world.w - b.wall, Math.max(b.wall, b.x));
         if (b.live && b.y - b.r < world.floor) b.y = world.floor + b.r;
       });
-      if (reduced) restInRow(bodies, dryLand());
+      if (reduced) {
+        restInRow(bodies, dryLand());
+        kick();
+      }
     });
     ro.observe(stage);
 
@@ -952,7 +967,7 @@ export default function CritterWorld({
         }
       }
       gl.render(scene, cam);
-      raf = requestAnimationFrame(frame);
+      if (!reduced) raf = requestAnimationFrame(frame);
     };
     const kick = () => {
       if (onScreen && !document.hidden && !raf) {
@@ -982,7 +997,7 @@ export default function CritterWorld({
       root.removeEventListener("pointerdown", grab);
       window.removeEventListener("pointermove", dragMove);
       window.removeEventListener("pointerup", release);
-      window.removeEventListener("pointercancel", release);
+      window.removeEventListener("pointercancel", cancel);
       root.classList.remove("critters-over", "critters-grab", "critters-sign");
       signTexture.dispose();
       holeTexture.dispose();

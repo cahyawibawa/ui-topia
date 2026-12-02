@@ -7,6 +7,7 @@ import Link from "next/link";
 import { Fragment, type RefObject, useEffect, useRef, useState } from "react";
 import { Button } from "@/registry/ui/button";
 import { CRITTERS } from "./critters/critters";
+import { youngSerif } from "./fonts";
 import { PixelScan } from "./pixel-scan";
 import { WordTiles } from "./word-tiles/word-tiles";
 import "@/styles/home.css";
@@ -27,7 +28,7 @@ export function LandingHero() {
 
   return (
     <main
-      className="relative isolate flex h-svh min-h-[30rem] touch-none flex-col overflow-hidden"
+      className={`${youngSerif.variable} relative isolate flex h-svh min-h-[30rem] touch-none flex-col overflow-hidden`}
       ref={rootRef}
     >
       <header className="relative z-10 flex items-center px-4 pt-4 sm:px-6">
@@ -159,7 +160,11 @@ function Wordmark({
       const still = window.matchMedia(
         "(prefers-reduced-motion: reduce)",
       ).matches;
-      engine = new PixelScan(word, canvas, host, still);
+      engine = new PixelScan(word, canvas, host, still, () => {
+        engine?.destroy();
+        engine = null;
+        setScan("off");
+      });
       window.clearTimeout(fallback);
       if (!engine.ok) {
         engine = null;

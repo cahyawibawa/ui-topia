@@ -32,7 +32,7 @@ export const FUR_VERT =
   "vec3 wd=normalize(vec3(1.,0.,.45));wd-=n*dot(wd,n);" +
   "p+=wd*(sway*uWind*s2*len*.55);" +
   "p+=side*(sin(uTime*32.+aHair.w*40.)*uJolt*s2*len*.45);" +
-  "vec3 off=aRoot-uHand;float f=uStroke*smoothstep(.42,0.,length(off));" +
+  "vec3 off=aRoot-uHand;float f=uStroke*(1.-smoothstep(0.,.42,length(off)));" +
   "vec3 tang=off-n*dot(off,n);tang=length(tang)>1e-4?normalize(tang):side;" +
   "p+=tang*(f*s2*len*1.5)-n*(f*s*len*.35);" +
   "vS=s;vTint=aHair.w;vN=normalize(mat3(modelMatrix)*n);" +

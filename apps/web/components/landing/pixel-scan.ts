@@ -23,6 +23,8 @@ const TONES: Record<"dark" | "light", { a: RGB; b: RGB; base: RGB }> = {
 };
 // the canvas only hugs the word, so the skill's own cap stays affordable beside the fur scene
 const DPR_CAP = 1.5;
+/** Where the band stops. The skill sweeps to 1, which clears its centred card; the wordmark reaches the canvas corners, so the band travels on until the last corner cell has gone dark. */
+const SWEEP_END = 1.3;
 
 const FRAG = `
 precision highp float;
@@ -80,7 +82,7 @@ vec4 cell(vec2 p, vec2 pi, float scale, float t, float edge) {
   // The per-cell jitter is wider than the band, so neighbours light at different scan positions.
   float x = toRangeT(pi, scale);
   float n = hash(pi);
-  float anim = smoothstep(W * 2., .0, abs(x + n * W * 2.2 - t));
+  float anim = 1. - smoothstep(0., W * 2., abs(x + n * W * 2.2 - t));
 
   // The pointer's pool, along its wake: a blob whose reach wobbles with angle and time.
   vec2 cellP = pc / scale;
@@ -92,7 +94,7 @@ vec4 cell(vec2 p, vec2 pi, float scale, float t, float edge) {
       vec2 rel = cellP - tp[i];
       float ang = atan(rel.y, rel.x);
       float reach = spot * 0.8 * (1. + 0.30 * sin(3. * ang + time * 1.6) + 0.16 * sin(5. * ang - time * 1.1 + 1.3));
-      spotA = max(spotA, smoothstep(reach, reach * 0.4, length(rel)) * w);
+      spotA = max(spotA, (1. - smoothstep(reach * 0.4, reach, length(rel))) * w);
     }
   }
   anim = max(anim, spotA * hover);
@@ -103,12 +105,12 @@ vec4 cell(vec2 p, vec2 pi, float scale, float t, float edge) {
   vec4 color = vec4(mix(baseCol, cellAccent, anim), 1.) * anim;
 
   // A faint pull toward the pointer while it hovers.
-  float pull = hover * smoothstep(spot * 1.4, 0., length(cellP - mp));
+  float pull = hover * (1. - smoothstep(0., spot * 1.4, length(cellP - mp)));
   vec2 bp = p - pc - normalize(mp - cellP + 1e-5) * pull * 0.18;
 
   float sd = sdBox(bp, .38);
   color *= mix(1., clamp(.3 / abs(sd), 0., 10.), edge * pow(anim, 9.));
-  color += vec4(cellAccent, 1.) * anim * smoothstep(.55, .0, abs(sd)) * 0.07;
+  color += vec4(cellAccent, 1.) * anim * (1. - smoothstep(0., .55, abs(sd))) * 0.07;
   return color * alpha;
 }
 
@@ -129,7 +131,7 @@ vec4 draw(vec2 uv, vec2 p, float t, float scale) {
   vec2 pi = floor(p * scale);
   float n = hash(pi);
   t = t * (1. + W * 4.) - W * 2.;
-  c *= smoothstep(t, t - W, toRangeT(pi, scale) + n * W);
+  c *= 1. - smoothstep(t - W, t, toRangeT(pi, scale) + n * W);
   c += cellsColor(p * scale, scale, t) * 1.1;
   return c;
 }
@@ -140,8 +142,8 @@ void main() {
   p.y *= resolution.y / resolution.x;
   mp = pxToP(mouse);
   for (int i = 0; i < TRAIL; i++) tp[i] = pxToP(trail[i]);
-  float t = clamp(enterTime, 0., 1.);
-  t = fract(t * .99999);
+  // the sweep runs past 1 so it clears the far corner of a canvas the word fills edge to edge
+  float t = clamp(enterTime, 0., ${SWEEP_END.toFixed(2)});
   vec4 col = vec4(0.);
   for (float i = 0.; i < LAYERS; i++) col += draw(uv, p, t, abs(cos(i) * 11. + 32.));
   gl_FragColor = col / LAYERS * smoothstep(0., 0.01, t);
@@ -250,6 +252,8 @@ export class PixelScan {
     /** where the pointer is read from */
     private surface: HTMLElement,
     private still: boolean,
+    /** Called if the GL context is lost, so the page can show the plain letters instead */
+    private lost?: () => void,
   ) {
     this.gl = canvas.getContext("webgl", {
       alpha: true,
@@ -370,9 +374,9 @@ export class PixelScan {
   }
 
   private progress(): number {
-    if (this.entrance >= ENTRANCE_SECONDS) return 2;
+    if (this.entrance >= ENTRANCE_SECONDS) return SWEEP_END;
     const x = this.entrance / ENTRANCE_SECONDS;
-    return 1 - (1 - x) * (1 - x);
+    return (1 - (1 - x) * (1 - x)) * SWEEP_END;
   }
 
   private draw(enter: number) {
@@ -420,6 +424,7 @@ export class PixelScan {
   private onLost = () => {
     this.stop();
     this.gl = null;
+    this.lost?.();
   };
 
   /** Nothing left to animate: the scan is done, the pointer is away and its wake has faded */

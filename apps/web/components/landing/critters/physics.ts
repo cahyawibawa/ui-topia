@@ -146,9 +146,9 @@ export function stepBodies(
       const dy = q.y - p.y;
       const d = Math.hypot(dx, dy);
       const min = (p.r + q.r) * 0.92;
-      if (d <= 0 || d >= min) continue;
-      const nx = dx / d;
-      const ny = dy / d;
+      if (d >= min) continue;
+      const nx = d > 0 ? dx / d : 1;
+      const ny = d > 0 ? dy / d : 0;
       const half = (min - d) / 2;
       p.x -= nx * half;
       p.y -= ny * half;
