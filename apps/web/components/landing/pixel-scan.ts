@@ -40,6 +40,7 @@ uniform vec3 baseCol;
 uniform vec2 mouse;
 uniform float hover;
 uniform float spot;
+uniform vec4 poolBox;
 #define TRAIL ${TRAIL}
 uniform vec2 trail[TRAIL];
 uniform float trailW[TRAIL];
@@ -87,7 +88,8 @@ vec4 cell(vec2 p, vec2 pi, float scale, float t, float edge) {
   // The pointer's pool, along its wake: a blob whose reach wobbles with angle and time.
   vec2 cellP = pc / scale;
   float spotA = 0.;
-  if (hover > 0.001) {
+  // only cells inside the box around the live trail can be lit by it
+  if (hover > 0.001 && cellP.x > poolBox.x && cellP.y > poolBox.y && cellP.x < poolBox.z && cellP.y < poolBox.w) {
     for (int i = 0; i < TRAIL; i++) {
       float w = trailW[i];
       if (w <= 0.) continue;
@@ -170,6 +172,7 @@ const U = [
   "spot",
   "trail",
   "trailW",
+  "poolBox",
 ] as const;
 
 /** Light ink means a dark ground. The theme's colour may be lab() or oklch(), so let a 1px canvas resolve it to sRGB. */
@@ -388,6 +391,8 @@ export class PixelScan {
     gl.uniform2f(this.loc.mouse, this.liveX, this.liveY);
     gl.uniform2fv(this.loc.trail, this.trail);
     gl.uniform1fv(this.loc.trailW, this.trailW);
+    const box = this.poolBox();
+    gl.uniform4f(this.loc.poolBox, box[0], box[1], box[2], box[3]);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -428,11 +433,46 @@ export class PixelScan {
   };
 
   /** Nothing left to animate: the scan is done, the pointer is away and its wake has faded */
+  /**
+   * The live part of the pointer's pool as a box in the shader's p-space (x across -1..1, y scaled by the
+   * aspect), grown by the pool's widest reach; null when no trail point is live. The far corner sits at
+   * +/-9 so an empty box can't contain anything.
+   */
+  private poolBox(): [number, number, number, number] {
+    const w = this.canvas.width;
+    const h = this.canvas.height;
+    const reach = SPOT_RADIUS * 0.8 * 1.5;
+    let x0 = 9;
+    let y0 = 9;
+    let x1 = -9;
+    let y1 = -9;
+    for (let i = 0; i < TRAIL; i++) {
+      // the target, not the eased value: a fresh wake starts at hover 0 and must not fall straight back asleep
+      if (
+        (this.trailW[i] ?? 0) * Math.max(this.hover, this.hoverTarget) <=
+        0.002
+      )
+        continue;
+      const x = ((this.trail[i * 2] ?? 0) / w) * 2 - 1;
+      const y = (((this.trail[i * 2 + 1] ?? 0) / h) * 2 - 1) * (h / w);
+      x0 = Math.min(x0, x - reach);
+      y0 = Math.min(y0, y - reach);
+      x1 = Math.max(x1, x + reach);
+      y1 = Math.max(y1, y + reach);
+    }
+    return [x0, y0, x1, y1];
+  }
+
+  /**
+   * Nothing left to animate: the scan is done and no live part of the pointer's pool reaches the word.
+   * The pool can be live while the pointer rests far from the letters; it lights nothing there, so the frame
+   * would not change and the shader can sleep until the pointer moves again.
+   */
   private settled() {
-    if (this.entrance < ENTRANCE_SECONDS || this.hover > 0.002) return false;
-    for (let i = 0; i < TRAIL; i++)
-      if ((this.trailW[i] ?? 0) > 0.002) return false;
-    return true;
+    if (this.entrance < ENTRANCE_SECONDS) return false;
+    const [x0, y0, x1, y1] = this.poolBox();
+    const aspect = this.canvas.height / this.canvas.width;
+    return x1 < -1 || x0 > 1 || y1 < -aspect || y0 > aspect;
   }
 
   private tick = (now: number) => {
