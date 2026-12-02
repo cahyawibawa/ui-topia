@@ -432,11 +432,10 @@ export class PixelScan {
     this.lost?.();
   };
 
-  /** Nothing left to animate: the scan is done, the pointer is away and its wake has faded */
   /**
    * The live part of the pointer's pool as a box in the shader's p-space (x across -1..1, y scaled by the
-   * aspect), grown by the pool's widest reach; null when no trail point is live. The far corner sits at
-   * +/-9 so an empty box can't contain anything.
+   * aspect), grown by the pool's widest reach. With no live trail point it comes back inside out
+   * (min +9, max -9), so it contains nothing.
    */
   private poolBox(): [number, number, number, number] {
     const w = this.canvas.width;
@@ -470,6 +469,12 @@ export class PixelScan {
    */
   private settled() {
     if (this.entrance < ENTRANCE_SECONDS) return false;
+    // the pool trails the pointer by an easing: after a quick jump onto the word it hasn't arrived yet
+    if (
+      this.liveOn &&
+      Math.hypot(this.targetX - this.liveX, this.targetY - this.liveY) > 1
+    )
+      return false;
     const [x0, y0, x1, y1] = this.poolBox();
     const aspect = this.canvas.height / this.canvas.width;
     return x1 < -1 || x0 > 1 || y1 < -aspect || y0 > aspect;
