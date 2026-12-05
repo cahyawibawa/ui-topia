@@ -14,6 +14,7 @@ export type Maker = {
 export const MAKERS = {
   arlan: { github: "arla6ka", name: "Arlan Marat", x: "arlanmarat" },
   cahya: { github: "cahyawibawa", name: "cahya", x: "kyuotaka" },
+  dqnamo: { github: "dqnamo", name: "dqnamo", x: "dqnamo" },
   sanyam: { github: "SanyamPunia", name: "Sanyam Punia", x: "sanyampunia" },
 } as const satisfies Record<string, Maker>;
 

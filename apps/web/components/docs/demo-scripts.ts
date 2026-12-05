@@ -528,3 +528,36 @@ export const textRevealScript: DemoScript = async (d) => {
   d.say("");
   await d.sleep(400);
 };
+
+export const cassettePlayerScript: DemoScript = async (d) => {
+  const key = (label: string) => d.find(`button[aria-label^="${label}"]`);
+  const bar = () => d.find(".touch-none");
+
+  await d.sleep(700);
+  d.say("Press play and the reels turn");
+  await press(d, key("Play"), 700);
+  await d.sleep(3200);
+  d.say("The tape moves from one reel to the other");
+  await d.sleep(2200);
+  d.say("Drag the bar to wind to a spot");
+  const control = bar();
+  const width = control.getBoundingClientRect().width;
+  await d.drag(control, [0.2, 0.5], [width * 0.55, 0], 900);
+  await d.sleep(2200);
+  d.say("Restart winds it back");
+  await press(d, key("Restart"), 700);
+  // the key reads Pause once it has wound back and plays on, which a slow load can hold up
+  for (
+    let i = 0;
+    i < 30 && !d.root.querySelector('button[aria-label^="Pause"]');
+    i++
+  ) {
+    await d.sleep(100);
+  }
+  await d.sleep(1200);
+  d.say("Pause stops the reels");
+  await press(d, key("Pause"), 600);
+  await d.sleep(1200);
+  d.say("");
+  await d.sleep(400);
+};
