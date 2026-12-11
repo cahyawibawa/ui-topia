@@ -4254,32 +4254,6 @@
       "categories": ["motion", "react"]
     },
     {
-      "name": "string-button",
-      "type": "registry:ui",
-      "title": "String Button",
-      "description": "A button drawn as one thin string: grab its edge and pull, let go and it snaps back and wobbles, press the middle and it gives, then pops.",
-      "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
-      "files": [
-        {
-          "type": "registry:ui",
-          "target": "components/ui/string-button/index.tsx",
-          "path": "registry/ui/string-button/index.tsx"
-        },
-        {
-          "type": "registry:lib",
-          "target": "components/ui/string-button/rope.ts",
-          "path": "registry/ui/string-button/rope.ts"
-        },
-        {
-          "type": "registry:lib",
-          "target": "components/ui/string-button/warp.ts",
-          "path": "registry/ui/string-button/warp.ts"
-        }
-      ],
-      "categories": ["motion", "react"]
-    },
-    {
       "name": "stamp-collection",
       "type": "registry:ui",
       "title": "Stamp Collection",

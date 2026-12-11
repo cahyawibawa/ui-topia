@@ -6,10 +6,10 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, type RefObject, useEffect, useRef, useState } from "react";
-import StringButton from "@/registry/ui/string-button";
 import { CRITTERS } from "./critters/critters";
 import { youngSerif } from "./fonts";
 import { PixelScan } from "./pixel-scan";
+import StringButton from "./string-button";
 import { WordTiles } from "./word-tiles/word-tiles";
 import "@/styles/home.css";
 

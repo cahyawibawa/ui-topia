@@ -24,7 +24,6 @@ import { SmoothCaretDemo } from "@/components/docs/demos/smooth-caret";
 import { SpecimenStackDemo } from "@/components/docs/demos/specimen-stack";
 import { StampCollectionDemo } from "@/components/docs/demos/stamp-collection";
 import { StickerPeelDemo } from "@/components/docs/demos/sticker-peel";
-import { StringButtonDemo } from "@/components/docs/demos/string-button";
 import {
   TabularNumsDemo,
   TabularTableDemo,
@@ -73,7 +72,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     SpecimenStackDemo,
     StampCollectionDemo,
     StickerPeelDemo,
-    StringButtonDemo,
     TearCalendarDemo,
     TextRevealDemo,
     RollTypeDemo,
