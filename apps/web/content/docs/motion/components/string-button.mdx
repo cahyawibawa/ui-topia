@@ -1,0 +1,80 @@
+---
+title: String Button
+description: A button drawn as one thin string. Grab its edge and pull, let go and it snaps back and wobbles.
+order: 12
+publishedAt: "2026-12-11"
+maker: sanyam
+new: true
+---
+
+<StringButtonDemo />
+
+A button drawn as one thin string. Grab its edge and pull and it stretches out to your hand, thinning as it goes. Let go and it snaps back and wobbles. Press the middle and it gives, then pops. Pull it too far and it slips off your hand.
+
+With the keyboard, tab to it and press `Enter` or `Space` to press it. The arrow keys pluck the edge in that direction, and `Shift` plucks harder.
+
+## How it works
+
+- **The outline is a closed loop of 144 points under tension.** The discrete Laplacian pulls each point toward the middle of its two neighbours, on a weak spring to its own place on the pill. One pulled point draws a tent rather than a spike, and a release sends a wave round the loop.
+- **The pill is the equilibrium, not a rounded blob.** Both springs are measured against the rest shape's own Laplacian, so the loop remembers it is a button.
+- **Damping takes the short waves out first.** A plain drag plus a drag on the bend of the velocity leaves the long wobble ringing.
+- **The middle is a body of its own.** It sits on a spring to home and feels a share of every shape force, so a pulled edge drags the whole button a little toward the hand and lets it go with a swing.
+- **The string thins as it stretches.** Its width follows the loop's length against its rest length, as a rubber band's does.
+- **The label is stuck to the face by mean value coordinates.** Each point of a small grid over the text is tied to the loop by one weight per loop point, worked out once from the rest shape. The text bends with the edge, and is drawn as a single sharp image whenever the grid is still one affine map.
+- **A fixed step, not a frame step.** The loop is integrated at 600Hz inside each frame, so the wobble is one speed on every display.
+- **Nothing renders.** The loop, the hand and the press are refs and one frame loop paints the canvas. It runs only while the stage is on screen and the string is moving.
+- **Reduced motion** keeps the same springs but critically damped, and a release throws nothing, so the string settles without overshooting.
+
+## Installation
+
+<Tabs defaultValue="cli">
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="string-button"/>
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install motion
+```
+
+<Step>Copy and paste the following code into your project, then update the import paths to match your setup.</Step>
+
+<ComponentSource name="string-button" title="components/ui/string-button/index.tsx" />
+
+</Steps>
+
+</TabsPanel>
+
+</Tabs>
+
+## Usage
+
+```tsx
+import StringButton from "@/components/ui/string-button";
+
+<StringButton label="Docs" onPress={() => router.push("/docs")} />;
+```
+
+The component draws its own stage and centres the button in it. The button keeps a button's proportions at every stage width, and the string can only be pulled as far as the stage's edge, so give it room. Pass `frame={false}` to drop the stage's fill and hairline and lay the button over a page.
+
+## API
+
+| Prop        | Type         | Default     | Description                                                                 |
+| ----------- | ------------ | ----------- | --------------------------------------------------------------------------- |
+| `label`     | `string`     | `"Pull me"` | The text on the face.                                                       |
+| `onPress`   | `() => void` | -           | Called when a press is let go on the button, or `Enter`/`Space` is pressed. |
+| `frame`     | `boolean`    | `true`      | Draw the stage's own fill and hairline.                                     |
+| `width`     | `number`     | -           | The pill's width in px. Unset, it is a share of the stage's width, 150 to 230. |
+| `className` | `string`     | -           | Classes for the stage.                                                      |
