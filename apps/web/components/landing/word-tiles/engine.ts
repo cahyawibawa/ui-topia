@@ -17,7 +17,12 @@ const PAD_Y = 5;
 const PAD_X = 3;
 
 const MIN_TILE_HEIGHT = 20;
-const MAX_TILE_HEIGHT = 46;
+const MAX_TILE_HEIGHT = 112;
+// the headline aims for this share of the width, but never less than this many px, so a long line keeps its size and a short one grows to match it
+const TARGET_SHARE = 0.42;
+const TARGET_MIN = 600;
+// the gap between words, as a share of the type size
+const SPACE_EM = 0.22;
 
 type Tile = {
   outer: HTMLSpanElement;
@@ -43,6 +48,8 @@ export class WordTiles {
 
   private reduceMotion: boolean;
   private cleanup: (() => void)[] = [];
+  // the word gap per px of tile height, fixed once the shared band is known
+  private gapRatio = 0;
 
   constructor(host: HTMLElement, words: string[]) {
     this.host = host;
@@ -134,30 +141,46 @@ export class WordTiles {
   }
 
   private layout() {
-    for (const tile of this.tiles) {
-      const m = measureWord(tile.word, FONT_FAMILY, FONT_WEIGHT, REF_FS);
-      for (const r of tile.rects) r.remove();
-      tile.rects = [];
-      if (!m) {
-        this.buildFallback(tile);
-        continue;
+    const measured = this.tiles.map((tile) =>
+      measureWord(tile.word, FONT_FAMILY, FONT_WEIGHT, REF_FS),
+    );
+
+    // One band for every word, so they share a scale and a baseline. Fitted
+    // word by word, a word with no descender is drawn larger than one with.
+    let minTop = Number.POSITIVE_INFINITY;
+    let maxBottom = Number.NEGATIVE_INFINITY;
+    for (const m of measured) {
+      for (const g of m?.glyphs ?? []) {
+        if (g.ch === " ") continue;
+        minTop = Math.min(minTop, g.top);
+        maxBottom = Math.max(maxBottom, g.bottom);
       }
-      this.buildRects(tile, m);
-    }
-  }
-
-  private buildRects(tile: Tile, m: WordMetrics) {
-    const gBg = tile.svg.firstChild as SVGGElement;
-
-    const inkGlyphs = m.glyphs.filter((g) => g.ch !== " ");
-    let minTop = inkGlyphs[0]?.top ?? 0;
-    let maxBottom = inkGlyphs[0]?.bottom ?? 0;
-    for (const g of inkGlyphs) {
-      minTop = Math.min(minTop, g.top);
-      maxBottom = Math.max(maxBottom, g.bottom);
     }
     const bandTop = minTop - PAD_Y;
     const bandBottom = maxBottom + PAD_Y;
+    this.gapRatio = Number.isFinite(bandTop)
+      ? (SPACE_EM * REF_FS) / (bandBottom - bandTop)
+      : 0.2;
+
+    this.tiles.forEach((tile, i) => {
+      const m = measured[i];
+      for (const r of tile.rects) r.remove();
+      tile.rects = [];
+      if (!m || !Number.isFinite(bandTop)) {
+        this.buildFallback(tile);
+        return;
+      }
+      this.buildRects(tile, m, bandTop, bandBottom);
+    });
+  }
+
+  private buildRects(
+    tile: Tile,
+    m: WordMetrics,
+    bandTop: number,
+    bandBottom: number,
+  ) {
+    const gBg = tile.svg.firstChild as SVGGElement;
 
     for (const g of m.glyphs) {
       if (g.ch === " ") continue;
@@ -216,7 +239,12 @@ export class WordTiles {
     const available = this.host.clientWidth;
     if (available <= 0) return;
 
-    const heightForWidth = available / totalRatio;
+    const gaps = this.gapRatio * (this.tiles.length - 1);
+    const target = Math.min(
+      available,
+      Math.max(available * TARGET_SHARE, TARGET_MIN),
+    );
+    const heightForWidth = target / (totalRatio + gaps);
     const height = Math.min(
       MAX_TILE_HEIGHT,
       Math.max(MIN_TILE_HEIGHT, heightForWidth),
@@ -225,6 +253,7 @@ export class WordTiles {
     for (const tile of this.tiles) {
       tile.svg.style.height = `${height}px`;
     }
+    this.bar.style.gap = `${height * this.gapRatio}px`;
   }
 
   private bindEvents() {

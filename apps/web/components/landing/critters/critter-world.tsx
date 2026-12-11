@@ -108,6 +108,8 @@ export type CritterWorldProps = {
   volume?: number;
   /** Now and then a resting creature hops on its own */
   idleHops?: boolean;
+  /** The element the idle hops reach toward: a leap rises to between half and nine tenths of the room below its bottom edge */
+  canopy?: RefObject<HTMLElement | null>;
   /** Wait this long before the first drop, ms */
   delay?: number;
   /** The hero holds a "docs" sign that opens the docs when pulled (`onDocs`) */
@@ -129,6 +131,7 @@ export default function CritterWorld({
   sound = true,
   volume = 0.3,
   idleHops = true,
+  canopy,
   delay = 450,
   docsSign = false,
   hole: withHole = false,
@@ -959,11 +962,24 @@ export default function CritterWorld({
       hvx *= 0.6;
       hvy *= 0.6;
       if (idleHops && !reduced && time > nextHop) {
-        nextHop = time + 3.5 + Math.random() * 3;
+        nextHop = time + 3 + Math.random() * 2.5;
         const resting = bodies.filter((b) => b.live && b.onFloor && !b.held);
         const b = resting[Math.floor(Math.random() * resting.length)];
         if (b) {
-          b.vy = 650 + Math.random() * 300;
+          // leap toward the canopy: the intro is the sky's lid, so the room
+          // under it is the playground. Never past 340px, never under a small hop
+          const roof = canopy?.current;
+          const room = roof
+            ? world.h -
+              (roof.getBoundingClientRect().bottom -
+                stage.getBoundingClientRect().top) -
+              (b.y + b.r)
+            : world.h * 0.5;
+          const rise = Math.max(
+            80,
+            Math.min(340, room * (0.5 + Math.random() * 0.4)),
+          );
+          b.vy = Math.sqrt(2 * world.gravity * rise);
           b.va += (Math.random() - 0.5) * 5;
         }
       }
@@ -1024,6 +1040,7 @@ export default function CritterWorld({
     wind,
     density,
     idleHops,
+    canopy,
     delay,
     docsSign,
     withHole,
