@@ -4,8 +4,9 @@ import { ArrowUpRightIcon } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Fragment, type RefObject, useEffect, useRef, useState } from "react";
-import { Button } from "@/registry/ui/button";
+import StringButton from "@/registry/ui/string-button";
 import { CRITTERS } from "./critters/critters";
 import { youngSerif } from "./fonts";
 import { PixelScan } from "./pixel-scan";
@@ -18,11 +19,13 @@ const CritterWorld = dynamic(() => import("./critters/critter-world"), {
 });
 
 const WORDMARK = "ui/topia";
-const TAGLINE = ["rebuilding", "things", "i", "love"];
+const TAGLINE = ["making", "things", "feel", "alive"];
 const swap = { type: "spring", duration: 0.3, bounce: 0 } as const;
 
 export function LandingHero() {
+  const router = useRouter();
   const rootRef = useRef<HTMLElement>(null);
+  const introRef = useRef<HTMLElement>(null);
   const [touched, setTouched] = useState<number | null>(null);
   const picked = touched === null ? null : CRITTERS[touched];
 
@@ -37,18 +40,22 @@ export function LandingHero() {
         </span>
       </header>
 
-      <section className="relative z-10 flex flex-col gap-4 px-4 pt-[9svh] sm:px-6">
+      <section
+        className="relative z-10 flex flex-col gap-5 px-4 pt-[15svh] sm:px-6"
+        ref={introRef}
+      >
         <WordTiles words={TAGLINE} />
         <p className="max-w-[34ch] text-pretty text-muted-foreground text-sm leading-relaxed">
           A small world of interactions, rebuilt by hand to learn how they feel.
         </p>
-        <Button
-          className="w-fit rounded-full before:rounded-full"
-          render={<Link href="/docs" />}
-          size="lg"
-        >
-          Docs
-        </Button>
+        {/* the stage is wider than the button so the string has room to be pulled; the negative left margin puts the button itself on the text's left edge, and the top one takes back the stage's empty room above it */}
+        <StringButton
+          className="-mt-10 -ml-[104px] h-32 min-h-0 w-80 max-w-none"
+          frame={false}
+          label="Docs"
+          onPress={() => router.push("/docs")}
+          width={112}
+        />
       </section>
 
       <Wordmark surface={rootRef} text={WORDMARK} />
@@ -56,6 +63,7 @@ export function LandingHero() {
       {/* the stage runs from above the screen down to the floor, so the critters fall in from the sky */}
       <div className="pointer-events-none absolute inset-x-0 top-0 bottom-14 z-20">
         <CritterWorld
+          canopy={introRef}
           critters={CRITTERS}
           onTouch={setTouched}
           surface={rootRef}
