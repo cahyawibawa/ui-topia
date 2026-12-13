@@ -267,7 +267,7 @@ export function ComponentAnatomy() {
               <p className="font-medium text-[15px] leading-tight">
                 Delete project?
               </p>
-              <p className="mt-1.5 text-muted-foreground text-xs">
+              <p className="mt-1.5 max-w-[9rem] text-muted-foreground text-xs">
                 This can't be undone.
               </p>
               <div className="absolute right-4 bottom-4 flex gap-2">
