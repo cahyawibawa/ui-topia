@@ -67,19 +67,32 @@ const LINE = 1.6;
 const LINE_MIN = 0.7;
 
 /**
- * The button's own hues: an indigo in the family Linear and Vercel use for a
- * primary action. The face runs from a lighter top to a deeper foot, the
- * string is the deepest step so it reads as a cord laid round the face, and
- * the shadow is the same hue so the button sits in coloured light rather than
- * grey.
+ * The button's own hues: plain and neutral, the way a primary action reads on
+ * a page of its own colour. Near-black on the light page, near-white on the
+ * dark one, so it never sinks into the background. The face runs from a
+ * slightly lighter top to a deeper foot, the string is the deepest step so it
+ * still reads as a cord laid round the face, and the shadow is a soft grey.
  */
-const INK = {
-  top: "#7480ea",
-  foot: "#5561d4",
-  string: "#3a43a8",
-  shadow: "rgb(85 97 212 / 0.38)",
+const INK_ON_LIGHT = {
+  top: "#2c2c31",
+  foot: "#151518",
+  string: "#050506",
+  shadow: "rgb(0 0 0 / 0.26)",
   label: "#ffffff",
 };
+const INK_ON_DARK = {
+  top: "#ffffff",
+  foot: "#dcdce1",
+  string: "#a4a4ad",
+  shadow: "rgb(255 255 255 / 0.12)",
+  label: "#111114",
+};
+
+/** The theme is a `dark` class on the root, so read it where it is drawn rather than through a hook */
+const pickInk = () =>
+  document.documentElement.classList.contains("dark")
+    ? INK_ON_DARK
+    : INK_ON_LIGHT;
 
 /**
  * The share of the remaining distance to cover in `dt` seconds, given a time
@@ -181,9 +194,10 @@ export default function StringButton({
     // the light comes from above the button wherever the hand has pulled it
     const r = -l.ry[0]!;
     const face = ctx.createLinearGradient(0, l.body.y - r, 0, l.body.y + r);
-    face.addColorStop(0, INK.top);
-    face.addColorStop(1, INK.foot);
-    ctx.shadowColor = INK.shadow;
+    const ink = pickInk();
+    face.addColorStop(0, ink.top);
+    face.addColorStop(1, ink.foot);
+    ctx.shadowColor = ink.shadow;
     ctx.shadowBlur = 22;
     ctx.shadowOffsetY = 8;
     ctx.fillStyle = face;
@@ -207,7 +221,7 @@ export default function StringButton({
       LINE * Math.sqrt(l.perimeter / Math.max(length, 1)),
     );
     ctx.lineJoin = "round";
-    ctx.strokeStyle = INK.string;
+    ctx.strokeStyle = ink.string;
     ctx.stroke(outline);
   };
 
@@ -290,7 +304,7 @@ export default function StringButton({
       const font = `${css.fontWeight} ${css.fontSize} ${css.fontFamily}`;
       // drawn denser than the screen, so a stretched letter stays sharp
       const density = Math.min(4, size.current.dpr * 2);
-      warp.current = makeWarp(l, shown, font, INK.label, density);
+      warp.current = makeWarp(l, shown, font, pickInk().label, density);
     };
 
     const fit = () => {
@@ -327,6 +341,16 @@ export default function StringButton({
     const resize = new ResizeObserver(fit);
     resize.observe(el);
 
+    // a theme change swaps the face and the label's colour without moving the button
+    const theme = new MutationObserver(() => {
+      stick();
+      paint();
+    });
+    theme.observe(document.documentElement, {
+      attributeFilter: ["class"],
+      attributes: true,
+    });
+
     const view = new IntersectionObserver(([entry]) => {
       visible.current = entry?.isIntersecting ?? false;
       if (visible.current) run();
@@ -336,6 +360,7 @@ export default function StringButton({
     return () => {
       alive = false;
       resize.disconnect();
+      theme.disconnect();
       view.disconnect();
       cancelAnimationFrame(raf.current);
       raf.current = 0;
