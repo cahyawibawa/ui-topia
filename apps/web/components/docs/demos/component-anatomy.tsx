@@ -2,34 +2,29 @@
 
 import * as React from "react";
 import { cn } from "@/lib/utils";
-import { Slider } from "@/registry/ui/slider";
+import { Button } from "@/registry/ui/button";
 
 const LAYERS = [
   {
     name: "ui/topia",
-    note: "The paint and the motion: Tailwind, a ring, a soft spring.",
+    note: "The card: Tailwind, a scale and a fade. Nothing else.",
   },
   {
     name: "Base UI parts",
-    note: "Slider.Root, Track, Indicator and Thumb. The anatomy you restyle.",
+    note: "Popup, Title, Description, Close. Plain parts you restyle.",
   },
   {
     name: "Base UI behaviour",
-    note: "Drag, arrow keys, focus and a data attribute for every state.",
+    note: "Backdrop, Esc, Tab kept inside, focus in and focus back.",
   },
   {
-    name: "The DOM",
-    note: "A native range input underneath. Nothing to unlearn.",
+    name: "Your page",
+    note: "The trigger opens it. The page underneath stays as it was.",
   },
 ] as const;
 
-const GAP = 92;
-const FLAT = 10;
-/** Every layer shares one track line, so one vertical line can pierce them all. */
-const TRACK_AT = "58%";
-const THUMB = 16;
-const along = (share: number) =>
-  `calc(${THUMB / 2}px + (100% - ${THUMB}px) * ${share})`;
+const GAP = 78;
+const LOW = 4;
 
 const GRID = {
   backgroundImage:
@@ -40,33 +35,40 @@ const GRID = {
 const tag =
   "rounded-md border border-current/15 bg-background/70 px-1.5 py-0.5 font-mono text-[10px] leading-none text-foreground/80";
 const caption = "font-mono text-[9px] text-muted-foreground";
+const dashed = "border border-foreground/35 border-dashed";
 
-/** Layer 0 is the top of the stack, as in the legend. */
+/** Layer 0 is the top of the stack, as in the legend. Hidden layers lie flat and clear. */
 function Layer({
   index,
-  spread,
+  shown,
   active,
   className,
   style,
+  onClick,
   children,
 }: {
   index: number;
-  spread: boolean;
+  shown: boolean;
   active: number | null;
   className?: string;
   style?: React.CSSProperties;
+  onClick?: () => void;
   children: React.ReactNode;
 }) {
   const depth = LAYERS.length - 1 - index;
   return (
     <div
+      aria-hidden={shown ? undefined : true}
       className={cn(
         "absolute inset-0 rounded-[22px] transition-[transform,opacity] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none",
-        active !== null && active !== index && "opacity-40",
+        !shown && "pointer-events-none opacity-0",
+        shown && active !== null && active !== index && "opacity-40",
         className,
       )}
+      inert={!shown}
+      onClick={onClick}
       style={{
-        transform: `translateZ(${depth * (spread ? GAP : FLAT)}px)`,
+        transform: `translateZ(${shown ? depth * GAP : LOW + depth}px) scale(${shown ? 1 : 0.96})`,
         ...style,
       }}
     >
@@ -75,44 +77,49 @@ function Layer({
   );
 }
 
-/** The part of a layer the track and thumb share: same inset in every layer. */
-const Lane = ({
-  className,
-  solid = false,
-  children,
-}: {
-  className?: string;
-  solid?: boolean;
-  children: React.ReactNode;
-}) => (
-  <div
-    className={cn("absolute inset-x-7", className)}
-    style={{
-      top: TRACK_AT,
-      ...(solid ? { transformStyle: "preserve-3d" } : null),
-    }}
-  >
-    {children}
-  </div>
-);
-
 export function ComponentAnatomy() {
-  const [value, setValue] = React.useState(64);
-  const [spread, setSpread] = React.useState(true);
+  const [open, setOpen] = React.useState(true);
   const [active, setActive] = React.useState<number | null>(null);
-  const [dragging, setDragging] = React.useState(false);
-  const share = value / 100;
+  const [focus, setFocus] = React.useState("none");
+  const trigger = React.useRef<HTMLButtonElement>(null);
+  const first = React.useRef<HTMLButtonElement>(null);
+  const popup = React.useRef<HTMLDivElement>(null);
+  const moved = React.useRef(false);
 
+  const change = React.useCallback((next: boolean) => {
+    moved.current = true;
+    setOpen(next);
+  }, []);
+
+  // focus in on open, focus back on close: only after the reader did it
   React.useEffect(() => {
-    if (!dragging) return;
-    const stop = () => setDragging(false);
-    window.addEventListener("pointerup", stop);
-    window.addEventListener("pointercancel", stop);
-    return () => {
-      window.removeEventListener("pointerup", stop);
-      window.removeEventListener("pointercancel", stop);
-    };
-  }, [dragging]);
+    if (!moved.current) return;
+    const target = open ? first.current : trigger.current;
+    // wait a frame: the layer that holds the target is still inert until it commits
+    const id = requestAnimationFrame(() => target?.focus());
+    return () => cancelAnimationFrame(id);
+  }, [open]);
+
+  const onKeyDown = (event: React.KeyboardEvent) => {
+    if (!open) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      change(false);
+      return;
+    }
+    if (event.key !== "Tab") return;
+    const stops = popup.current?.querySelectorAll<HTMLElement>("button");
+    if (!stops?.length) return;
+    const head = stops[0];
+    const tail = stops[stops.length - 1];
+    if (event.shiftKey && document.activeElement === head) {
+      event.preventDefault();
+      tail?.focus();
+    } else if (!event.shiftKey && document.activeElement === tail) {
+      event.preventDefault();
+      head?.focus();
+    }
+  };
 
   return (
     <div
@@ -128,141 +135,162 @@ export function ComponentAnatomy() {
         className="relative mx-auto h-[480px] w-full max-w-[460px] sm:h-[520px]"
         style={{ perspective: "1500px" }}
       >
+        {/* biome-ignore lint/a11y/useSemanticElements: a fieldset misbehaves under transform-style: preserve-3d */}
         <div
-          className="-translate-x-1/2 -translate-y-1/2 absolute top-[67%] left-1/2 h-[180px] w-[300px] sm:h-[196px] sm:w-[330px]"
+          role="group"
+          aria-label="Dialog anatomy demo"
+          className="-translate-x-1/2 -translate-y-1/2 absolute top-[64%] left-1/2 h-[180px] w-[300px] sm:h-[196px] sm:w-[330px]"
+          onFocus={(event) =>
+            setFocus((event.target as HTMLElement).dataset.focus ?? "none")
+          }
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+              setFocus("none");
+            }
+          }}
+          onKeyDown={onKeyDown}
           style={{
             transformStyle: "preserve-3d",
             transform: "rotateX(58deg) rotateZ(-34deg)",
           }}
         >
-          {/* 3 · the DOM: a bare grid with a native range input */}
+          {/* 3 · your page, with the trigger */}
           <Layer
             index={3}
-            spread={spread}
+            shown
             active={active}
             className="border border-[color-mix(in_oklab,oklch(0.62_0.16_285)_45%,transparent)] bg-[color-mix(in_oklab,oklch(0.62_0.16_285)_6%,transparent)]"
             style={GRID}
           >
-            <Lane>
+            <div
+              className="absolute inset-0 grid content-between p-6"
+              inert={open}
+            >
+              <div className="grid gap-2">
+                <span className="h-2.5 w-28 rounded-full bg-foreground/15" />
+                <span className="h-2 w-44 rounded-full bg-foreground/8" />
+                <span className="h-2 w-36 rounded-full bg-foreground/8" />
+              </div>
+              <div className="flex items-end justify-between">
+                <span className={cn(tag, "bg-background/80")}>
+                  Dialog.Trigger
+                </span>
+                <Button
+                  ref={trigger}
+                  data-focus="trigger"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => change(true)}
+                >
+                  Delete project
+                </Button>
+              </div>
+            </div>
+          </Layer>
+
+          {/* 2 · behaviour: the scrim and what it does */}
+          <Layer
+            index={2}
+            shown={open}
+            active={active}
+            onClick={() => change(false)}
+            className="border border-[color-mix(in_oklab,oklch(0.7_0.15_340)_35%,transparent)] bg-[linear-gradient(135deg,color-mix(in_oklab,oklch(0.78_0.12_340)_30%,transparent),color-mix(in_oklab,oklch(0.74_0.12_270)_30%,transparent))]"
+          >
+            <div className="absolute bottom-3 left-4 flex max-w-[calc(100%-2rem)] flex-wrap gap-1.5">
               <span
-                className="-translate-x-1/2 -translate-y-1/2 absolute size-2.5 rounded-full border border-foreground/50 bg-background"
-                style={{ left: along(share) }}
-              />
-            </Lane>
-            <span className={cn(tag, "absolute bottom-3 left-3")}>
-              {"<input type="}
-              <span className="text-foreground">"range"</span>
-              {">"}
+                className={cn(
+                  tag,
+                  "border-transparent bg-foreground text-background",
+                )}
+              >
+                data-open
+              </span>
+              <span className={tag}>Esc</span>
+              <span className={tag}>Tab ↻</span>
+              <span className={tag}>focus: {focus}</span>
+            </div>
+            <span className={cn(tag, "absolute top-3 right-4")}>
+              Dialog.Backdrop
             </span>
           </Layer>
 
-          {/* 2 · behaviour: only the states and the keys */}
-          <Layer
-            index={2}
-            spread={spread}
-            active={active}
-            className="border border-[color-mix(in_oklab,oklch(0.7_0.15_340)_35%,transparent)] bg-[linear-gradient(135deg,color-mix(in_oklab,oklch(0.78_0.12_340)_26%,transparent),color-mix(in_oklab,oklch(0.74_0.12_270)_26%,transparent))]"
-          >
-            <Lane>
-              <span
-                className={cn(
-                  tag,
-                  "-translate-x-1/2 -translate-y-[130%] absolute whitespace-nowrap tabular-nums",
-                )}
-                style={{ left: along(share) }}
-              >
-                value="{value}"
-              </span>
-            </Lane>
-            <div className="absolute bottom-4 left-6 grid gap-1.5">
-              <span
-                className={cn(
-                  tag,
-                  "w-fit transition-colors duration-200",
-                  dragging &&
-                    "border-transparent bg-foreground text-background",
-                )}
-              >
-                data-dragging
-              </span>
-              <span className="flex gap-1.5">
-                <span className={tag}>←</span>
-                <span className={tag}>→</span>
-                <span className={tag}>Home</span>
-                <span className={tag}>End</span>
-              </span>
-            </div>
-          </Layer>
-
-          {/* 1 · parts: a dashed wireframe of the same track */}
+          {/* 1 · parts: the dialog as a wireframe, on the same footprint */}
           <Layer
             index={1}
-            spread={spread}
+            shown={open}
             active={active}
-            className="border border-foreground/10 bg-background/85 shadow-[0_20px_40px_-24px_rgb(0_0_0/0.3)]"
+            className="border border-foreground/10 bg-transparent"
           >
-            <Lane>
-              <span className="-translate-y-1/2 absolute inset-x-[-14px] h-10 rounded-xl border border-foreground/25 border-dashed" />
-              <span className="-translate-y-1/2 absolute inset-x-0 h-1.5 rounded-full border border-foreground/30 border-dashed" />
-              <span
-                className="-translate-y-1/2 absolute left-0 h-1.5 rounded-full border border-foreground/50 border-dashed bg-foreground/10"
-                style={{ width: along(share) }}
-              />
-              <span
-                className="-translate-x-1/2 -translate-y-1/2 absolute rounded-full border border-foreground/50 border-dashed bg-foreground/5"
-                style={{ left: along(share), width: THUMB, height: THUMB }}
-              />
-            </Lane>
-            <div className="absolute bottom-4 left-6 flex gap-3">
-              {["Root", "Track", "Indicator", "Thumb"].map((part) => (
-                <span key={part} className={caption}>
-                  {part}
+            <div
+              className={cn(
+                "absolute inset-x-6 inset-y-5 rounded-2xl bg-background/60",
+                dashed,
+              )}
+            >
+              <span className={cn(caption, "-top-3.5 absolute left-1")}>
+                Popup
+              </span>
+              <div className="absolute inset-x-4 top-4 grid gap-1.5">
+                <span className="h-3 w-28 rounded-full border border-foreground/30 border-dashed" />
+                <span className={caption}>Title</span>
+              </div>
+              <div className="absolute top-[3.6rem] left-4 grid gap-1.5">
+                <span className="h-2 w-36 rounded-full border border-foreground/30 border-dashed" />
+                <span className={caption}>Description</span>
+              </div>
+              <div className="absolute right-4 bottom-4 flex gap-2">
+                <span className="grid justify-items-center gap-1">
+                  <span className={cn("h-7 w-16 rounded-lg", dashed)} />
+                  <span className={caption}>Close</span>
                 </span>
-              ))}
+                <span className="grid justify-items-center gap-1">
+                  <span className={cn("h-7 w-16 rounded-lg", dashed)} />
+                  <span className={caption}>yours</span>
+                </span>
+              </div>
             </div>
           </Layer>
 
-          {/* 0 · the finished component */}
+          {/* 0 · the finished card */}
           <Layer
             index={0}
-            spread={spread}
+            shown={open}
             active={active}
-            className="border border-foreground/8 bg-background shadow-[0_30px_60px_-24px_rgb(0_0_0/0.35)]"
+            className="border border-transparent"
           >
-            <div className="absolute inset-x-7 top-6 flex items-baseline justify-between">
-              <span className="font-medium text-[15px] text-foreground">
-                Volume
-              </span>
-              <span className="text-muted-foreground text-sm tabular-nums">
-                {value}
-              </span>
-            </div>
-            <Lane className="-translate-y-1/2">
-              <div onPointerDownCapture={() => setDragging(true)}>
-                <Slider
-                  aria-label="Volume"
-                  value={value}
-                  onValueChange={(next) =>
-                    setValue(Array.isArray(next) ? (next[0] ?? 0) : next)
-                  }
-                />
+            <div
+              ref={popup}
+              role="dialog"
+              aria-label="Delete project"
+              className="absolute inset-x-6 inset-y-5 rounded-2xl border bg-popover p-4 text-popover-foreground shadow-[0_30px_60px_-24px_rgb(0_0_0/0.4)]"
+            >
+              <p className="font-medium text-[15px] leading-tight">
+                Delete project?
+              </p>
+              <p className="mt-1.5 text-muted-foreground text-xs">
+                This can't be undone.
+              </p>
+              <div className="absolute right-4 bottom-4 flex gap-2">
+                <Button
+                  ref={first}
+                  data-focus="Dialog.Close"
+                  size="sm"
+                  variant="outline"
+                  onClick={() => change(false)}
+                >
+                  Cancel
+                </Button>
+                <Button
+                  data-focus="button"
+                  size="sm"
+                  variant="destructive"
+                  onClick={() => change(false)}
+                >
+                  Delete
+                </Button>
               </div>
-            </Lane>
+            </div>
           </Layer>
-
-          {/* the line through the thumb: one value, four layers */}
-          <Lane solid className="pointer-events-none">
-            <span
-              className="absolute w-0 border-foreground/40 border-l border-dashed transition-[height] duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
-              style={{
-                left: along(share),
-                top: 0,
-                height: (LAYERS.length - 1) * (spread ? GAP : FLAT),
-                transformOrigin: "top",
-                transform: "rotateX(90deg)",
-              }}
-            />
-          </Lane>
         </div>
       </div>
 
@@ -285,11 +313,11 @@ export function ComponentAnatomy() {
         ))}
         <button
           type="button"
-          aria-pressed={!spread}
+          aria-pressed={open}
           className="mt-1 w-fit cursor-pointer rounded-lg px-3 py-1.5 font-mono text-[11px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:text-foreground"
-          onClick={() => setSpread((current) => !current)}
+          onClick={() => change(!open)}
         >
-          {spread ? "Stack them" : "Pull them apart"}
+          {open ? "Close the dialog" : "Open the dialog"}
         </button>
       </div>
     </div>
