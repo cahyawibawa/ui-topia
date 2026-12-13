@@ -54,6 +54,7 @@ export function ComponentThumb({ slug }: { slug: string }) {
     fit();
     const watcher = new ResizeObserver(fit);
     watcher.observe(inner);
+    watcher.observe(frame);
     return () => watcher.disconnect();
   }, [Demo]);
 
