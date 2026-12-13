@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { cn } from "@/lib/utils";
+import { BendToc } from "@/components/docs/bend-toc";
 
 type TocItem = { title: string; url: string; depth: number };
 
@@ -47,25 +47,14 @@ export function Toc({ items }: { items: TocItem[] }) {
   if (items.length === 0) return null;
 
   return (
-    <nav aria-label="On this page" className="text-sm">
-      <p className="mb-3 font-medium">On this page</p>
-      <ul className="flex flex-col border-l">
-        {items.map((item) => (
-          <li key={item.url}>
-            <a
-              className={cn(
-                "-ml-px block border-transparent border-l py-1 text-muted-foreground transition-colors hover:text-foreground",
-                item.depth > 2 ? "pl-6" : "pl-3",
-                active === item.url.slice(1) &&
-                  "border-foreground text-foreground",
-              )}
-              href={item.url}
-            >
-              {item.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+    <BendToc
+      items={items.map((item) => ({
+        id: item.url.slice(1),
+        label: item.title,
+        depth: item.depth > 2 ? 1 : 0,
+      }))}
+      onValueChange={setActive}
+      value={active ?? items[0]?.url.slice(1)}
+    />
   );
 }
