@@ -28,7 +28,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   }));
 
   return (
-    <div className="container-wrapper">
+    <div className="container-wrapper docs-ground">
       <MobileNav groups={groups} items={getSearchIndex()} />
       <header className="sticky top-0 z-40 grid h-14 grid-cols-[1fr_auto_1fr] items-center gap-4 px-4 md:bg-background/80 md:px-6 md:backdrop-blur">
         {/* Mobile only: progressive blur, strongest at the top and fading out

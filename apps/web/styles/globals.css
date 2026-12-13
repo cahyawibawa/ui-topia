@@ -205,6 +205,20 @@
   --code-surface: var(--shiki-dark-bg, #121212);
 }
 
+/* Docs ground (light only): an off-white page with white surfaces lifted on it,
+   after skills.wheresryan.sh — #fafafa ground, #171717 ink, #ebebeb rules,
+   #f1f1f1 wells. Set on body so the canvas and overscroll match; cards,
+   popovers and code keep their own white. */
+html:not(.dark) body:has(.docs-ground) {
+  --background: #fafafa;
+  --foreground: #171717;
+  --border: #ebebeb;
+  --muted: #f1f1f1;
+  --secondary: #f1f1f1;
+  --accent: #f1f1f1;
+  --sidebar: #fafafa;
+}
+
 @layer base {
   * {
     scrollbar-width: thin;
@@ -523,12 +537,17 @@
   }
 }
 
-/* Docs prose — small, quiet body copy; emphasis carries the hierarchy. */
+/* Docs prose — small body copy in full ink on the light ground (as on
+   skills.wheresryan.sh); dark mode keeps the quieter muted copy. */
 .docs-prose {
-  color: var(--muted-foreground);
+  color: var(--foreground);
   font-size: 14px;
   line-height: 1.8;
   text-wrap: pretty;
+}
+
+.dark .docs-prose {
+  color: var(--muted-foreground);
 }
 
 .docs-prose > :first-child {
