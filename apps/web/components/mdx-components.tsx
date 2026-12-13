@@ -6,6 +6,7 @@ import { ComponentPreview } from "@/components/component-preview";
 import { ComponentCollapse } from "@/components/component-preview-collapse";
 import { ComponentSource } from "@/components/component-source";
 import { CardStackTuner } from "@/components/docs/demos/card-stack-tuner";
+import { ComponentAnatomy } from "@/components/docs/demos/component-anatomy";
 import {
   ConcentricCardDemo,
   ConcentricPlaygroundDemo,
@@ -61,6 +62,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ),
     ResourceGroup,
     CardStackTuner,
+    ComponentAnatomy,
     ConcentricCardDemo,
     DynamicIslandDemo,
     SmoothCaretDemo,
