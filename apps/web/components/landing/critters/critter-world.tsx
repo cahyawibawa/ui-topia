@@ -25,9 +25,14 @@ import {
   FACE,
   FUR_FRAG,
   FUR_VERT,
+  HEAD_R,
   halfWidth,
   hash,
+  keyboardKeys,
   strandCard,
+  YARN_FRAG,
+  YARN_VERT,
+  yarnUniforms,
 } from "./shapes";
 
 type Mood = "idle" | "happy" | "surprised";
@@ -278,14 +283,27 @@ export default function CritterWorld({
     const bodies: Body[] = [];
     const rigs: Rig[] = critters.map((spec, i) => {
       const k = Math.max(0.5, Math.min(1.8, spec.size));
-      const geo = bodyGeometry(spec.shape);
+      const geo = bodyGeometry(spec.shape, spec.yarn);
       geo.computeBoundingBox();
       const front = geo.boundingBox ? geo.boundingBox.max.z : 0.3;
       const yaw = -0.22 + hash(i * 3.3) * 0.3;
-      const reach = halfWidth(geo, 0.16, yaw) + 0.24; // on-screen half-width, longest (curled) fur included
+      // on-screen half-width, longest (curled) fur included; yarn has no fur, keycaps stand 0.08 proud
+      const reach =
+        halfWidth(geo, 0.16, yaw) +
+        (spec.yarn ? (spec.yarn.keys ? 0.12 : 0.04) : 0.24);
+      // ShaderMaterial skips the output transform, so hand it display-space colours
+      const disp = (c: THREE.Color) => c.clone().convertLinearToSRGB();
       const core = new THREE.Mesh(
         geo,
-        new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.colors[0]) }),
+        spec.yarn
+          ? new THREE.ShaderMaterial({
+              vertexShader: YARN_VERT,
+              fragmentShader: YARN_FRAG,
+              uniforms: yarnUniforms(spec.yarn, spec.colors, sun),
+            })
+          : new THREE.MeshBasicMaterial({
+              color: new THREE.Color(spec.colors[0]),
+            }),
       );
       const [er, el, tilt, spacing] = EYES[spec.eyes];
       const face = FACE[spec.shape];
@@ -293,15 +311,16 @@ export default function CritterWorld({
       const clear = er + el / 2 + 0.09;
 
       // fur roots sampled over the body; strands near the eyes are trimmed so the eyes sit in a dip
-      const sampler = new MeshSurfaceSampler(core).build();
-      const roots = new Float32Array(strands * 3);
-      const nrms = new Float32Array(strands * 3);
-      const hair = new Float32Array(strands * 4);
+      const count = spec.yarn ? 0 : strands;
+      const sampler = count ? new MeshSurfaceSampler(core).build() : null;
+      const roots = new Float32Array(count * 3);
+      const nrms = new Float32Array(count * 3);
+      const hair = new Float32Array(count * 4);
       const p = new THREE.Vector3();
       const n = new THREE.Vector3();
-      for (let s = 0; s < strands; s++) {
+      for (let s = 0; s < count; s++) {
         const seed = s * 7.13 + i * 97;
-        sampler.sample(p, n);
+        sampler?.sample(p, n);
         n.normalize();
         let len = 0.15 * (0.86 + hash(seed + 3.1) * 0.28);
         if (n.z > 0.4 && p.z > front - 0.2) {
@@ -335,14 +354,12 @@ export default function CritterWorld({
       fg.setAttribute("aRoot", new THREE.InstancedBufferAttribute(roots, 3));
       fg.setAttribute("aNrm", new THREE.InstancedBufferAttribute(nrms, 3));
       fg.setAttribute("aHair", new THREE.InstancedBufferAttribute(hair, 4));
-      fg.instanceCount = strands;
+      fg.instanceCount = count;
       const u = {
         uJolt: { value: 0 },
         uStroke: { value: 0 },
         uHand: { value: new THREE.Vector3(9, 9, 9) },
       };
-      // ShaderMaterial skips the output transform, so hand it display-space colours
-      const disp = (c: THREE.Color) => c.clone().convertLinearToSRGB();
       const fur = new THREE.Mesh(
         fg,
         new THREE.ShaderMaterial({
@@ -363,16 +380,27 @@ export default function CritterWorld({
       fur.frustumCulled = false;
 
       const faceGroup = new THREE.Group();
-      faceGroup.position.set(face.x, face.y, front + 0.13);
+      // fur floats the eyes off the skin; on yarn they sit in the stitches, on the head's own sphere
+      faceGroup.position.set(
+        face.x,
+        face.y,
+        spec.yarn
+          ? Math.sqrt(HEAD_R ** 2 - gap ** 2 - face.y ** 2) - 0.015
+          : front + 0.13,
+      );
       const pill = new THREE.CapsuleGeometry(er, el, 6, 16);
+      // bead eyes are dark unless the look dresses them in a colour of their own
+      const bead = spec.yarn?.eye
+        ? new THREE.MeshBasicMaterial({ color: new THREE.Color(spec.yarn.eye) })
+        : ink;
       const eyes: THREE.Group[] = [];
       const pupils: THREE.Mesh[] = [];
       for (const side of [-1, 1]) {
         const lid = new THREE.Group();
         lid.position.x = side * gap;
-        const m = new THREE.Mesh(pill, white);
+        const m = new THREE.Mesh(pill, spec.eyes === "beads" ? bead : white);
         m.rotation.z = -tilt;
-        m.scale.z = 0.45;
+        m.scale.z = spec.eyes === "beads" ? 0.8 : 0.45;
         lid.add(m);
         faceGroup.add(lid);
         eyes.push(lid);
@@ -436,6 +464,7 @@ export default function CritterWorld({
       }
       const inner = new THREE.Group();
       inner.add(core, fur, faceGroup);
+      if (spec.yarn?.keys) inner.add(keyboardKeys(sun));
       inner.rotation.set(0.16, yaw, 0);
       const outer = new THREE.Group();
       outer.add(inner);
