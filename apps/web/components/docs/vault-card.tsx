@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { ComponentThumb } from "@/components/docs/component-thumb";
 import { cn } from "@/lib/utils";
 
 const TRACK = "transition-all duration-300 ease-out";
@@ -130,7 +131,7 @@ export function VaultCard({
   const body = (
     <>
       <div className="flex h-36 items-center justify-center bg-muted/40">
-        {Preview && <Preview active={active} />}
+        {Preview ? <Preview active={active} /> : <ComponentThumb slug={slug} />}
       </div>
       <div className="flex flex-col gap-1 p-4">
         <span className="flex items-center justify-between gap-2 font-medium text-sm">
