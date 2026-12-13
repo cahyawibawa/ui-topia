@@ -87,7 +87,7 @@ export const YARN_FRAG =
   "float h=0.;" +
   "for(int k=0;k<2;k++){float s=k==0?-1.:1.;" +
   "float dd=abs(f.x-s*(.06+.2*(.5-f.y)));" +
-  "h=max(h,smoothstep(.17,.03,dd)*(1.-smoothstep(.4,.5,abs(f.y))));}" +
+  "h=max(h,(1.-smoothstep(.03,.17,dd))*(1.-smoothstep(.4,.5,abs(f.y))));}" +
   // the cream eye slit: whole stitches on whole rows, so its edge steps like real work
   "if(!tube)lonc=((cx+.5-off)/n-.5)*6.2831853;" +
   `float rowY=${HEAD_R}*cos(latc);` +
