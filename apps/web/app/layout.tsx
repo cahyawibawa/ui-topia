@@ -33,10 +33,10 @@ export default function RootLayout({ children }: RootLayoutProps) {
           />
         )}
       </head>
-      <body className="min-h-svh bg-background font-sans antialiased">
+      <body className="min-h-svh bg-(--ground) font-sans antialiased">
         <Providers>
           <ToastProvider>
-            <div className="relative flex min-h-svh flex-col bg-background">
+            <div className="relative flex min-h-svh flex-col bg-(--ground)">
               {children}
             </div>
             <Analytics />

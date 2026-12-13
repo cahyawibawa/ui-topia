@@ -105,6 +105,9 @@
 :root {
   --radius: 0.625rem;
   --background: oklch(1 0 0);
+  /* The page canvas. Same as --background except on the docs (see below), so
+     surfaces that use bg-background stay white and lift off it. */
+  --ground: var(--background);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
@@ -205,6 +208,19 @@
   --code-surface: var(--shiki-dark-bg, #121212);
 }
 
+/* Docs ground (light only): an off-white page with white surfaces lifted on it,
+   after skills.wheresryan.sh — #fafafa ground, #171717 ink, #ebebeb rules,
+   #f1f1f1 wells. Set on body so the canvas and overscroll match; --background
+   stays white, so cards, popovers and code lift off the ground. */
+html:not(.dark) body:has(.docs-ground) {
+  --ground: #fafafa;
+  --foreground: #171717;
+  --border: #ebebeb;
+  --muted: #f1f1f1;
+  --secondary: #f1f1f1;
+  --accent: #f1f1f1;
+}
+
 @layer base {
   * {
     scrollbar-width: thin;
@@ -213,7 +229,7 @@
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-(--ground) text-foreground;
     font-family:
       var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
       sans-serif;
@@ -523,12 +539,17 @@
   }
 }
 
-/* Docs prose — small, quiet body copy; emphasis carries the hierarchy. */
+/* Docs prose — small body copy in full ink on the light ground (as on
+   skills.wheresryan.sh); dark mode keeps the quieter muted copy. */
 .docs-prose {
-  color: var(--muted-foreground);
+  color: var(--foreground);
   font-size: 14px;
   line-height: 1.8;
   text-wrap: pretty;
+}
+
+.dark .docs-prose {
+  color: var(--muted-foreground);
 }
 
 .docs-prose > :first-child {
@@ -664,8 +685,8 @@
     inset: 0;
     background: linear-gradient(
       to bottom,
-      color-mix(in oklab, var(--background) 85%, transparent),
-      color-mix(in oklab, var(--background) 50%, transparent) 55%,
+      color-mix(in oklab, var(--ground) 85%, transparent),
+      color-mix(in oklab, var(--ground) 50%, transparent) 55%,
       transparent
     );
   }
