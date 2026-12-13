@@ -48,15 +48,17 @@ const smooth = (t: number) => {
 /** The rail's x at `y` before any bend: flat on a row, a smooth jog between rows. */
 function baseX(g: Geometry, y: number) {
   const { centres, xs } = g;
-  if (y <= centres[0]) return xs[0];
   const last = centres.length - 1;
-  if (y >= centres[last]) return xs[last];
+  const c = (i: number) => centres[i] ?? 0;
+  const x = (i: number) => xs[i] ?? 0;
+  if (y <= c(0)) return x(0);
+  if (y >= c(last)) return x(last);
   let i = 0;
-  while (centres[i + 1] < y) i++;
-  if (xs[i] === xs[i + 1]) return xs[i];
-  const gap = centres[i + 1] - centres[i];
-  const t = smooth((y - (centres[i] + gap * 0.3)) / (gap * 0.4));
-  return xs[i] + (xs[i + 1] - xs[i]) * t;
+  while (c(i + 1) < y) i++;
+  if (x(i) === x(i + 1)) return x(i);
+  const gap = c(i + 1) - c(i);
+  const t = smooth((y - (c(i) + gap * 0.3)) / (gap * 0.4));
+  return x(i) + (x(i + 1) - x(i)) * t;
 }
 
 function bump(y: number, c: number, reach: number) {
@@ -150,50 +152,58 @@ export function BendToc({
   useEffect(() => {
     const i = indexOf(active);
     const g = geo.current;
-    if (i < 0 || !g.centres.length) {
+    const centre = g.centres[i];
+    const half = g.halves[i];
+    if (centre === undefined || half === undefined) {
       activeA.set(0);
       return;
     }
     if (activeA.get() < 0.01) {
-      activeY.jump(g.centres[i]);
-      activeH.jump(g.halves[i]);
+      activeY.jump(centre);
+      activeH.jump(half);
     }
-    activeY.set(g.centres[i]);
-    activeH.set(g.halves[i]);
+    activeY.set(centre);
+    activeH.set(half);
     activeA.set(BEND);
   }, [active, items, width]);
 
   useEffect(() => {
     const i = indexOf(hover);
     const g = geo.current;
-    if (i < 0 || !g.centres.length) {
+    const centre = g.centres[i];
+    const half = g.halves[i];
+    if (centre === undefined || half === undefined) {
       hoverSeen.set(0);
       hoverA.set(0);
       return;
     }
     // The first hover starts at the pointer, not where the last one ended.
     if (hoverSeen.get() === 0) {
-      hoverY.jump(g.centres[i]);
-      hoverH.jump(g.halves[i]);
+      hoverY.jump(centre);
+      hoverH.jump(half);
     }
     hoverSeen.set(1);
-    hoverY.set(g.centres[i]);
-    hoverH.set(g.halves[i]);
+    hoverY.set(centre);
+    hoverH.set(half);
     hoverA.set(BEND);
   }, [hover, items]);
 
   const inputs = [activeY, activeH, activeA, hoverY, hoverH, hoverA, tick];
-  const all = useTransform(inputs, ([ay, ah, aa, hy, hh, ha]: number[]) =>
-    railPath(geo.current, 0, geo.current.height, [
-      [ay, ah, aa],
-      [hy, hh, ha],
-    ]),
+  const all = useTransform(
+    inputs,
+    ([ay = 0, ah = 0, aa = 0, hy = 0, hh = 0, ha = 0]: number[]) =>
+      railPath(geo.current, 0, geo.current.height, [
+        [ay, ah, aa],
+        [hy, hh, ha],
+      ]),
   );
-  const lit = useTransform(inputs, ([ay, ah, aa, hy, hh, ha]: number[]) =>
-    railPath(geo.current, ay - ah - PAD, ay + ah + PAD, [
-      [ay, ah, aa],
-      [hy, hh, ha],
-    ]),
+  const lit = useTransform(
+    inputs,
+    ([ay = 0, ah = 0, aa = 0, hy = 0, hh = 0, ha = 0]: number[]) =>
+      railPath(geo.current, ay - ah - PAD, ay + ah + PAD, [
+        [ay, ah, aa],
+        [hy, hh, ha],
+      ]),
   );
 
   const select = (id: string) => {
