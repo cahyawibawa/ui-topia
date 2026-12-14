@@ -29,22 +29,22 @@ jobs:
         uses: oven-sh/setup-bun@v2
         with:
           # Keep in step with the "packageManager" field in package.json and the
-          # Bun that wrote bun.lockb: older Bun versions cannot read the lockfile.
+          # Bun that wrote bun.lock: older Bun versions cannot read the lockfile.
           bun-version: 1.3.0
 
       - name: Cache Bun's install cache
         uses: actions/cache@v4
         with:
           path: ~/.bun/install/cache
-          key: bun-${{ runner.os }}-${{ hashFiles('bun.lockb') }}
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: bun-${{ runner.os }}-
 
       - name: Cache Next.js build cache
         uses: actions/cache@v4
         with:
           path: .next/cache
-          key: next-${{ runner.os }}-${{ hashFiles('bun.lockb') }}-${{ github.sha }}
-          restore-keys: next-${{ runner.os }}-${{ hashFiles('bun.lockb') }}-
+          key: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
 
       - name: Install
         run: bun install --frozen-lockfile
@@ -58,6 +58,11 @@ jobs:
       # `bun run check:registry --fix` rewrites the lists from the imports.
       - name: Registry dependencies
         run: bun run check:registry
+
+      # Every Base UI primitive is wrapped or has a recorded decision in
+      # upstream.json, and the Base UI minor was reviewed. See CONTRIBUTING.md.
+      - name: Base UI upstream
+        run: bun run check:upstream
 
       # The committed registry JSON (public/r) is what `shadcn add` serves, so it
       # has to match the source it was built from.

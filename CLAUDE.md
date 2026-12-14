@@ -30,6 +30,7 @@ Other scripts:
 ```bash
 bun run analyze           # ANALYZE=true next build, bundle analyzer
 bun run typecheck         # tsc --noEmit (run after a build; it needs .content-collections)
+bun run check:upstream    # every Base UI primitive is wrapped or decided in upstream.json; Base UI minor reviewed
 bun run registry:build    # shadcn build: rebuild registry.json's public JSON output
 bun x shadcn add <name>   # pull a registry component into a consuming project
 ```

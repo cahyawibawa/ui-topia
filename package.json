@@ -21,6 +21,7 @@
     "previews": "node scripts/record-previews.mjs",
     "registry:build": "shadcn build",
     "check:registry": "node scripts/check-registry.mjs",
+    "check:upstream": "node scripts/check-upstream.mjs",
     "check:demos": "node scripts/check-demos.mjs",
     "start": "next start"
   },

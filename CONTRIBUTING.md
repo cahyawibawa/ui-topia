@@ -151,6 +151,16 @@ Vault notes are for thinking, not for copying. They don't add a registry item an
 
 ---
 
+## Staying in step with Base UI and shadcn
+
+Base components are built on Base UI, either a primitive or its `useRender` and `mergeProps` helpers, so Base UI is the upstream we follow. shadcn/ui is a reference, not a source: we read how it composes and names things, and we build our own look. Never copy its markup or classes.
+
+- **Dependabot** opens one weekly PR for `@base-ui/*` and `shadcn`, one for the framework (Next, React, Tailwind), and one for other minor and patch bumps.
+- **`bun run check:upstream`** (also a CI step) compares the primitives Base UI exports with what `registry/` wraps. Each one is wrapped, or listed under `planned` or `skipped` (with a reason) in `upstream.json`. A new primitive in a bump fails the check until someone decides.
+- **A new Base UI minor** also fails the check until you read the [release notes](https://github.com/mui/base-ui/releases), look for APIs we should adopt or behaviour our wrappers depend on, and set `baseUi.reviewed` in `upstream.json`. Patch releases need nothing.
+- **For shadcn**, skim its [changelog](https://ui.shadcn.com/docs/changelog) now and then for composition or API ideas worth bringing over in our own style. There is nothing to merge and nothing to sync.
+- When you wrap a `planned` primitive, delete its entry from `upstream.json` in the same PR. The check tells you if you forget.
+
 ## Before you open a PR
 
 CI runs these, so run them first:
