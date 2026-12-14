@@ -47,7 +47,6 @@
     "react": "19.2.0",
     "react-dom": "19.2.0",
     "react-icons": "^5.7.0",
-    "react-resizable-panels": "^3.0.6",
     "rehype-slug": "^6.0.0",
     "remark-gfm": "^4.0.1",
     "shadcn": "^3.8.5",

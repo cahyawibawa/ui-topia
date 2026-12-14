@@ -52,7 +52,6 @@ If you're unsure, open an issue before writing code.
 ├── registry
 │   ├── ui                 Base files and Motion folders
 │   ├── components         registry:example demos (mostly Base)
-│   ├── blocks             larger compositions
 │   ├── hooks
 │   └── lib
 ├── registry.json          the registry manifest
