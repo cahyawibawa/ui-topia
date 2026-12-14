@@ -1,0 +1,103 @@
+---
+title: Drawer
+description: A bottom sheet that follows your finger. Swipe it down to dismiss, or snap it between heights.
+
+links:
+  doc: https://base-ui.com/react/components/drawer#api-reference
+---
+
+<ComponentPreview name="drawer-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="drawer" />
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="drawer" title="components/ui/drawer.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+  DrawerTrigger,
+} from "@/components/ui/drawer"
+```
+
+```tsx
+<Drawer>
+  <DrawerTrigger>Open</DrawerTrigger>
+  <DrawerContent>
+    <DrawerHeader>
+      <DrawerTitle>Move goal</DrawerTitle>
+      <DrawerDescription>Set your daily activity goal.</DrawerDescription>
+    </DrawerHeader>
+    <DrawerFooter>
+      <DrawerClose>Cancel</DrawerClose>
+    </DrawerFooter>
+  </DrawerContent>
+</Drawer>
+```
+
+The drawer slides up from the bottom and tracks your finger while you drag it. The backdrop fades as you swipe. A fast flick or a long drag dismisses it, and a short, slow drag springs back. Content scrolls inside the drawer without dragging it. With reduced motion it fades instead of sliding. For a panel that slides in from the side, use [Sheet](/docs/ui/components/sheet).
+
+## Examples
+
+### Snap Points
+
+Give the root `snapPoints` to let the drawer rest at more than one height. Numbers between 0 and 1 are fractions of the screen height, larger numbers are pixels, and strings take `px` or `rem`. The drawer is never taller than 80% of the screen, so a point above that is capped.
+
+<ComponentPreview name="drawer-snap-points" />
+
+## Props
+
+### Drawer
+
+| Prop               | Type                                    | Default | Description                                                          |
+| ------------------ | --------------------------------------- | ------- | -------------------------------------------------------------------- |
+| `open`             | `boolean`                               | -       | Controls whether the drawer is open.                                 |
+| `defaultOpen`      | `boolean`                               | `false` | Whether the drawer starts open.                                      |
+| `onOpenChange`     | `(open: boolean) => void`               | -       | Called when the drawer opens or closes.                              |
+| `snapPoints`       | `(number \| string)[]`                  | -       | Heights the drawer can rest at.                                      |
+| `defaultSnapPoint` | `number \| string \| null`           | -       | The snap point it opens at.                                          |
+| `snapPoint`        | `number \| string \| null`              | -       | The current snap point, to control it.                               |
+| `onSnapPointChange`| `(snapPoint: number \| string \| null, eventDetails) => void` | - | Called when the drawer settles on another snap point.      |
+
+## Migrating from the previous Drawer
+
+The exports are the same, so existing code keeps working. The drawer was a Dialog in the shape of a bottom sheet and could not be swiped. It is now built on Base UI's Drawer: it can be dragged and flicked away, supports snap points, and drops the blur on the backdrop.

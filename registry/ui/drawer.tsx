@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog as DrawerPrimitive } from "@base-ui/react/dialog";
+import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer";
 
 import { cn } from "@/lib/utils";
 
@@ -28,7 +28,8 @@ function DrawerOverlay({
     <DrawerPrimitive.Backdrop
       data-slot="drawer-overlay"
       className={cn(
-        "fixed inset-0 z-50 bg-black/32 backdrop-blur-sm transition-all duration-200 data-ending-style:opacity-0 data-starting-style:opacity-0",
+        // Fades out as you swipe the drawer down, and releases at the speed of the swipe.
+        "fixed inset-0 z-50 min-h-dvh bg-black opacity-[calc(var(--backdrop-opacity)*(1-var(--drawer-swipe-progress)))] transition-opacity duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] [--backdrop-opacity:0.32] data-ending-style:opacity-0 data-starting-style:opacity-0 data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:duration-0 supports-[-webkit-touch-callout:none]:absolute",
         className,
       )}
       {...props}
@@ -44,17 +45,34 @@ function DrawerContent({
   return (
     <DrawerPortal>
       <DrawerOverlay />
-      <DrawerPrimitive.Popup
-        data-slot="drawer-content"
-        className={cn(
-          "fixed inset-x-0 bottom-0 z-50 mt-24 flex h-auto flex-col rounded-t-[10px] border bg-background transition-transform duration-300 ease-in-out data-ending-style:translate-y-full data-starting-style:translate-y-full",
-          className,
-        )}
-        {...props}
+      <DrawerPrimitive.Viewport
+        data-slot="drawer-viewport"
+        className="fixed inset-0 z-50 flex items-end justify-center"
       >
-        <div className="mx-auto mt-4 h-2 w-[100px] rounded-full bg-muted" />
-        {children}
-      </DrawerPrimitive.Popup>
+        <DrawerPrimitive.Popup
+          data-slot="drawer-content"
+          className={cn(
+            // A solid shadow below the popup fills the gap if it is pulled up past its resting height,
+            // and unlike padding it does not add to the popup's height, so snap points mean what they say.
+            "flex max-h-[80dvh] w-full touch-auto flex-col overflow-y-auto overscroll-contain rounded-t-xl border border-b-0 bg-background pb-[env(safe-area-inset-bottom,0px)] text-foreground shadow-[0_3rem_0_0_var(--background)] outline-none",
+            // Follows the finger while swiping, and rests at the current snap point.
+            "transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y)))] data-swiping:select-none data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:duration-0",
+            "data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]",
+            // Reduced motion: fade instead of slide.
+            "motion-reduce:transition-[opacity] motion-reduce:data-ending-style:opacity-0 motion-reduce:data-starting-style:opacity-0 motion-reduce:data-ending-style:[transform:none] motion-reduce:data-starting-style:[transform:none]",
+            className,
+          )}
+          {...props}
+        >
+          <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-muted" />
+          <DrawerPrimitive.Content
+            data-slot="drawer-body"
+            className="mx-auto flex w-full max-w-lg flex-1 flex-col"
+          >
+            {children}
+          </DrawerPrimitive.Content>
+        </DrawerPrimitive.Popup>
+      </DrawerPrimitive.Viewport>
     </DrawerPortal>
   );
 }

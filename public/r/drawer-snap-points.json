@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-snap-points",
+  "description": "Drawer that snaps between a short and an expanded height",
+  "registryDependencies": [
+    "@uitopia/button",
+    "@uitopia/drawer"
+  ],
+  "files": [
+    {
+      "path": "registry/components/drawer-snap-points.tsx",
+      "content": "import { Button } from \"@/registry/ui/button\";\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/registry/ui/drawer\";\n\nconst tracks = Array.from({ length: 14 }, (_, index) => `Track ${index + 1}`);\n\nexport default function DrawerSnapPoints() {\n  return (\n    <Drawer defaultSnapPoint=\"240px\" snapPoints={[\"240px\", 1]}>\n      <DrawerTrigger render={<Button variant=\"outline\" />}>\n        Open with snap points\n      </DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Playlist</DrawerTitle>\n          <DrawerDescription>\n            Drag the handle up to expand, or down to collapse and dismiss.\n          </DrawerDescription>\n        </DrawerHeader>\n        <ul className=\"grid gap-1 px-4 text-sm\">\n          {tracks.map((track) => (\n            <li className=\"rounded-lg px-2 py-2 hover:bg-accent\" key={track}>\n              {track}\n            </li>\n          ))}\n        </ul>\n        <DrawerFooter>\n          <DrawerClose render={<Button variant=\"outline\" />}>Close</DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "drawer"
+  ],
+  "type": "registry:example"
+}
