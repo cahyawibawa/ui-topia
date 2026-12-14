@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@uitopia/menu"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/menubar.tsx",
+      "content": "\"use client\";\n\nimport type { Menu as MenuPrimitive } from \"@base-ui/react/menu\";\nimport { Menubar as MenubarPrimitive } from \"@base-ui/react/menubar\";\n\nimport { cn } from \"@/lib/utils\";\nimport { MenuPopup, MenuTrigger } from \"@/registry/ui/menu\";\n\n// The menus inside a menubar are ordinary menus, so the root, items, checkboxes,\n// radios and submenus come from there. Only the bar, its triggers and the\n// popup alignment are specific to a menubar.\nexport {\n  Menu as MenubarMenu,\n  MenuCheckboxItem as MenubarCheckboxItem,\n  MenuGroup as MenubarGroup,\n  MenuGroupLabel as MenubarLabel,\n  MenuItem as MenubarItem,\n  MenuRadioGroup as MenubarRadioGroup,\n  MenuRadioItem as MenubarRadioItem,\n  MenuSeparator as MenubarSeparator,\n  MenuShortcut as MenubarShortcut,\n  MenuSub as MenubarSub,\n  MenuSubPopup as MenubarSubPopup,\n  MenuSubTrigger as MenubarSubTrigger,\n} from \"@/registry/ui/menu\";\n\nfunction Menubar({ className, ...props }: MenubarPrimitive.Props) {\n  return (\n    <MenubarPrimitive\n      data-slot=\"menubar\"\n      className={cn(\n        \"flex w-fit items-center gap-1 rounded-lg border bg-background p-1 shadow-xs\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {\n  return (\n    <MenuTrigger\n      data-slot=\"menubar-trigger\"\n      className={cn(\n        // The bar is rounded-lg with a 1px border and p-1, so its triggers take that radius minus both.\n        \"relative inline-flex cursor-default select-none items-center justify-center rounded-[calc(var(--radius-lg)-0.3125rem)] px-2.5 py-1 font-medium text-sm outline-none transition-[color,background-color,box-shadow] duration-150 pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-popup-open:bg-accent data-disabled:opacity-64\",\n        className,\n      )}\n      {...props}\n    />\n  );\n}\n\nfunction MenubarContent({\n  align = \"start\",\n  sideOffset = 8,\n  ...props\n}: React.ComponentProps<typeof MenuPopup>) {\n  return (\n    <MenuPopup\n      data-slot=\"menubar-content\"\n      align={align}\n      sideOffset={sideOffset}\n      {...props}\n    />\n  );\n}\n\nexport { Menubar, MenubarContent, MenubarTrigger };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

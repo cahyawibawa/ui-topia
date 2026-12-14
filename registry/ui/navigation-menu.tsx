@@ -13,8 +13,8 @@ const barItem =
 const navigationMenuLinkVariants = cva("", {
   variants: {
     variant: {
-      // Inside a panel: sits in a p-1.5 popup, so its radius is the popup's minus that padding.
-      item: "flex flex-col gap-0.5 rounded-[calc(var(--radius-xl)-0.375rem)] p-2 text-sm outline-none transition-[background-color,box-shadow] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-active:bg-accent/50",
+      // Inside a panel: sits in a p-1.5 popup with a 1px border, so its radius is the popup's minus both.
+      item: "flex flex-col gap-0.5 rounded-[calc(var(--radius-xl)-0.4375rem)] p-2 text-sm outline-none transition-[background-color,box-shadow] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-active:bg-accent/50",
       // In the bar, next to the triggers.
       bar: [barItem, "data-active:bg-accent/50"],
     },

@@ -1,0 +1,124 @@
+---
+title: Menubar
+description: A row of menus, like the File, Edit and View bar of a desktop app, with keyboard navigation between them.
+
+links:
+  doc: https://base-ui.com/react/components/menubar#api-reference
+---
+
+<ComponentPreview name="menubar-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="menubar" />
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react lucide-react
+```
+
+<Step>Add the [Menu](/docs/ui/components/menu) component. Each menu in the bar is a Menu, and the items, checkboxes, radios and submenus come from it.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="menubar" title="components/ui/menubar.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  Menubar,
+  MenubarCheckboxItem,
+  MenubarContent,
+  MenubarGroup,
+  MenubarItem,
+  MenubarLabel,
+  MenubarMenu,
+  MenubarRadioGroup,
+  MenubarRadioItem,
+  MenubarSeparator,
+  MenubarShortcut,
+  MenubarSub,
+  MenubarSubPopup,
+  MenubarSubTrigger,
+  MenubarTrigger,
+} from "@/components/ui/menubar"
+```
+
+```tsx
+<Menubar>
+  <MenubarMenu>
+    <MenubarTrigger>File</MenubarTrigger>
+    <MenubarContent>
+      <MenubarItem>
+        New tab
+        <MenubarShortcut>⌘T</MenubarShortcut>
+      </MenubarItem>
+      <MenubarSeparator />
+      <MenubarSub>
+        <MenubarSubTrigger>Share</MenubarSubTrigger>
+        <MenubarSubPopup>
+          <MenubarItem>Email link</MenubarItem>
+        </MenubarSubPopup>
+      </MenubarSub>
+    </MenubarContent>
+  </MenubarMenu>
+
+  <MenubarMenu>
+    <MenubarTrigger>View</MenubarTrigger>
+    <MenubarContent>
+      <MenubarCheckboxItem defaultChecked>Show bookmarks</MenubarCheckboxItem>
+      <MenubarSeparator />
+      <MenubarGroup>
+        <MenubarLabel>Density</MenubarLabel>
+        <MenubarRadioGroup defaultValue="comfortable">
+          <MenubarRadioItem value="compact">Compact</MenubarRadioItem>
+          <MenubarRadioItem value="comfortable">Comfortable</MenubarRadioItem>
+        </MenubarRadioGroup>
+      </MenubarGroup>
+    </MenubarContent>
+  </MenubarMenu>
+</Menubar>
+```
+
+Open one menu and hovering another trigger switches to it; the arrow keys move between triggers and Escape closes. A `MenubarLabel` has to sit inside a `MenubarGroup`, as in the Menu, or opening the menu throws. The bar is styled as a horizontal row; a vertical bar is not styled, and its menus would still open below it.
+
+## Props
+
+### Menubar
+
+| Prop          | Type                           | Default        | Description                                                            |
+| ------------- | ------------------------------ | -------------- | ---------------------------------------------------------------------- |
+| `loopFocus`   | `boolean`                      | `true`         | Whether the arrow keys wrap from the last trigger back to the first.   |
+| `modal`       | `boolean`                      | `true`         | Whether an open menu blocks interaction with the rest of the page.     |
+| `disabled`    | `boolean`                      | `false`        | Disables every menu in the bar.                                        |
+
+### MenubarContent
+
+| Prop         | Type                           | Default   | Description                                       |
+| ------------ | ------------------------------ | --------- | ------------------------------------------------- |
+| `align`      | `"start" \| "center" \| "end"` | `"start"` | How the menu lines up with its trigger.           |
+| `sideOffset` | `number`                       | `8`       | Gap between the bar and the menu, in pixels.      |
