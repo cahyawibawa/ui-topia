@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { BendToc } from "@/components/docs/bend-toc";
+import { useEffect, useState } from "react";
+import { cn } from "@/lib/utils";
 
 type TocItem = { title: string; url: string; depth: number };
 
@@ -44,19 +44,32 @@ export function Toc({ items }: { items: TocItem[] }) {
     };
   }, [items]);
 
-  const rail = useMemo(
-    () =>
-      items.map((item) => ({
-        id: item.url.slice(1),
-        label: item.title,
-        depth: Math.max(0, item.depth - 2),
-      })),
-    [items],
-  );
-
   if (items.length === 0) return null;
 
   return (
-    <BendToc items={rail} onValueChange={setActive} value={active ?? ""} />
+    <nav aria-label="On this page" className="text-[13px]">
+      <p className="mb-2 font-medium">On this page</p>
+      <ul>
+        {items.map((item) => {
+          const id = item.url.slice(1);
+          return (
+            <li key={item.url}>
+              <a
+                aria-current={active === id ? "location" : undefined}
+                className={cn(
+                  "block py-1 pr-2 text-muted-foreground leading-5 transition-colors duration-200 hover:text-foreground aria-[current]:text-foreground",
+                  item.depth === 3 && "pl-3",
+                  item.depth === 4 && "pl-6",
+                )}
+                href={item.url}
+                onClick={() => setActive(id)}
+              >
+                {item.title}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
