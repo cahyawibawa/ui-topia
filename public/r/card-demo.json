@@ -3,11 +3,11 @@
   "name": "card-demo",
   "description": "Card example with form",
   "registryDependencies": [
-    "@uitopia/card",
     "@uitopia/button",
-    "@uitopia/select",
+    "@uitopia/card",
+    "@uitopia/field",
     "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/select"
   ],
   "files": [
     {

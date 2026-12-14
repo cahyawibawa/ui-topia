@@ -3,8 +3,8 @@
   "name": "switch-card",
   "description": "Card-style switch",
   "registryDependencies": [
-    "@uitopia/switch",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/switch"
   ],
   "files": [
     {

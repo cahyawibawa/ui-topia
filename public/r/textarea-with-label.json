@@ -3,8 +3,8 @@
   "name": "textarea-with-label",
   "description": "Textarea labelled with Field",
   "registryDependencies": [
-    "@uitopia/textarea",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/textarea"
   ],
   "files": [
     {

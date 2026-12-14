@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-with-icon-action",
   "description": "Alert with icon and action buttons",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@uitopia/alert",
     "@uitopia/button"

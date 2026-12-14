@@ -4,9 +4,9 @@
   "description": "Select in a form",
   "registryDependencies": [
     "@uitopia/button",
-    "@uitopia/select",
+    "@uitopia/field",
     "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/select"
   ],
   "files": [
     {

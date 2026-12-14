@@ -4,7 +4,6 @@
   "title": "CSS Box",
   "description": "CSS box component.",
   "dependencies": [
-    "motion",
     "react"
   ],
   "files": [

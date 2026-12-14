@@ -3,8 +3,8 @@
   "name": "table-demo",
   "description": "Basic table",
   "registryDependencies": [
-    "@uitopia/table",
-    "@uitopia/badge"
+    "@uitopia/badge",
+    "@uitopia/table"
   ],
   "files": [
     {

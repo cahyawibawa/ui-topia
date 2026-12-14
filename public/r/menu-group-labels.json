@@ -3,8 +3,8 @@
   "name": "menu-group-labels",
   "description": "Menu items grouped with labels",
   "registryDependencies": [
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/menu"
   ],
   "files": [
     {

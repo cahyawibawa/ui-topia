@@ -7,7 +7,11 @@
     "https://uitopia.vercel.app/r/button.json",
     "https://uitopia.vercel.app/r/card.json",
     "https://uitopia.vercel.app/r/input.json",
-    "https://uitopia.vercel.app/r/label.json"
+    "https://uitopia.vercel.app/r/label.json",
+    "@uitopia/button",
+    "@uitopia/card",
+    "@uitopia/input",
+    "@uitopia/label"
   ],
   "files": [
     {

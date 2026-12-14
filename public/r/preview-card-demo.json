@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "preview-card-demo",
   "description": "Preview card example",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/preview-card",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/preview-card"
   ],
   "files": [
     {

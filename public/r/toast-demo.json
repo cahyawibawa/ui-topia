@@ -3,7 +3,9 @@
   "name": "toast-demo",
   "description": "Status toast",
   "registryDependencies": [
-    "@/toast"
+    "@/toast",
+    "@uitopia/button",
+    "@uitopia/toast"
   ],
   "files": [
     {

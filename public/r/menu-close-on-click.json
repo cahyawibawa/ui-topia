@@ -3,8 +3,8 @@
   "name": "menu-close-on-click",
   "description": "Close menu when items are clicked",
   "registryDependencies": [
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/menu"
   ],
   "files": [
     {

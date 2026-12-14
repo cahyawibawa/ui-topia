@@ -3,8 +3,8 @@
   "name": "sheet-position",
   "description": "Sheet position",
   "registryDependencies": [
-    "@uitopia/sheet",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/sheet"
   ],
   "files": [
     {

@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-with-icon",
   "description": "Button with icon",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@uitopia/button"
   ],

@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-icon-group",
   "description": "Multiple toggles",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@/toggle"
+    "@/toggle",
+    "@uitopia/toggle"
   ],
   "files": [
     {

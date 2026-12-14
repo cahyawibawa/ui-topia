@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "group-demo",
   "description": "Group example",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/group",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/group"
   ],
   "files": [
     {

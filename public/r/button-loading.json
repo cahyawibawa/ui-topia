@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-loading",
   "description": "Loading button",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@uitopia/button"
   ],

@@ -3,8 +3,8 @@
   "name": "checkbox-group-parent",
   "description": "Checkbox group select/deselect all checkboxes",
   "registryDependencies": [
-    "@uitopia/checkbox-group",
     "@uitopia/checkbox",
+    "@uitopia/checkbox-group",
     "@uitopia/label"
   ],
   "files": [

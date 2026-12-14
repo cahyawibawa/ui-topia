@@ -3,9 +3,9 @@
   "name": "checkbox-group-form",
   "description": "Checkbox group in a form",
   "registryDependencies": [
-    "@uitopia/checkbox-group",
-    "@uitopia/checkbox",
     "@uitopia/button",
+    "@uitopia/checkbox",
+    "@uitopia/checkbox-group",
     "@uitopia/field",
     "@uitopia/fieldset",
     "@uitopia/form"

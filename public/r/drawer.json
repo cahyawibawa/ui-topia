@@ -4,9 +4,6 @@
   "dependencies": [
     "@base-ui/react"
   ],
-  "registryDependencies": [
-    "@uitopia/dialog"
-  ],
   "files": [
     {
       "path": "registry/ui/drawer.tsx",

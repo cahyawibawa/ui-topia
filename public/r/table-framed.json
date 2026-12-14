@@ -3,9 +3,9 @@
   "name": "table-framed",
   "description": "Framed table",
   "registryDependencies": [
-    "@uitopia/table",
     "@uitopia/badge",
-    "@uitopia/frame"
+    "@uitopia/frame",
+    "@uitopia/table"
   ],
   "files": [
     {

@@ -3,7 +3,9 @@
   "name": "toast-with-action",
   "description": "Toast with an action button",
   "registryDependencies": [
-    "@/toast"
+    "@/toast",
+    "@uitopia/button",
+    "@uitopia/toast"
   ],
   "files": [
     {

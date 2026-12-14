@@ -3,10 +3,10 @@
   "name": "sheet-demo",
   "description": "Basic sheet",
   "registryDependencies": [
-    "@uitopia/sheet",
     "@uitopia/button",
+    "@uitopia/field",
     "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/sheet"
   ],
   "files": [
     {

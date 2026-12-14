@@ -4,6 +4,7 @@
   "description": "Breadcrumb with menu example",
   "registryDependencies": [
     "@uitopia/breadcrumb",
+    "@uitopia/button",
     "@uitopia/menu"
   ],
   "files": [

@@ -3,7 +3,9 @@
   "name": "toast-loading",
   "description": "Loading toast",
   "registryDependencies": [
-    "@/toast"
+    "@/toast",
+    "@uitopia/button",
+    "@uitopia/toast"
   ],
   "files": [
     {

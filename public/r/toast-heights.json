@@ -3,7 +3,9 @@
   "name": "toast-heights",
   "description": "Toast with varying heights",
   "registryDependencies": [
-    "@/toast"
+    "@/toast",
+    "@uitopia/button",
+    "@uitopia/toast"
   ],
   "files": [
     {

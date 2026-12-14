@@ -4,12 +4,11 @@
   "title": "Paper Fold",
   "description": "A paper folding animation.",
   "dependencies": [
-    "@remixicon/react",
-    "clsx",
-    "tailwind-merge"
+    "@remixicon/react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/utils.json"
+    "https://uitopia.vercel.app/r/utils.json",
+    "@uitopia/utils"
   ],
   "files": [
     {

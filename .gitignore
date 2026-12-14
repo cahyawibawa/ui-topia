@@ -53,3 +53,6 @@ next-env.d.ts
 out
 
 repomix-output.xml
+
+# demo check screenshots
+.demo-check

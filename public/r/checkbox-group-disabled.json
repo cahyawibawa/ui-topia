@@ -3,8 +3,8 @@
   "name": "checkbox-group-disabled",
   "description": "Checkbox group with disabled item",
   "registryDependencies": [
-    "@uitopia/checkbox-group",
     "@uitopia/checkbox",
+    "@uitopia/checkbox-group",
     "@uitopia/label"
   ],
   "files": [

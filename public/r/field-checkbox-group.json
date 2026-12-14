@@ -3,9 +3,9 @@
   "name": "field-checkbox-group",
   "description": "Field with checkbox group",
   "registryDependencies": [
-    "@uitopia/field",
-    "@uitopia/checkbox-group",
     "@uitopia/checkbox",
+    "@uitopia/checkbox-group",
+    "@uitopia/field",
     "@uitopia/fieldset"
   ],
   "files": [

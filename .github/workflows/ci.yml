@@ -53,6 +53,12 @@ jobs:
       - name: Biome
         run: bunx biome ci .
 
+      # `shadcn add` installs only what registry.json lists, so every item has to
+      # declare the packages and registry items its files import.
+      # `bun run check:registry --fix` rewrites the lists from the imports.
+      - name: Registry dependencies
+        run: bun run check:registry
+
       # The committed registry JSON (public/r) is what `shadcn add` serves, so it
       # has to match the source it was built from.
       - name: Registry up to date
@@ -73,3 +79,12 @@ jobs:
 
       - name: Typecheck
         run: bun run typecheck
+
+      # Opens every primitive's docs page in the Chrome that ships on the runner
+      # and fails on a demo that throws, renders nothing, shows stray list
+      # markers or overflows its preview.
+      - name: Demos render
+        run: |
+          bun run start &
+          npx --yes wait-on http://localhost:3000 --timeout 60000
+          bun run check:demos

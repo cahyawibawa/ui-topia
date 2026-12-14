@@ -3,8 +3,8 @@
   "name": "menu-nested",
   "description": "Menu with submenu",
   "registryDependencies": [
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/menu"
   ],
   "files": [
     {

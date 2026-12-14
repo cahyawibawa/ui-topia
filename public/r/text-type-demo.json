@@ -4,11 +4,11 @@
   "title": "Typewriter",
   "description": "text type",
   "dependencies": [
-    "motion",
     "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/text-type.json"
+    "https://uitopia.vercel.app/r/text-type.json",
+    "@uitopia/text-type"
   ],
   "files": [
     {

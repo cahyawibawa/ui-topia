@@ -3,8 +3,8 @@
   "name": "field-autocomplete",
   "description": "Field with autocomplete",
   "registryDependencies": [
-    "@uitopia/field",
-    "@uitopia/autocomplete"
+    "@uitopia/autocomplete",
+    "@uitopia/field"
   ],
   "files": [
     {

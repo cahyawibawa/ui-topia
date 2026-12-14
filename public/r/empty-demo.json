@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "empty-demo",
   "description": "Basic empty state with icon",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/empty",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/empty"
   ],
   "files": [
     {

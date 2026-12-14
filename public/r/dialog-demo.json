@@ -3,10 +3,10 @@
   "name": "dialog-demo",
   "description": "Basic dialog",
   "registryDependencies": [
-    "@uitopia/dialog",
     "@uitopia/button",
-    "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/dialog",
+    "@uitopia/field",
+    "@uitopia/form"
   ],
   "files": [
     {

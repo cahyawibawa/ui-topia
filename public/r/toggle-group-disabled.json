@@ -2,8 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group-disabled",
   "description": "Disabled toggle group",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@/toggle-group"
+    "@/toggle-group",
+    "@uitopia/toggle-group"
   ],
   "files": [
     {

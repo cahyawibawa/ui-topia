@@ -3,8 +3,8 @@
   "name": "menu-hover",
   "description": "Open the menu on hover",
   "registryDependencies": [
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/menu"
   ],
   "files": [
     {

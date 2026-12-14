@@ -4,7 +4,9 @@
   "description": "Basic tooltip",
   "registryDependencies": [
     "@/tooltip",
-    "@/button"
+    "@/button",
+    "@uitopia/button",
+    "@uitopia/tooltip"
   ],
   "files": [
     {

@@ -6,12 +6,13 @@
   "dependencies": [
     "lucide-react",
     "motion",
-    "react",
-    "usehooks-ts"
+    "react"
   ],
   "registryDependencies": [
     "https://uitopia.vercel.app/r/input.json",
-    "https://uitopia.vercel.app/r/use-debounce.json"
+    "https://uitopia.vercel.app/r/use-debounce.json",
+    "@uitopia/input",
+    "@uitopia/use-debounce"
   ],
   "files": [
     {

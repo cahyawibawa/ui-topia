@@ -3,8 +3,8 @@
   "name": "menu-radio-group",
   "description": "Menu with radio options",
   "registryDependencies": [
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/menu"
   ],
   "files": [
     {

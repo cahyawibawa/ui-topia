@@ -3,8 +3,8 @@
   "name": "field-combobox-multiple",
   "description": "Field with multiple selection combobox",
   "registryDependencies": [
-    "@uitopia/field",
-    "@uitopia/combobox"
+    "@uitopia/combobox",
+    "@uitopia/field"
   ],
   "files": [
     {

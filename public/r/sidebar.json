@@ -13,7 +13,15 @@
     "tooltip",
     "input",
     "use-mobile",
-    "skeleton"
+    "skeleton",
+    "@uitopia/button",
+    "@uitopia/input",
+    "@uitopia/separator",
+    "@uitopia/sheet",
+    "@uitopia/skeleton",
+    "@uitopia/tooltip",
+    "@uitopia/use-mobile",
+    "@uitopia/utils"
   ],
   "files": [
     {

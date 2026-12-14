@@ -3,9 +3,9 @@
   "name": "dialog-from-menu",
   "description": "Open dialog from a menu item",
   "registryDependencies": [
+    "@uitopia/button",
     "@uitopia/dialog",
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/menu"
   ],
   "files": [
     {

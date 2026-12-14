@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combobox-with-inner-input",
   "description": "Combobox with popup",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/combobox",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/combobox"
   ],
   "files": [
     {

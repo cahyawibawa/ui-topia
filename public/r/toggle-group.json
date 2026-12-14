@@ -2,11 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "class-variance-authority"
   ],
   "registryDependencies": [
     "@/separator",
-    "@/toggle"
+    "@/toggle",
+    "@uitopia/separator",
+    "@uitopia/toggle"
   ],
   "files": [
     {
