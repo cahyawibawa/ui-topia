@@ -16,7 +16,7 @@ const navigationMenuLinkVariants = cva("", {
       // Inside a panel: sits in a p-1.5 popup, so its radius is the popup's minus that padding.
       item: "flex flex-col gap-0.5 rounded-[calc(var(--radius-xl)-0.375rem)] p-2 text-sm outline-none transition-[background-color,box-shadow] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-active:bg-accent/50",
       // In the bar, next to the triggers.
-      bar: barItem,
+      bar: [barItem, "data-active:bg-accent/50"],
     },
   },
   defaultVariants: {
@@ -48,7 +48,7 @@ function NavigationMenu({
           align={align}
           sideOffset={sideOffset}
           collisionPadding={16}
-          className="before:-top-3 data-[side=top]:before:-bottom-3 z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-(--duration) ease-(--ease) [--duration:250ms] [--ease:cubic-bezier(0.23,1,0.32,1)] before:absolute before:inset-x-0 before:h-3 data-instant:transition-none data-[side=top]:before:top-auto"
+          className="before:-top-3 data-[side=top]:before:-bottom-3 z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom] duration-(--duration) ease-(--ease) [--duration:250ms] [--ease:cubic-bezier(0.23,1,0.32,1)] before:absolute before:inset-x-0 before:h-3 data-instant:transition-none data-[side=top]:before:top-auto motion-reduce:transition-none"
         >
           <NavigationMenuPrimitive.Popup
             data-slot="navigation-menu-popup"
