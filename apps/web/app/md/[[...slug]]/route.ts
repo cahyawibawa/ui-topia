@@ -10,6 +10,8 @@ import {
 const headers = {
   "Content-Type": "text/markdown; charset=utf-8",
   Vary: "Accept",
+  // the HTML page is the canonical one
+  "X-Robots-Tag": "noindex",
 };
 
 export function generateStaticParams() {
@@ -24,7 +26,7 @@ export async function GET(
   if (slug.length === 0) return new Response(llmsIndex(), { headers });
 
   const doc = getDoc(slug);
-  if (!doc) {
+  if (!doc || doc.status === "soon") {
     return new Response(markdownNotFound(`/docs/${slug.join("/")}`), {
       status: 404,
       headers: { ...headers, "Cache-Control": "no-store" },

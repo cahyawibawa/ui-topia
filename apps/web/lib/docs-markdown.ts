@@ -4,6 +4,7 @@ import { siteConfig } from "@/config/site";
 import {
   type Doc,
   getGroup,
+  getGroups,
   getNeighbours,
   getSections,
   publishedDocs,
@@ -27,7 +28,7 @@ async function sourceOf(tag: string) {
       const code = convertRegistryPaths(
         await readFile(path.join(process.cwd(), file.path), "utf8"),
       );
-      const target = (index === 0 && title) || file.path;
+      const target = (index === 0 && title) || file.target || file.path;
       return `${target}\n\n${fence(code, path.extname(file.path).slice(1) || "tsx")}`;
     }),
   );
@@ -59,8 +60,24 @@ async function stripJsx(source: string) {
   );
   const out: string[] = [];
   let inFence = false;
+  // an opening tag that runs over several lines is read as one
+  let open: string[] = [];
 
-  for (const line of raw.split("\n")) {
+  for (const piece of raw.split("\n")) {
+    if (open.length > 0) {
+      open.push(piece.trim());
+      if (!/\/?>\s*$/.test(piece) || /=>\s*$/.test(piece)) continue;
+    } else if (
+      !inFence &&
+      /^<[A-Z]\w*\b/.test(piece.trim()) &&
+      !/>\s*$/.test(piece.trim())
+    ) {
+      open = [piece.trim()];
+      continue;
+    }
+    const line = open.length > 0 ? open.join(" ") : piece;
+    open = [];
+
     if (/^\s*(```|~~~)/.test(line)) {
       inFence = !inFence;
       out.push(line);
@@ -82,8 +99,8 @@ async function stripJsx(source: string) {
       );
     } else if (/^<ComponentSource\b/.test(tag)) {
       out.push(await sourceOf(tag));
-    } else if (/^<[A-Z]\w*\s*\/>$/.test(tag)) {
-      // a live demo with nothing to say in text
+    } else if (/^<[A-Z]\w*\b.*\/>$/.test(tag)) {
+      // a live demo or preview with nothing to say in text
     } else if (/^<Step>.*<\/Step>$/.test(tag)) {
       out.push(tag.replace(/<\/?Step>/g, ""));
     } else if (
@@ -127,6 +144,15 @@ export async function docToMarkdown(doc: Doc) {
     .concat("\n");
 }
 
+/** Published pages in sidebar order, the order `llms.txt` and prev/next use. */
+export function orderedDocs() {
+  return getGroups().flatMap(({ id }) =>
+    getSections(id).flatMap(({ docs }) =>
+      docs.filter((doc) => doc.status !== "soon"),
+    ),
+  );
+}
+
 /** The agent entry point: every published page, by group and section. */
 export function llmsIndex() {
   const groups = publishedDocs
@@ -142,7 +168,9 @@ export function llmsIndex() {
           const note = doc.description ? `: ${doc.description}` : "";
           return `- [${doc.title}](${absolute(`${doc.url}.md`)})${note}`;
         });
-      return `## ${group?.title ?? id} · ${title}\n\n${links.join("\n")}`;
+      return links.length > 0
+        ? `## ${group?.title ?? id} · ${title}\n\n${links.join("\n")}`
+        : "";
     });
   });
 
@@ -150,7 +178,7 @@ export function llmsIndex() {
     `# ${siteConfig.name}`,
     `> ${siteConfig.description}`,
     `Every page is also served as Markdown: add \`.md\` to its URL, or send \`Accept: text/markdown\`. The full docs in one file: [llms-full.txt](${absolute("/llms-full.txt")}). Components install with \`npx shadcn@latest add @uitopia/<name>\`.`,
-    ...sections,
+    ...sections.filter(Boolean),
   ].join("\n\n");
 }
 
@@ -158,6 +186,6 @@ export function llmsIndex() {
 export const markdownNotFound = (pathname: string) =>
   [
     "# Not found",
-    `\`${pathname}\` isn't a page on ${siteConfig.name}.`,
+    `\`${pathname.replace(/[\s`]+/g, " ")}\` isn't a page on ${siteConfig.name}.`,
     `Start from [llms.txt](${absolute("/llms.txt")}), which lists every page as Markdown.`,
   ].join("\n\n");

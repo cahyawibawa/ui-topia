@@ -17,8 +17,8 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return {
       beforeFiles: [
-        { source: "/docs.md", destination: "/md" },
-        { source: "/docs/:path+.md", destination: "/md/:path+" },
+        { source: "/docs\\.md", destination: "/md" },
+        { source: "/docs/:path+\\.md", destination: "/md/:path+" },
         {
           source: "/docs/:path*",
           has: [{ type: "header", key: "accept", value: ".*text/markdown.*" }],
