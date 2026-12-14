@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-demo",
+  "description": "Context menu with shortcuts, a submenu and a destructive item",
+  "registryDependencies": [
+    "@uitopia/context-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/context-menu-demo.tsx",
+      "content": "import {\n  ContextMenu,\n  ContextMenuItem,\n  ContextMenuPopup,\n  ContextMenuSeparator,\n  ContextMenuShortcut,\n  ContextMenuSub,\n  ContextMenuSubPopup,\n  ContextMenuSubTrigger,\n  ContextMenuTrigger,\n} from \"@/registry/ui/context-menu\";\n\nexport default function ContextMenuDemo() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-40 w-full max-w-sm items-center justify-center rounded-xl border border-dashed text-muted-foreground text-sm\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuPopup>\n        <ContextMenuItem>\n          Back\n          <ContextMenuShortcut>⌘[</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem disabled>\n          Forward\n          <ContextMenuShortcut>⌘]</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuItem>\n          Reload\n          <ContextMenuShortcut>⌘R</ContextMenuShortcut>\n        </ContextMenuItem>\n        <ContextMenuSub>\n          <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>\n          <ContextMenuSubPopup>\n            <ContextMenuItem>Save page as…</ContextMenuItem>\n            <ContextMenuItem>Create shortcut…</ContextMenuItem>\n            <ContextMenuItem>Developer tools</ContextMenuItem>\n          </ContextMenuSubPopup>\n        </ContextMenuSub>\n        <ContextMenuSeparator />\n        <ContextMenuItem variant=\"destructive\">Delete</ContextMenuItem>\n      </ContextMenuPopup>\n    </ContextMenu>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "context-menu"
+  ],
+  "type": "registry:example"
+}

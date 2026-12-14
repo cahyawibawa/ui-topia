@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu-checkbox",
+  "description": "Context menu with checkbox and radio items",
+  "registryDependencies": [
+    "@uitopia/context-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/context-menu-checkbox.tsx",
+      "content": "import {\n  ContextMenu,\n  ContextMenuCheckboxItem,\n  ContextMenuGroup,\n  ContextMenuLabel,\n  ContextMenuPopup,\n  ContextMenuRadioGroup,\n  ContextMenuRadioItem,\n  ContextMenuSeparator,\n  ContextMenuTrigger,\n} from \"@/registry/ui/context-menu\";\n\nexport default function ContextMenuCheckbox() {\n  return (\n    <ContextMenu>\n      <ContextMenuTrigger className=\"flex h-40 w-full max-w-sm items-center justify-center rounded-xl border border-dashed text-muted-foreground text-sm\">\n        Right click here\n      </ContextMenuTrigger>\n      <ContextMenuPopup>\n        <ContextMenuCheckboxItem defaultChecked>\n          Show bookmarks\n        </ContextMenuCheckboxItem>\n        <ContextMenuCheckboxItem>Show full URLs</ContextMenuCheckboxItem>\n        <ContextMenuSeparator />\n        <ContextMenuGroup>\n          <ContextMenuLabel>View</ContextMenuLabel>\n          <ContextMenuRadioGroup defaultValue=\"comfortable\">\n            <ContextMenuRadioItem value=\"compact\">Compact</ContextMenuRadioItem>\n            <ContextMenuRadioItem value=\"comfortable\">\n              Comfortable\n            </ContextMenuRadioItem>\n          </ContextMenuRadioGroup>\n        </ContextMenuGroup>\n      </ContextMenuPopup>\n    </ContextMenu>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "context-menu"
+  ],
+  "type": "registry:example"
+}

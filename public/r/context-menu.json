@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "context-menu",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "@uitopia/menu"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/context-menu.tsx",
+      "content": "\"use client\";\n\nimport { ContextMenu as ContextMenuPrimitive } from \"@base-ui/react/context-menu\";\nimport type { Menu as MenuPrimitive } from \"@base-ui/react/menu\";\n\nimport { cn } from \"@/lib/utils\";\n\n// The popup, items, checkboxes, radios and submenus are the same parts as in a\n// dropdown menu, so they come from there. Only the root, the trigger area and\n// the pointer-anchored positioner are specific to a context menu.\nexport {\n  MenuCheckboxItem as ContextMenuCheckboxItem,\n  MenuGroup as ContextMenuGroup,\n  MenuGroupLabel as ContextMenuLabel,\n  MenuItem as ContextMenuItem,\n  MenuRadioGroup as ContextMenuRadioGroup,\n  MenuRadioItem as ContextMenuRadioItem,\n  MenuSeparator as ContextMenuSeparator,\n  MenuShortcut as ContextMenuShortcut,\n  MenuSub as ContextMenuSub,\n  MenuSubPopup as ContextMenuSubPopup,\n  MenuSubTrigger as ContextMenuSubTrigger,\n} from \"@/registry/ui/menu\";\n\nconst ContextMenu = ContextMenuPrimitive.Root;\n\n// The area that listens for a right click, or a long press on touch.\nfunction ContextMenuTrigger({\n  className,\n  ...props\n}: ContextMenuPrimitive.Trigger.Props) {\n  return (\n    <ContextMenuPrimitive.Trigger\n      data-slot=\"context-menu-trigger\"\n      className={cn(\"select-none\", className)}\n      {...props}\n    />\n  );\n}\n\nfunction ContextMenuPopup({ className, ...props }: MenuPrimitive.Popup.Props) {\n  return (\n    <ContextMenuPrimitive.Portal>\n      <ContextMenuPrimitive.Positioner\n        data-slot=\"context-menu-positioner\"\n        className=\"z-50\"\n      >\n        <span className=\"relative flex origin-(--transform-origin) rounded-lg border bg-popover bg-clip-padding shadow-lg transition-[scale,opacity] before:pointer-events-none before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)] before:shadow-[0_1px_--theme(--color-black/4%)] has-data-starting-style:scale-98 has-data-starting-style:opacity-0 dark:bg-clip-border dark:before:shadow-[0_-1px_--theme(--color-white/8%)]\">\n          <ContextMenuPrimitive.Popup\n            data-slot=\"context-menu-popup\"\n            className={cn(\n              \"max-h-(--available-height) min-w-40 overflow-y-auto p-1\",\n              className,\n            )}\n            {...props}\n          />\n        </span>\n      </ContextMenuPrimitive.Positioner>\n    </ContextMenuPrimitive.Portal>\n  );\n}\n\nexport { ContextMenu, ContextMenuPopup, ContextMenuTrigger };\n",
+      "type": "registry:ui"
+    }
+  ],
+  "type": "registry:ui"
+}

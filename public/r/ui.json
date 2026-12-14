@@ -15,6 +15,7 @@
     "@uitopia/checkbox-group",
     "@uitopia/collapsible",
     "@uitopia/combobox",
+    "@uitopia/context-menu",
     "@uitopia/dialog",
     "@uitopia/drawer",
     "@uitopia/empty",
