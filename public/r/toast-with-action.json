@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toast-with-action",
-  "type": "registry:example",
   "description": "Toast with an action button",
   "registryDependencies": [
     "@/toast"
@@ -16,5 +15,6 @@
   "categories": [
     "toast",
     "button"
-  ]
+  ],
+  "type": "registry:example"
 }

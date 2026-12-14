@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-number-field",
-  "type": "registry:example",
   "description": "Field with number field",
   "registryDependencies": [
     "@uitopia/field",
@@ -21,5 +20,6 @@
     "number",
     "helper",
     "hint"
-  ]
+  ],
+  "type": "registry:example"
 }

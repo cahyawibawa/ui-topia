@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "inline-dropdown-demo",
-  "type": "registry:component",
   "title": "Inline Dropdown",
   "description": "Inline dropdown component.",
   "dependencies": [
@@ -16,5 +15,6 @@
       "type": "registry:component",
       "target": "components/inline-dropdown-demo.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

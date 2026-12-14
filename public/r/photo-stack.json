@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "photo-stack",
-  "type": "registry:ui",
   "title": "Photo Stack",
   "description": "A pile of photos: drag the top one aside to send it to the back, or press any photo to open it as a carousel.",
   "dependencies": [
@@ -35,5 +34,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

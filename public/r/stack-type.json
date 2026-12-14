@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stack-type",
-  "type": "registry:ui",
   "title": "Stack Type",
   "description": "One line of capitals stacked nine deep on a drum, every letter draining to one solid row on its own beat while the outlined echoes scramble.",
   "dependencies": [
@@ -34,5 +33,6 @@
     "motion",
     "react",
     "type"
-  ]
+  ],
+  "type": "registry:ui"
 }

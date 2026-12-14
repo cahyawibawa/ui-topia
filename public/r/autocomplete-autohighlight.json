@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "autocomplete-autohighlight",
-  "type": "registry:example",
   "description": "Autocomplete auto highlighting the first option",
   "registryDependencies": [
     "@uitopia/autocomplete"
@@ -16,5 +15,6 @@
   "categories": [
     "autocomplete",
     "input"
-  ]
+  ],
+  "type": "registry:example"
 }

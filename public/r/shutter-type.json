@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "shutter-type",
-  "type": "registry:ui",
   "title": "Shutter Type",
   "description": "Type seen through a rolling shutter: whatever moves tears into sliding bands, whatever is still stays whole.",
   "dependencies": [
@@ -34,5 +33,6 @@
     "motion",
     "react",
     "type"
-  ]
+  ],
+  "type": "registry:ui"
 }

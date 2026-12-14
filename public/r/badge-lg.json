@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge-lg",
-  "type": "registry:example",
   "description": "Large badge",
   "registryDependencies": [
     "@uitopia/badge"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "badge"
-  ]
+  ],
+  "type": "registry:example"
 }

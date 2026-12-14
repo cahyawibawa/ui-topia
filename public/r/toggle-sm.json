@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-sm",
-  "type": "registry:example",
   "description": "Small toggle",
   "registryDependencies": [
     "@/toggle"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "toggle"
-  ]
+  ],
+  "type": "registry:example"
 }

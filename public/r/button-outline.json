@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-outline",
-  "type": "registry:component",
   "title": "Button Outline",
   "description": "custom shadcn/ui button.",
   "dependencies": [
@@ -22,5 +21,6 @@
       "type": "registry:component",
       "target": "components/button-outline.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

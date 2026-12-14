@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "cd-demo",
-  "type": "registry:component",
   "title": "Disc",
   "description": "CD demo component.",
   "dependencies": [
@@ -16,5 +15,6 @@
       "type": "registry:component",
       "target": "components/cd-demo.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

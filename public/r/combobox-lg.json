@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combobox-lg",
-  "type": "registry:example",
   "description": "Large combobox",
   "registryDependencies": [
     "@uitopia/combobox"
@@ -16,5 +15,6 @@
   "categories": [
     "combobox",
     "input"
-  ]
+  ],
+  "type": "registry:example"
 }

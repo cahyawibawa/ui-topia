@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text-type",
-  "type": "registry:component",
   "title": "Text Type",
   "description": "text type base",
   "dependencies": [
@@ -20,5 +19,6 @@
     "motion",
     "react",
     "tailwindcss"
-  ]
+  ],
+  "type": "registry:component"
 }

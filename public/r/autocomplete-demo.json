@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "autocomplete-demo",
-  "type": "registry:example",
   "description": "Basic autocomplete",
   "registryDependencies": [
     "@uitopia/autocomplete"
@@ -16,5 +15,6 @@
   "categories": [
     "autocomplete",
     "input"
-  ]
+  ],
+  "type": "registry:example"
 }

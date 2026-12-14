@@ -13,7 +13,7 @@ A single **Next.js** app (no monorepo, no workspaces) with **[bun](https://bun.s
 
 Components are distributed through a **shadcn registry**. The source lives in `registry/`, every distributable item is declared in `registry.json`, and `bun x shadcn build` turns that into the public JSON in `public/r/`. That is what `shadcn add @uitopia/<name>` downloads. The same files also power the docs site, so there is one source for both.
 
-All components are **ESM-only**. Base components are built on **Base UI** (`@base-ui-components/react`): don't reach for Radix primitives. Motion pieces use Base UI only where they wrap a primitive, and otherwise depend on `motion` or plain React.
+All components are **ESM-only**. Base components are built on **Base UI** (`@base-ui/react`): don't reach for Radix primitives. Motion pieces use Base UI only where they wrap a primitive, and otherwise depend on `motion` or plain React.
 
 ## Which area does it belong in?
 
@@ -90,13 +90,13 @@ If you're unsure, open an issue before writing code.
 Follow `registry/ui/button.tsx` for the pattern.
 
 1. **Write the component** in `registry/ui/<name>.tsx`.
-   - Wrap a Base UI primitive from `@base-ui-components/react/*`.
+   - Wrap a Base UI primitive from `@base-ui/react/*`.
    - Variants with `class-variance-authority` and a `defaultVariants` block. Merge classes with `cn` from `@/lib/utils`.
    - Style state with data attributes (`data-pressed`, `data-open`) rather than JS-driven conditional classes.
    - Use `useRender` and `mergeProps` when the component should be polymorphic.
    - Add the `pointer-coarse:after:*` padding so touch targets stay large.
 
-2. **Register it** in `registry.json` as a `registry:ui` item with `"dependencies": ["@base-ui-components/react"]` and the file path. Add it to the `registryDependencies` of the umbrella `"ui"` item so `shadcn add @uitopia/ui` includes it.
+2. **Register it** in `registry.json` as a `registry:ui` item with `"dependencies": ["@base-ui/react"]` and the file path. Add it to the `registryDependencies` of the umbrella `"ui"` item so `shadcn add @uitopia/ui` includes it.
 
 3. **Add examples** as `registry:example` items. Each one is a default-exported component in `registry/components/<name>-<variant>.tsx`.
 

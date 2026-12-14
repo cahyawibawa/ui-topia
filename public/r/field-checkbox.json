@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-checkbox",
-  "type": "registry:example",
   "description": "Field with checkbox",
   "registryDependencies": [
     "@uitopia/field",
@@ -18,5 +17,6 @@
     "field",
     "label",
     "checkbox"
-  ]
+  ],
+  "type": "registry:example"
 }

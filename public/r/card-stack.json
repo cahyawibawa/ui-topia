@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "card-stack",
-  "type": "registry:ui",
   "title": "Card Stack",
   "description": "A deck of cards that fans out on hover, with a spring you can tune.",
   "dependencies": [
@@ -20,5 +19,6 @@
     "motion",
     "react",
     "tailwindcss"
-  ]
+  ],
+  "type": "registry:ui"
 }

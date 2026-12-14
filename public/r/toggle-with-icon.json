@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-with-icon",
-  "type": "registry:example",
   "description": "Toggle with icon",
   "registryDependencies": [
     "@/toggle"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "toggle"
-  ]
+  ],
+  "type": "registry:example"
 }

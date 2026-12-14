@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "warp-type",
-  "type": "registry:ui",
   "title": "Warp Type",
   "description": "Six short sentences, half a second each, where the verb bends its own letters.",
   "dependencies": [
@@ -34,5 +33,6 @@
     "motion",
     "react",
     "type"
-  ]
+  ],
+  "type": "registry:ui"
 }

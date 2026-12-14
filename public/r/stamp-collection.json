@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stamp-collection",
-  "type": "registry:ui",
   "title": "Stamp Collection",
   "description": "Three perforated stamps on a table: they lift as you reach, and the one you press comes forward while its print slides under the window.",
   "dependencies": [
@@ -40,5 +39,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

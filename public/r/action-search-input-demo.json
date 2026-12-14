@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "action-search-input-demo",
-  "type": "registry:component",
   "title": "Action Search Input",
   "description": "Search input that show command menu when focused.",
   "dependencies": [
@@ -26,5 +25,6 @@
     "motion",
     "react",
     "tailwindcss"
-  ]
+  ],
+  "type": "registry:component"
 }

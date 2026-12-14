@@ -22,7 +22,7 @@
     "registry:build": "shadcn build"
   },
   "dependencies": {
-    "@base-ui-components/react": "^1.0.0-beta.4",
+    "@base-ui/react": "^1.9.0",
     "@content-collections/core": "^0.15.5",
     "@content-collections/mdx": "^0.2.2",
     "@content-collections/next": "^0.2.12",

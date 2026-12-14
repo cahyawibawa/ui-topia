@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-primary",
-  "type": "registry:component",
   "title": "Button Primary",
   "description": "custom shadcn/ui button.",
   "dependencies": [
@@ -22,5 +21,6 @@
       "type": "registry:component",
       "target": "components/button-primary.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "login-04",
-  "type": "registry:block",
   "title": "Login 04",
   "description": "Simple Login with Social Buttons.",
   "registryDependencies": [
@@ -28,5 +27,6 @@
   },
   "categories": [
     "authentication"
-  ]
+  ],
+  "type": "registry:block"
 }

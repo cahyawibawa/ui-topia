@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "stack",
-  "type": "registry:ui",
   "dependencies": [
     "clsx",
     "tailwind-merge"
@@ -13,5 +12,6 @@
       "type": "registry:ui",
       "target": "components/ui/stack.tsx"
     }
-  ]
+  ],
+  "type": "registry:ui"
 }

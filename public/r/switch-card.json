@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch-card",
-  "type": "registry:example",
   "description": "Card-style switch",
   "registryDependencies": [
     "@uitopia/switch",
@@ -18,5 +17,6 @@
     "switch",
     "label",
     "card"
-  ]
+  ],
+  "type": "registry:example"
 }

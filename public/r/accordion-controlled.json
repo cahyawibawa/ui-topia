@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "accordion-controlled",
-  "type": "registry:example",
   "description": "Controlled accordion",
   "registryDependencies": [
     "@uitopia/accordion",
@@ -16,5 +15,6 @@
   ],
   "categories": [
     "accordion"
-  ]
+  ],
+  "type": "registry:example"
 }

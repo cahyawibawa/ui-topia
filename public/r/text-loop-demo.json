@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "text-loop-demo",
-  "type": "registry:component",
   "title": "Text Loop",
   "description": "Text animation that transitions between multiple items, creating an engaging looping effect",
   "dependencies": [
@@ -23,5 +22,6 @@
     "motion",
     "react",
     "tailwindcss"
-  ]
+  ],
+  "type": "registry:component"
 }

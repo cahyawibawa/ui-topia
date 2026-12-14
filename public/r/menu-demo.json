@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu-demo",
-  "type": "registry:example",
   "description": "Basic menu",
   "registryDependencies": [
     "@uitopia/menu",
@@ -16,5 +15,6 @@
   ],
   "categories": [
     "menu"
-  ]
+  ],
+  "type": "registry:example"
 }

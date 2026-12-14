@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "transaction-btn-demo",
-  "type": "registry:component",
   "title": "Transaction",
   "description": "Transaction button component.",
   "dependencies": [
@@ -16,5 +15,6 @@
       "type": "registry:component",
       "target": "components/transaction-btn-demo.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

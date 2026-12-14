@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "slider-demo",
-  "type": "registry:example",
   "description": "Basic slider",
   "registryDependencies": [
     "@uitopia/slider"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "slider"
-  ]
+  ],
+  "type": "registry:example"
 }

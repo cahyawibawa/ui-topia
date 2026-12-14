@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "morphing-toolbar",
-  "type": "registry:ui",
   "title": "Morphing Toolbar",
   "description": "A drawing board with one dark toolbar that morphs into each tool's options, its glyph flying across to become the way back.",
   "dependencies": [
@@ -40,5 +39,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

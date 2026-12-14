@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea-demo",
-  "type": "registry:example",
   "description": "Basic textarea",
   "registryDependencies": [
     "@uitopia/textarea"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "textarea"
-  ]
+  ],
+  "type": "registry:example"
 }
