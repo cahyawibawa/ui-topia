@@ -106,6 +106,7 @@ export function BendToc({
   const active = value ?? inner;
   const [hover, setHover] = useState<string | null>(null);
   const [width, setWidth] = useState(0);
+  const [revision, setRevision] = useState(0);
 
   const listRef = useRef<HTMLUListElement>(null);
   const rows = useRef<(HTMLLIElement | null)[]>([]);
@@ -141,6 +142,7 @@ export function BendToc({
       geo.current = { centres, halves, xs, height: list.offsetHeight };
       setWidth(Math.max(0, ...xs) + BEND + RAIL_X * 2);
       tick.set(tick.get() + 1);
+      setRevision((r) => r + 1);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -165,7 +167,7 @@ export function BendToc({
     activeY.set(centre);
     activeH.set(half);
     activeA.set(BEND);
-  }, [active, items, width]);
+  }, [active, items, revision]);
 
   useEffect(() => {
     const i = indexOf(hover);
@@ -186,7 +188,7 @@ export function BendToc({
     hoverY.set(centre);
     hoverH.set(half);
     hoverA.set(BEND);
-  }, [hover, items]);
+  }, [hover, items, revision]);
 
   const inputs = [activeY, activeH, activeA, hoverY, hoverH, hoverA, tick];
   const all = useTransform(

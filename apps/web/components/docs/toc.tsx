@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { BendToc } from "@/components/docs/bend-toc";
 
 type TocItem = { title: string; url: string; depth: number };
@@ -44,17 +44,19 @@ export function Toc({ items }: { items: TocItem[] }) {
     };
   }, [items]);
 
+  const rail = useMemo(
+    () =>
+      items.map((item) => ({
+        id: item.url.slice(1),
+        label: item.title,
+        depth: Math.max(0, item.depth - 2),
+      })),
+    [items],
+  );
+
   if (items.length === 0) return null;
 
   return (
-    <BendToc
-      items={items.map((item) => ({
-        id: item.url.slice(1),
-        label: item.title,
-        depth: item.depth > 2 ? 1 : 0,
-      }))}
-      onValueChange={setActive}
-      value={active ?? items[0]?.url.slice(1)}
-    />
+    <BendToc items={rail} onValueChange={setActive} value={active ?? ""} />
   );
 }
