@@ -2,9 +2,7 @@
   "baseUi": {
     "reviewed": "1.9.0"
   },
-  "planned": {
-    "drawer": "rebuild registry/ui/drawer.tsx on Base UI's drawer instead of Dialog"
-  },
+  "planned": {},
   "skipped": {
     "button": "our button is a cva variant map on useRender, which covers what we need",
     "csp-provider": "a nonce provider, not a visual component",

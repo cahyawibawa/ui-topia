@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "drawer-demo",
+  "description": "Basic drawer",
+  "registryDependencies": [
+    "@uitopia/button",
+    "@uitopia/drawer"
+  ],
+  "files": [
+    {
+      "path": "registry/components/drawer-demo.tsx",
+      "content": "import { Button } from \"@/registry/ui/button\";\nimport {\n  Drawer,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerFooter,\n  DrawerHeader,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/registry/ui/drawer\";\n\nexport default function DrawerDemo() {\n  return (\n    <Drawer>\n      <DrawerTrigger render={<Button variant=\"outline\" />}>\n        Open drawer\n      </DrawerTrigger>\n      <DrawerContent>\n        <DrawerHeader>\n          <DrawerTitle>Move goal</DrawerTitle>\n          <DrawerDescription>\n            Set your daily activity goal. Swipe down, press Escape or tap the\n            backdrop to close.\n          </DrawerDescription>\n        </DrawerHeader>\n        <DrawerFooter>\n          <Button>Submit</Button>\n          <DrawerClose render={<Button variant=\"outline\" />}>\n            Cancel\n          </DrawerClose>\n        </DrawerFooter>\n      </DrawerContent>\n    </Drawer>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "drawer"
+  ],
+  "type": "registry:example"
+}

@@ -2933,6 +2933,32 @@
       ]
     },
     {
+      "name": "drawer-demo",
+      "description": "Basic drawer",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/button", "@uitopia/drawer"],
+      "files": [
+        {
+          "path": "registry/components/drawer-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["drawer"]
+    },
+    {
+      "name": "drawer-snap-points",
+      "description": "Drawer that snaps between a short and a full height",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/button", "@uitopia/drawer"],
+      "files": [
+        {
+          "path": "registry/components/drawer-snap-points.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["drawer"]
+    },
+    {
       "name": "sheet-demo",
       "description": "Basic sheet",
       "type": "registry:example",
