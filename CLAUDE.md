@@ -8,7 +8,7 @@ UI/TOPIA — a curated component library built on **Base UI** (`@base-ui-compone
 
 ## Layout
 
-- A single Next.js app at the repo root (no Turborepo, no workspaces), managed with Bun (`bun@1.2.12`).
+- A single Next.js app at the repo root (no Turborepo, no workspaces), managed with Bun (`bun@1.3.0`).
 - Next.js 16 app: marketing site, docs (custom, content-collections + MDX in `content/docs`), and the **registry source of truth** in `registry/{ui,hooks,lib,blocks,components}`.
 - `registry.json` — shadcn registry manifest; every distributable item (component, hook, lib util, block, example) is declared here with its `type` (`registry:ui`, `registry:hook`, `registry:lib`, `registry:example`, `registry:block`) and `files` paths. Building it (`registry:build` → `shadcn build`) emits the public JSON files (`public/r/*.json`, git-tracked) consumed by `bun x shadcn add`.
 - `registry/{ui,hooks,lib,blocks,components}` is the **only** component source in this repo — there is no separate installable npm package, and no separate internal component set. The site's own marketing/showcase UI (landing page, block viewer, etc.) imports directly from `registry/ui/*` (via `@/registry/ui/*`), same as anything shipped through the registry. Every component is Base UI-based (`@base-ui-components/react/*`) — don't reach for Radix primitives. Consumption from any other project is via `bun x`/`npx shadcn add @uitopia/<name>` (or `shadcn init`), resolved against `https://uitopia.vercel.app/r/{name}.json` per the `registries` config in `components.json` (the repo's only `components.json`).
@@ -21,7 +21,7 @@ Run from repo root unless noted.
 bun i                    # install
 bun run dev              # next dev --turbo
 bun run build            # next build (content-collections generates .content-collections/ automatically)
-bun run lint             # next lint
+bun run lint             # biome ci .
 bun run format           # biome format --write .
 bun run check            # biome check --fix .
 ```
@@ -36,7 +36,7 @@ bun x shadcn add <name>   # pull a registry component into a consuming project
 
 There is no test runner configured in this repo — don't assume `bun test`/`vitest`/`jest` exist unless you add one.
 
-Linting/formatting is Biome (`biome.json` at root), not ESLint/Prettier, except the `lint` script which shells out to `next lint`. Biome config notes: import organization is on by default (`assist.actions.source.organizeImports`), several a11y rules are deliberately relaxed (`noSvgWithoutTitle`, `useButtonType`, `useAltText`, `useValidAnchor`, `useKeyWithClickEvents` all off), and `useSortedClasses` (Tailwind class sorting) is an enforced, auto-fixable error.
+Linting/formatting is Biome (`biome.json` at root), not ESLint/Prettier (`next lint` was removed in Next 16). Biome config notes: import organization is on by default (`assist.actions.source.organizeImports`), several a11y rules are deliberately relaxed (`noSvgWithoutTitle`, `useButtonType`, `useAltText`, `useValidAnchor`, `useKeyWithClickEvents` all off), and `useSortedClasses` (Tailwind class sorting) is an enforced, auto-fixable error.
 
 ## Adding a new component (registry item)
 

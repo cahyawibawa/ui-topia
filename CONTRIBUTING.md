@@ -21,15 +21,16 @@ We use a **registry system** for organizing and exporting components. The source
 This repository is structured as follows:
 
 ```
-app
-components
-content
-└── docs
-registry
-├── ui
-├── hooks
-├── lib
-└── blocks
+├── app
+├── components
+├── content
+│   └── docs
+└── registry
+    ├── ui
+    ├── hooks
+    ├── lib
+    ├── blocks
+    └── components
 
 ```
 
