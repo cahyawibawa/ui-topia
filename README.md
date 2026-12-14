@@ -15,12 +15,11 @@ Contributions are always welcome!
 Whether you’re improving existing components or adding something new, we’d love to have your input.  
 Check out our [Contributing Guide](/CONTRIBUTING.md) for details—it’s a simple process and a great way to share your creativity with the community.
 
-### Apps and Packages
+### Layout
 
-- **`apps/web/`** - Main website
-- **`apps/web/registry`** - ui component distribution via shadcn registry.json
-- **`apps/web/content`** - documentation (content-collections + MDX)
-- **`packages/tsconfig/`** - TypeScript configurations
+- **`app`** - Main website
+- **`registry`** - ui component distribution via shadcn registry.json
+- **`content`** - documentation (content-collections + MDX)
 
 
 ## License

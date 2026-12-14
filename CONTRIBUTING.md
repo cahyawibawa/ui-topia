@@ -1,169 +1,191 @@
 # Contributing to UI/TOPIA
 
-Welcome, and thank you for your interest in contributing to **ui/topia**! 🎉  
-This guide will walk you through the structure of the project and provide clear, step-by-step instructions to help you add a new component to the library.
+Thanks for your interest in **ui/topia**.
+This guide covers how the project is laid out, which of its three areas a new piece belongs in, and the steps to add one.
 
-Adding a component is quick and easy—you only need to update **3-4 files**, which takes about **10 minutes**!
-
-If you have any questions or need assistance, don’t hesitate to reach out to [@kyuotaka](https://twitter.com/kyuotaka).
+Questions are welcome: [@kyuotaka](https://twitter.com/kyuotaka).
 
 ---
 
-## About the Repository
+## About the repository
 
-This is a **monorepo** powered by:  
-- **[bun](https://bun.sh/)** for development.  
-- **[Turborepo](https://turbo.build/repo)** for efficient builds.
+A single **Next.js** app (no monorepo, no workspaces) with **[bun](https://bun.sh/)** for development.
 
-We use a **registry system** for organizing and exporting components. The source code for distributable components is located in `apps/web/registry`, categorized by type and declared in `apps/web/registry.json`. All components are **ESM-only** and distributed via the registry.
+Components are distributed through a **shadcn registry**. The source lives in `registry/`, every distributable item is declared in `registry.json`, and `bun x shadcn build` turns that into the public JSON in `public/r/`. That is what `shadcn add @uitopia/<name>` downloads. The same files also power the docs site, so there is one source for both.
 
+All components are **ESM-only**. Base components are built on **Base UI** (`@base-ui-components/react`): don't reach for Radix primitives. Motion pieces use Base UI only where they wrap a primitive, and otherwise depend on `motion` or plain React.
+
+## Which area does it belong in?
+
+The site has three areas, and where a piece goes depends on what it is for. Decide this first, because the files, the docs and the checks differ.
+
+| Area       | What it is                                                                | Where it lives                                                           |
+| ---------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| **Base**   | A plain, accessible component built on a Base UI primitive, with polish.  | `registry/ui/<name>.tsx` · docs in `content/docs/ui/components/`         |
+| **Motion** | A piece defined by its movement and feedback. Not a primitive.            | `registry/ui/<name>/` · docs in `content/docs/motion/{components,type}/` |
+| **Vault**  | A note about how something is made, with small demos. Not installable.    | `content/docs/vault/<section>/<name>.mdx`                                |
+
+A quick way to choose:
+
+- **Is there a Base UI primitive underneath, and would people reach for it as a building block?** It's **Base**. Button, Dialog, Select, Tabs.
+- **Is the point of it how it moves or responds?** A peeling sticker, a morphing toolbar, text that rolls in. It's **Motion**, even if it wraps a primitive.
+- **Is it something you learned that you want to explain, rather than ship as code to copy?** It's **Vault**.
+- A Motion piece can be built from Base components. A Base component should not depend on a Motion piece.
+
+If you're unsure, open an issue before writing code.
 
 ## Structure
 
-This repository is structured as follows:
-
 ```
-apps
-└── web
-    ├── app
-    ├── components
-    ├── content
-        └── docs
-    ├── registry
-        ├── ui
-        ├── hooks
-        ├── lib
-        └── blocks
-
+├── app                    Next.js routes (site, docs, registry endpoints)
+├── components
+│   └── docs               docs UI: demo player, previews, demos/, nav
+├── content
+│   └── docs
+│       ├── ui             Base docs
+│       ├── motion         Motion docs (components/ and type/)
+│       └── vault          Vault notes (color, craft, layout, typography)
+├── lib                    docs helpers (docs.ts, makers.ts, registry.ts)
+├── public
+│   ├── previews           Motion cover clips (mp4 + webp, light and dark)
+│   └── r                  built registry JSON (git-tracked)
+├── registry
+│   ├── ui                 Base files and Motion folders
+│   ├── components         registry:example demos (mostly Base)
+│   ├── blocks             larger compositions
+│   ├── hooks
+│   └── lib
+├── registry.json          the registry manifest
+└── scripts                record-previews.mjs
 ```
-
-
-| Path                  | Description                              |
-| --------------------- | ---------------------------------------- |
-| `apps/web/app`        | The Next.js application for the website. |
-| `apps/web/content/docs`    | The content for the website.             |
-| `apps/web/registry` |  ui component distribution via shadcn registry.json    |
 
 ## Development
 
-### Fork and Clone the Repository
-
-1. **Fork this repository**  
-   Click [here](https://github.com/cahyawibawa/ui-topia/fork) to fork the repository.
-
-2. **Clone your forked repository to your local machine**
+1. **Fork** [the repository](https://github.com/cahyawibawa/ui-topia/fork) and clone your fork.
 
    ```bash
-   git clone https://github.com/<YOUR_USERNAME>/uitopia.git
+   git clone https://github.com/<YOUR_USERNAME>/ui-topia.git
+   cd ui-topia
    ```
 
-3. **Navigate to the project directory**
-
-   ```bash
-   cd uitopia
-   ```
-
-4. **Create a new branch for your changes**
+2. **Create a branch.**
 
    ```bash
    git checkout -b my-new-branch
    ```
 
-5. **Install dependencies**
+3. **Install and run.**
 
    ```bash
    bun i
-   ```
-
-6. **Run the project**
-   ```bash
    bun run dev
    ```
 
+   Set `NEXT_PUBLIC_APP_URL` (for example `http://localhost:3000`) if a build asks for it. The sitemap needs it.
 
-To add a new component to ui/topia, you will need to modify several files. Follow these steps:
+---
 
+## Adding a Base component
 
-### 1. Create the Component
+Follow `registry/ui/button.tsx` for the pattern.
 
-Create your components in `apps/web/registry`
+1. **Write the component** in `registry/ui/<name>.tsx`.
+   - Wrap a Base UI primitive from `@base-ui-components/react/*`.
+   - Variants with `class-variance-authority` and a `defaultVariants` block. Merge classes with `cn` from `@/lib/utils`.
+   - Style state with data attributes (`data-pressed`, `data-open`) rather than JS-driven conditional classes.
+   - Use `useRender` and `mergeProps` when the component should be polymorphic.
+   - Add the `pointer-coarse:after:*` padding so touch targets stay large.
 
-```typescript
-import { Button, Stack } from '@/components/shadcn-ui';
-import type { JSX } from 'react';
+2. **Register it** in `registry.json` as a `registry:ui` item with `"dependencies": ["@base-ui-components/react"]` and the file path. Add it to the `registryDependencies` of the umbrella `"ui"` item so `shadcn add @uitopia/ui` includes it.
 
-export default function Component(): JSX.Element { //make sure set to default
-  return (
-    <Stack
-      align="start"
-      direction={{ sm: 'column', md: 'row' }}
-      gap={4}
-      justify="space-between"
-    >
-      <Button size="small">Upload</Button>
-      <Button>Upload</Button>
-      <Button size="large">Upload</Button>
-    </Stack>
-  );
-}
+3. **Add examples** as `registry:example` items. Each one is a default-exported component in `registry/components/<name>-<variant>.tsx`.
+
+   ```json
+   {
+     "name": "accordion-demo",
+     "description": "Basic accordion",
+     "type": "registry:example",
+     "registryDependencies": ["@uitopia/accordion"],
+     "files": [
+       {
+         "path": "registry/components/accordion-demo.tsx",
+         "type": "registry:example"
+       }
+     ],
+     "categories": ["accordion"]
+   }
+   ```
+
+4. **Write the docs** in `content/docs/ui/components/<name>.mdx`. Copy a sibling page: a `<ComponentPreview name="<name>-demo" />`, the install tabs, usage and the props.
+
+## Adding a Motion piece
+
+A Motion piece is a folder when its logic is split from the markup (`registry/ui/<name>/`), or a single file for a small one (`registry/ui/card-stack.tsx`). Start with a file and move to a folder when it grows helpers.
+
+1. **Write the piece** in `registry/ui/<name>/` (or `registry/ui/<name>.tsx`): `index.tsx` for the component, plus helpers (`engine.ts`, `params.ts`, `peel.ts`). Respect `prefers-reduced-motion` and say in the docs what it changes. Prefer writing straight to the DOM in an animation loop over rendering per frame.
+
+2. **Register it** as a `registry:ui` item listing every file of the piece. Set `"dependencies": ["motion", "react"]` (only what it uses), a `title`, a one-sentence `description`, and `"categories": ["motion", "react"]`. Text pieces also get `"type"` in categories. Don't add it to the `"ui"` umbrella: that is Base only. Depend on shared helpers with `registryDependencies` (for example the `utils` item).
+
+3. **Credit the source.** If it is adapted from someone else's work:
+   - Only reuse work you have **permission** to use. Keep the permission and the credit visible. Public code is not the same as licensed code.
+   - Put a header comment at the top of every adapted file: `Adapted from <piece> on <author>'s site (<link>), used with their permission.`
+   - Add the author to `lib/makers.ts` and set `maker: <key>` in the docs frontmatter. The page then shows who made it.
+   - Don't ship real brand logos or trademarks in the demo content. The registry is public and gets copied into other projects. Use original artwork, or public-domain images with a credit.
+
+4. **Write the docs** in `content/docs/motion/components/<name>.mdx`, or `content/docs/motion/type/` for text effects. Frontmatter: `title`, `description`, `order`, `publishedAt`, and `maker` if it isn't yours. Add `new: true` while it is fresh. Follow a sibling page: demo first, then a short description of what it does, a **How it works** list, then installation.
+
+5. **Wire up the demo.**
+   - Create `components/docs/demos/<name>.tsx` exporting `<Name>Demo`.
+   - Register it in `components/mdx-components.tsx` so the MDX can use it.
+   - Wrap it in `DemoPlayer` and add a tour in `components/docs/demo-scripts.ts`. The tour is the Play button on the page, and it should press every kind of control the piece has.
+
+6. **Record the covers.** The Motion index plays a clip per piece, in light and dark: `public/previews/<slug>.{mp4,webp}` and `<slug>-dark.{mp4,webp}`. With `bun run dev` running, `bun run previews <slug>` records the light pair (needs Chrome, `ffmpeg` and `cwebp`). The `-dark` pair is optional and is recorded the same way with the dark theme on; the card falls back to the light clip when it is missing. Check that the crop is centred, no stage edge or cursor shows, and the poster is a settled frame, not mid-transition.
+
+## Adding a Vault note
+
+Vault notes are for thinking, not for copying. They don't add a registry item and aren't installed.
+
+1. **Pick a section**: `color`, `craft`, `layout` or `typography`. A new section is just a new folder under `content/docs/vault/`.
+2. **Write** `content/docs/vault/<section>/<name>.mdx` with `title`, `description` and `order`. Keep it first-person and short: one idea per note, what you learned and why. Set `status: draft` to keep it off the site until it's ready.
+3. **Demos** for a note are small and live in `components/docs/demos/`, registered in `components/mdx-components.tsx` like a Motion demo. If the idea is better shown than written, show it.
+4. Link to the Base or Motion component it is about, rather than repeating it.
+
+---
+
+## Before you open a PR
+
+CI runs these, so run them first:
+
+```bash
+bun run check              # biome check --fix . (format, imports, sorted Tailwind classes)
+bun x shadcn build         # regenerate public/r, then commit the result
+bun run build              # also generates .content-collections
+bun run typecheck          # needs the build above
 ```
 
-### 2. Update Registry
+- **`public/r` has to match the source.** CI rebuilds it and fails if it differs, so commit the regenerated JSON with your change.
+- Tailwind class order is an enforced Biome rule. `bun run check` fixes it for you.
+- There is no test runner. Open the page and use the piece with a mouse, a touch device or devtools touch emulation, and the keyboard.
+- For Motion, check `prefers-reduced-motion` and both themes.
+- For UI changes, a short screen recording in the PR helps a lot.
 
-Export your component in the registry in `apps/web/registry.json`
+## Commit convention
 
-```json
-    {
-      "name": "accordion-demo",
-      "description": "Basic accordion",
-      "type": "registry:example",
-      "registryDependencies": [
-        "@uitopia/accordion"
-      ],
-      "files": [
-        {
-          "path": "registry/components/accordion-demo.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": [
-        "accordion"
-      ]
-    },
-```
+`category(scope or module): message`, with one of these categories:
 
-### 3. Create docs
+- `feat`: new code or new features
+- `fix`: a bug fix (reference the issue if there is one)
+- `refactor`: a code change that is neither a fix nor a feature
+- `docs`: documentation, including the docs site content
+- `build`: the build or dependencies
+- `test`: adding or changing tests
+- `ci`: CI configuration
+- `chore`: anything else
 
-Create an MDX file for documenting your component in `content/docs/components/your-component.mdx`
+Example: `feat(components): add new button component`
 
+See [conventionalcommits.org](https://www.conventionalcommits.org/) for the full specification.
 
-That's it! You have successfully added a new component.
+---
 
-## Commit Convention
-
-`category(scope or module): message` in your commit message while using one of
-the following categories:
-- `feat / feature`: all changes that introduce completely new code or new
-  features
-- `fix`: changes that fix a bug (ideally you will additionally reference an
-  issue if present)
-- `refactor`: any code related change that is not a fix nor a feature
-- `docs`: changing existing or creating new documentation (i.e. README, docs for
-  usage of a lib or cli usage)
-- `build`: all changes regarding the build of the software, changes to
-  dependencies or the addition of new dependencies
-- `test`: all changes regarding tests (adding new tests or changing existing
-  ones)
-- `ci`: all changes (or additions) concerning the continuous integration configuration (i.e. github actions, ci system)
-- `chore`: all changes to the repository that do not fit into any of the above
-  categories
-
-Example:
-feat(components): add new button component
-
-If you are interested in the detailed specification you can visit
-https://www.conventionalcommits.org/.
-
-
-That's it! 
-Thank you for contributing to ui/topia and helping us create amazing components.
+Thank you for contributing to ui/topia.
