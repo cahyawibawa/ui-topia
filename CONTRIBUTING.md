@@ -13,7 +13,7 @@ A single **Next.js** app (no monorepo, no workspaces) with **[bun](https://bun.s
 
 Components are distributed through a **shadcn registry**. The source lives in `registry/`, every distributable item is declared in `registry.json`, and `bun x shadcn build` turns that into the public JSON in `public/r/`. That is what `shadcn add @uitopia/<name>` downloads. The same files also power the docs site, so there is one source for both.
 
-All components are **ESM-only** and **Base UI-based** (`@base-ui-components/react`). Don't reach for Radix primitives.
+All components are **ESM-only**. Base components are built on **Base UI** (`@base-ui-components/react`): don't reach for Radix primitives. Motion pieces use Base UI only where they wrap a primitive, and otherwise depend on `motion` or plain React.
 
 ## Which area does it belong in?
 
@@ -120,11 +120,11 @@ Follow `registry/ui/button.tsx` for the pattern.
 
 ## Adding a Motion piece
 
-Motion pieces are folders, not single files, because the logic is usually split from the markup.
+A Motion piece is a folder when its logic is split from the markup (`registry/ui/<name>/`), or a single file for a small one (`registry/ui/card-stack.tsx`). Start with a file and move to a folder when it grows helpers.
 
-1. **Write the piece** in `registry/ui/<name>/`: `index.tsx` for the component, plus helpers (`engine.ts`, `params.ts`, `peel.ts`). Respect `prefers-reduced-motion` and say in the docs what it changes. Prefer writing straight to the DOM in an animation loop over rendering per frame.
+1. **Write the piece** in `registry/ui/<name>/` (or `registry/ui/<name>.tsx`): `index.tsx` for the component, plus helpers (`engine.ts`, `params.ts`, `peel.ts`). Respect `prefers-reduced-motion` and say in the docs what it changes. Prefer writing straight to the DOM in an animation loop over rendering per frame.
 
-2. **Register it** as a `registry:ui` item listing every file in the folder. Set `"dependencies": ["motion", "react"]` (only what it uses), a `title`, a one-sentence `description`, and `"categories": ["motion", "react"]`. Text pieces also get `"type"` in categories. Don't add it to the `"ui"` umbrella: that is Base only. Depend on shared helpers with `registryDependencies` (for example the `utils` item).
+2. **Register it** as a `registry:ui` item listing every file of the piece. Set `"dependencies": ["motion", "react"]` (only what it uses), a `title`, a one-sentence `description`, and `"categories": ["motion", "react"]`. Text pieces also get `"type"` in categories. Don't add it to the `"ui"` umbrella: that is Base only. Depend on shared helpers with `registryDependencies` (for example the `utils` item).
 
 3. **Credit the source.** If it is adapted from someone else's work:
    - Only reuse work you have **permission** to use. Keep the permission and the credit visible. Public code is not the same as licensed code.
@@ -139,7 +139,7 @@ Motion pieces are folders, not single files, because the logic is usually split 
    - Register it in `components/mdx-components.tsx` so the MDX can use it.
    - Wrap it in `DemoPlayer` and add a tour in `components/docs/demo-scripts.ts`. The tour is the Play button on the page, and it should press every kind of control the piece has.
 
-6. **Record the covers.** The Motion index plays a clip per piece, in light and dark: `public/previews/<slug>.{mp4,webp}` and `<slug>-dark.{mp4,webp}`. With `bun run dev` running, `bun run previews <slug>` records them (needs Chrome, `ffmpeg` and `cwebp`). Check that the crop is centred, no stage edge or cursor shows, and the poster is a settled frame, not mid-transition.
+6. **Record the covers.** The Motion index plays a clip per piece, in light and dark: `public/previews/<slug>.{mp4,webp}` and `<slug>-dark.{mp4,webp}`. With `bun run dev` running, `bun run previews <slug>` records the light pair (needs Chrome, `ffmpeg` and `cwebp`). The `-dark` pair is optional and is recorded the same way with the dark theme on; the card falls back to the light clip when it is missing. Check that the crop is centred, no stage edge or cursor shows, and the poster is a settled frame, not mid-transition.
 
 ## Adding a Vault note
 
