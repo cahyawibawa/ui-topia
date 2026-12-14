@@ -1,7 +1,6 @@
 "use client";
 
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
-import * as React from "react";
 
 import { cn } from "@/lib/utils";
 
@@ -14,15 +13,8 @@ function Slider({
   max = 100,
   ...props
 }: SliderPrimitive.Root.Props) {
-  const _values = React.useMemo(() => {
-    if (value !== undefined) {
-      return Array.isArray(value) ? value : [value];
-    }
-    if (defaultValue !== undefined) {
-      return Array.isArray(defaultValue) ? defaultValue : [defaultValue];
-    }
-    return [min];
-  }, [value, defaultValue, min]);
+  const current = value ?? defaultValue;
+  const thumbCount = Array.isArray(current) ? current.length : 1;
 
   return (
     <SliderPrimitive.Root
@@ -50,7 +42,7 @@ function Slider({
             data-slot="slider-indicator"
             className="select-none rounded-full bg-primary data-[orientation=horizontal]:ms-0.5 data-[orientation=vertical]:mb-0.5"
           />
-          {Array.from({ length: _values.length }, (_, index) => (
+          {Array.from({ length: thumbCount }, (_, index) => (
             <SliderPrimitive.Thumb
               data-slot="slider-thumb"
               key={index}
