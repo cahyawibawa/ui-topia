@@ -3,7 +3,6 @@ import ComponentCli from "@/components/cli-commands";
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper";
 import { CodeTabs } from "@/components/code-tabs";
 import { ComponentPreview } from "@/components/component-preview";
-import { ComponentCollapse } from "@/components/component-preview-collapse";
 import { ComponentSource } from "@/components/component-source";
 import { CardStackTuner } from "@/components/docs/demos/card-stack-tuner";
 import { ComponentAnatomy } from "@/components/docs/demos/component-anatomy";
@@ -90,12 +89,6 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     ComponentCli,
     CodeTabs,
     InstallCommand,
-    ComponentCollapse: ({
-      name,
-      ...props
-    }: { name: string } & React.ComponentProps<typeof ComponentCollapse>) => {
-      return <ComponentCollapse name={name} {...props} />;
-    },
     ComponentPreview: ({
       name,
       ...props
