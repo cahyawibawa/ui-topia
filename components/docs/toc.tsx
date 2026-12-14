@@ -58,7 +58,8 @@ export function Toc({ items }: { items: TocItem[] }) {
                 aria-current={active === id ? "location" : undefined}
                 className={cn(
                   "block py-1 pr-2 text-muted-foreground leading-5 transition-colors duration-200 hover:text-foreground aria-[current]:text-foreground",
-                  item.depth > 2 && "pl-3",
+                  item.depth === 3 && "pl-3",
+                  item.depth === 4 && "pl-6",
                 )}
                 href={item.url}
                 onClick={() => setActive(id)}
