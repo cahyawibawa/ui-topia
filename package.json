@@ -32,7 +32,7 @@
     "@content-collections/next": "^0.2.12",
     "@hugeicons/core-free-icons": "^1.2.1",
     "@hugeicons/react": "^1.1.11",
-    "@number-flow/react": "^0.5.14",
+    "@number-flow/react": "^0.6.2",
     "@phosphor-icons/react": "^2.1.10",
     "@shikijs/transformers": "^3.23.0",
     "@vercel/analytics": "^1.6.1",
@@ -59,8 +59,8 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.1.1",
-    "@next/bundle-analyzer": "16.4.0",
+    "@biomejs/biome": "^2.6.10",
+    "@next/bundle-analyzer": "16.5.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/mdx": "^2.0.14",
     "@types/node": "^22.20.8",
