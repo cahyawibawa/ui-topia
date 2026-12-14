@@ -16,7 +16,6 @@ export const defaultMetadata: Metadata = {
 export const defaultSocialMetadata = {
   openGraph: {
     description: siteConfig.description,
-    images: ["/api/og"],
     siteName: siteConfig.name,
     title: siteConfig.name,
     type: "website",
@@ -26,7 +25,6 @@ export const defaultSocialMetadata = {
     card: "summary_large_image",
     creator: siteConfig.creator,
     description: siteConfig.description,
-    images: ["/api/og"],
     title: siteConfig.name,
   },
 } satisfies Pick<Metadata, "openGraph" | "twitter">;
