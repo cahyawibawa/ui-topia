@@ -32,6 +32,7 @@
         "@uitopia/input",
         "@uitopia/label",
         "@uitopia/menu",
+        "@uitopia/menubar",
         "@uitopia/navigation-menu",
         "@uitopia/meter",
         "@uitopia/number-field",
@@ -2211,6 +2212,31 @@
         }
       ],
       "categories": ["menu", "radio"]
+    },
+    {
+      "name": "menubar",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@uitopia/menu"],
+      "files": [
+        {
+          "path": "registry/ui/menubar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "menubar-demo",
+      "description": "Menubar with File, Edit and View menus",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/menubar"],
+      "files": [
+        {
+          "path": "registry/components/menubar-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["menubar"]
     },
     {
       "name": "navigation-menu",

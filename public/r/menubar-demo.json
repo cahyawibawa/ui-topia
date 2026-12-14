@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar-demo",
+  "description": "Menubar with File, Edit and View menus",
+  "registryDependencies": [
+    "@uitopia/menubar"
+  ],
+  "files": [
+    {
+      "path": "registry/components/menubar-demo.tsx",
+      "content": "import {\n  Menubar,\n  MenubarCheckboxItem,\n  MenubarContent,\n  MenubarGroup,\n  MenubarItem,\n  MenubarLabel,\n  MenubarMenu,\n  MenubarRadioGroup,\n  MenubarRadioItem,\n  MenubarSeparator,\n  MenubarShortcut,\n  MenubarSub,\n  MenubarSubPopup,\n  MenubarSubTrigger,\n  MenubarTrigger,\n} from \"@/registry/ui/menubar\";\n\nexport default function MenubarDemo() {\n  return (\n    <Menubar>\n      <MenubarMenu>\n        <MenubarTrigger>File</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            New tab\n            <MenubarShortcut>⌘T</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            New window\n            <MenubarShortcut>⌘N</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem disabled>New private window</MenubarItem>\n          <MenubarSub>\n            <MenubarSubTrigger>Share</MenubarSubTrigger>\n            <MenubarSubPopup>\n              <MenubarItem>Email link</MenubarItem>\n              <MenubarItem>Messages</MenubarItem>\n              <MenubarItem>Notes</MenubarItem>\n            </MenubarSubPopup>\n          </MenubarSub>\n          <MenubarSeparator />\n          <MenubarItem>\n            Print…\n            <MenubarShortcut>⌘P</MenubarShortcut>\n          </MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n\n      <MenubarMenu>\n        <MenubarTrigger>Edit</MenubarTrigger>\n        <MenubarContent>\n          <MenubarItem>\n            Undo\n            <MenubarShortcut>⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarItem>\n            Redo\n            <MenubarShortcut>⇧⌘Z</MenubarShortcut>\n          </MenubarItem>\n          <MenubarSeparator />\n          <MenubarItem>Cut</MenubarItem>\n          <MenubarItem>Copy</MenubarItem>\n          <MenubarItem>Paste</MenubarItem>\n        </MenubarContent>\n      </MenubarMenu>\n\n      <MenubarMenu>\n        <MenubarTrigger>View</MenubarTrigger>\n        <MenubarContent>\n          <MenubarCheckboxItem defaultChecked>\n            Always show bookmarks\n          </MenubarCheckboxItem>\n          <MenubarCheckboxItem>Always show full URLs</MenubarCheckboxItem>\n          <MenubarSeparator />\n          <MenubarGroup>\n            <MenubarLabel>Density</MenubarLabel>\n            <MenubarRadioGroup defaultValue=\"comfortable\">\n              <MenubarRadioItem value=\"compact\">Compact</MenubarRadioItem>\n              <MenubarRadioItem value=\"comfortable\">\n                Comfortable\n              </MenubarRadioItem>\n            </MenubarRadioGroup>\n          </MenubarGroup>\n        </MenubarContent>\n      </MenubarMenu>\n    </Menubar>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "menubar"
+  ],
+  "type": "registry:example"
+}

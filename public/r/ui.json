@@ -27,6 +27,7 @@
     "@uitopia/input",
     "@uitopia/label",
     "@uitopia/menu",
+    "@uitopia/menubar",
     "@uitopia/navigation-menu",
     "@uitopia/meter",
     "@uitopia/number-field",
