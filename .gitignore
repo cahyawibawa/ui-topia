@@ -56,3 +56,11 @@ repomix-output.xml
 
 # demo check screenshots
 .demo-check
+
+# Local tooling: installed agent skills, their lockfile, Turborepo cache (the
+# repo no longer uses Turborepo) and scratch recordings.
+.agents/
+.claude/
+skills-lock.json
+.turbo/
+tmp-videos/
