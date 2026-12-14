@@ -40,7 +40,7 @@ Linting/formatting is Biome (`biome.json` at root), not ESLint/Prettier (`next l
 
 ## Adding a new component (registry item)
 
-This is the most common task in this repo. Follow `CONTRIBUTING.md`'s process:
+This is the most common task in this repo. First decide the area (Base primitive, Motion piece, or Vault note) using `CONTRIBUTING.md`'s "Which area does it belong in?" section: it sets the file layout, docs folder and checks. The steps below are the Base flow; Motion pieces are folders in `registry/ui/<name>/` with a `DemoPlayer` tour and preview covers, and Vault notes are MDX only (no registry item). `CONTRIBUTING.md` has the full steps for each:
 
 1. Component source goes in `registry/ui/<name>.tsx` (or `registry/hooks`, `registry/lib`, `registry/blocks/<block-name>/` as appropriate). Components use Base UI primitives (`@base-ui-components/react/*`) + `class-variance-authority` for variants + `cn` from `@/lib/utils` — follow the pattern in `registry/ui/button.tsx`.
 2. Register it as an item in `registry.json` with the correct `type` and `files[].path`/`type`, and add it to any relevant `registryDependencies` arrays (e.g. the umbrella `"ui"` item) and `categories`.
