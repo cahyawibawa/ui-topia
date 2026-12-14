@@ -8,6 +8,9 @@
     "motion",
     "react"
   ],
+  "registryDependencies": [
+    "@uitopia/utils"
+  ],
   "files": [
     {
       "path": "registry/ui/forecast-list/index.tsx",

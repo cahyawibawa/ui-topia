@@ -4098,7 +4098,8 @@
           "path": "registry/ui/forecast-list/word.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "photo-stack",
@@ -4123,7 +4124,8 @@
           "path": "registry/ui/photo-stack/stack.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "specimen-stack",
@@ -4148,7 +4150,8 @@
           "path": "registry/ui/specimen-stack/specimens.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "morphing-toolbar",
@@ -4178,7 +4181,8 @@
           "path": "registry/ui/morphing-toolbar/canvas.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "shelf-drop",
@@ -4203,7 +4207,8 @@
           "path": "registry/ui/shelf-drop/throw.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "stamp-collection",
@@ -4233,7 +4238,8 @@
           "path": "registry/ui/stamp-collection/poses.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "text-reveal",
@@ -4258,7 +4264,8 @@
           "path": "registry/ui/text-reveal/assemble.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "sticker-peel",
@@ -4293,7 +4300,8 @@
           "path": "registry/ui/sticker-peel/peel.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "stack-type",

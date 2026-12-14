@@ -7,6 +7,9 @@
     "motion",
     "react"
   ],
+  "registryDependencies": [
+    "@uitopia/utils"
+  ],
   "files": [
     {
       "path": "registry/ui/shelf-drop/index.tsx",

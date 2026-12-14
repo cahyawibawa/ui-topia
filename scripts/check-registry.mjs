@@ -16,8 +16,9 @@
  *
  * Items without files (the `ui` umbrella) are bundles and are left alone. When
  * a name appears twice, `--fix` keeps the last entry: that is the one
- * `shadcn build` writes to public/r. `@/lib/utils` is not treated as a registry
- * import: `shadcn init` puts `cn` there in every project.
+ * `shadcn build` writes to public/r. `@/lib/utils` is not required to come with
+ * `@uitopia/utils` (`shadcn init` puts `cn` there in every project), but an item
+ * that imports it may list `@uitopia/utils` to ship it, and `--fix` keeps that.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { builtinModules } from "node:module";
@@ -87,6 +88,7 @@ for (const item of registry.items) {
   const files = item.files.map((file) => file.path);
   const imported = new Set();
   const importedItems = new Set();
+  let usesLibUtils = false;
 
   for (const path of files) {
     let source;
@@ -114,6 +116,7 @@ for (const item of registry.items) {
         }
         continue;
       }
+      if (specifier === "@/lib/utils") usesLibUtils = true;
       if (specifier.startsWith("@/")) {
         const owner = registryTarget(specifier);
         if (owner && owner !== item.name) importedItems.add(owner);
@@ -157,7 +160,7 @@ for (const item of registry.items) {
     }
   }
   for (const name of declaredItems) {
-    if (!importedItems.has(name)) {
+    if (!importedItems.has(name) && !(name === "utils" && usesLibUtils)) {
       report(
         item,
         `lists @uitopia/${name} in registryDependencies but never imports it`,
@@ -173,9 +176,11 @@ for (const item of registry.items) {
     const others = (item.registryDependencies ?? []).filter(
       (dep) => !itemOfDependency(dep),
     );
+    const wanted = new Set(importedItems);
+    if (usesLibUtils && declaredItems.has("utils")) wanted.add("utils");
     const registryDependencies = [
       ...others,
-      ...[...importedItems].sort().map((name) => `@uitopia/${name}`),
+      ...[...wanted].sort().map((name) => `@uitopia/${name}`),
     ];
     if (registryDependencies.length) {
       item.registryDependencies = registryDependencies;
