@@ -1,0 +1,32 @@
+version: 2
+updates:
+  # Base UI and the shadcn CLI are the two upstreams we follow, so they get their
+  # own PR. `bun run check:upstream` turns that PR red on a new Base UI minor
+  # until upstream.json records that the release notes were read.
+  - package-ecosystem: bun
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    groups:
+      upstream:
+        patterns:
+          - "@base-ui/*"
+          - "shadcn"
+      framework:
+        patterns:
+          - "next"
+          - "react"
+          - "react-dom"
+          - "@types/react*"
+          - "tailwindcss"
+          - "@tailwindcss/*"
+      everything-else:
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
