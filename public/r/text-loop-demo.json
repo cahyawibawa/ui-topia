@@ -7,7 +7,6 @@
     "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/text-loop.json",
     "@uitopia/text-loop"
   ],
   "files": [

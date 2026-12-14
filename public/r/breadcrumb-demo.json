@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "breadcrumb-demo",
   "description": "Breadcrumb with menu example",
+  "dependencies": [
+    "next"
+  ],
   "registryDependencies": [
     "@uitopia/breadcrumb",
     "@uitopia/button",

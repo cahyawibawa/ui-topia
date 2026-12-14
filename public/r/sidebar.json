@@ -7,13 +7,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "button",
-    "separator",
-    "sheet",
-    "tooltip",
-    "input",
-    "use-mobile",
-    "skeleton",
     "@uitopia/button",
     "@uitopia/input",
     "@uitopia/separator",

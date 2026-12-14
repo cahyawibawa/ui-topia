@@ -9,7 +9,6 @@
     "usehooks-ts"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/icons.json",
     "@uitopia/icons"
   ],
   "files": [

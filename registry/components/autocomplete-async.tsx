@@ -56,9 +56,6 @@ export default function AutocompleteAsync() {
       return;
     }
 
-    // Drop the previous query's items so a stale one can't be picked while the
-    // new request is pending.
-    setSearchResults([]);
     setIsLoading(true);
     setError(null);
     let ignore = false;
@@ -108,7 +105,12 @@ export default function AutocompleteAsync() {
     <Autocomplete
       items={searchResults}
       value={searchValue}
-      onValueChange={setSearchValue}
+      onValueChange={(value) => {
+        // Drop the previous query's items in the same render as the new value,
+        // so a stale one can't be picked while the new request is pending.
+        setSearchResults([]);
+        setSearchValue(value);
+      }}
       itemToStringValue={(item: unknown) => (item as Movie).title}
       filter={null}
     >

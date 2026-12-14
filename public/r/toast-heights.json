@@ -3,7 +3,6 @@
   "name": "toast-heights",
   "description": "Toast with varying heights",
   "registryDependencies": [
-    "@/toast",
     "@uitopia/button",
     "@uitopia/toast"
   ],

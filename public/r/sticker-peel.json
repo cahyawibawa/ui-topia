@@ -7,9 +7,6 @@
     "motion",
     "react"
   ],
-  "registryDependencies": [
-    "https://uitopia.vercel.app/r/utils.json"
-  ],
   "files": [
     {
       "path": "registry/ui/sticker-peel/index.tsx",

@@ -6,6 +6,7 @@
   "dependencies": [
     "@number-flow/react",
     "motion",
+    "next",
     "react"
   ],
   "files": [

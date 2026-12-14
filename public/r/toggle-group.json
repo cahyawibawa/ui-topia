@@ -6,8 +6,6 @@
     "class-variance-authority"
   ],
   "registryDependencies": [
-    "@/separator",
-    "@/toggle",
     "@uitopia/separator",
     "@uitopia/toggle"
   ],

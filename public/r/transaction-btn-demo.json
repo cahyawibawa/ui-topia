@@ -4,9 +4,7 @@
   "title": "Transaction",
   "description": "Transaction button component.",
   "dependencies": [
-    "motion",
-    "react",
-    "usehooks-ts"
+    "react"
   ],
   "files": [
     {

@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu-link",
   "description": "Menu items as links",
+  "dependencies": [
+    "next"
+  ],
   "registryDependencies": [
     "@uitopia/button",
     "@uitopia/menu"

@@ -11,7 +11,7 @@
  *
  * Start the site first (`bun run build && bun run start`, or `bun run dev`); it
  * is read from DEMO_BASE, default http://localhost:3000. Needs Google Chrome.
- * Screenshots go to `.demo-check/` (gitignored).
+ * Screenshots go to `.demo-check/`, one `<page>-<n>.png` per preview (gitignored).
  */
 import { mkdir, readdir } from "node:fs/promises";
 import { chromium } from "playwright-core";
@@ -38,6 +38,14 @@ function inspectPreviews() {
     if (!stage.firstElementChild || box.width === 0 || box.height === 0) {
       found.push(`${label}: nothing rendered`);
       return;
+    }
+    // The loader's placeholder is a spinner and "Loading..." and nothing to
+    // click; a demo that is itself a loading button has a button in it.
+    if (
+      /^\s*loading\.{0,3}\s*$/i.test(stage.textContent ?? "") &&
+      !stage.querySelector("button, input, a, [role]")
+    ) {
+      found.push(`${label}: still on the loading placeholder`);
     }
     if (
       /failed to load|application error|something went wrong/i.test(
@@ -74,15 +82,15 @@ function inspectPreviews() {
   return found;
 }
 
-const slugs = (await readdir(DIR))
+const all = (await readdir(DIR))
   .filter((file) => file.endsWith(".mdx"))
-  .map((file) => file.replace(/\.mdx$/, ""))
-  .filter((slug) => wanted.length === 0 || wanted.includes(slug));
-
-if (slugs.length === 0) {
-  console.error("no matching pages");
+  .map((file) => file.replace(/\.mdx$/, ""));
+const unknown = wanted.filter((slug) => !all.includes(slug));
+if (unknown.length) {
+  console.error(`no such page: ${unknown.join(", ")}`);
   process.exit(1);
 }
+const slugs = wanted.length ? all.filter((slug) => wanted.includes(slug)) : all;
 if (SHOTS) await mkdir(".demo-check", { recursive: true });
 
 const browser = await chromium.launch({ channel: "chrome" });
@@ -113,9 +121,11 @@ for (const slug of slugs) {
       await page.waitForTimeout(300);
       problems = await page.evaluate(inspectPreviews);
       if (SHOTS) {
-        const preview = page.locator('[data-slot="preview"]').first();
-        if (await preview.count()) {
-          await preview.screenshot({ path: `.demo-check/${slug}.png` });
+        const previews = page.locator('[data-slot="preview"]');
+        for (let index = 0; index < (await previews.count()); index++) {
+          await previews
+            .nth(index)
+            .screenshot({ path: `.demo-check/${slug}-${index + 1}.png` });
         }
       }
     }

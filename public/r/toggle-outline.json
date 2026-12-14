@@ -3,7 +3,6 @@
   "name": "toggle-outline",
   "description": "Outline toggle",
   "registryDependencies": [
-    "@/toggle",
     "@uitopia/toggle"
   ],
   "files": [

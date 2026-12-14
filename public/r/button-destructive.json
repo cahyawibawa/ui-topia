@@ -7,8 +7,6 @@
     "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/button.json",
-    "https://uitopia.vercel.app/r/stack.json",
     "@uitopia/button"
   ],
   "files": [

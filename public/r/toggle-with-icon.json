@@ -6,7 +6,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@/toggle",
     "@uitopia/toggle"
   ],
   "files": [

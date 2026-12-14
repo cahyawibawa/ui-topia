@@ -86,5 +86,5 @@ jobs:
       - name: Demos render
         run: |
           bun run start &
-          npx --yes wait-on http://localhost:3000 --timeout 60000
+          bunx wait-on http://localhost:3000 --timeout 60000
           bun run check:demos

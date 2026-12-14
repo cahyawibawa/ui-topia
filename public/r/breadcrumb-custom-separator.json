@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "breadcrumb-custom-separator",
   "description": "Breadcrumb with custom separator",
+  "dependencies": [
+    "next"
+  ],
   "registryDependencies": [
     "@uitopia/breadcrumb"
   ],

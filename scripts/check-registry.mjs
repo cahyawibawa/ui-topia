@@ -6,18 +6,25 @@
  * it) and fails in a fresh project. For each item this checks that
  *
  *   - every npm package a file imports is in `dependencies`,
- *   - every `@/registry/...` import is covered by `registryDependencies`,
- *   - nothing declared goes unused.
+ *   - every `@/registry/...` import is covered by `registryDependencies`, written
+ *     as `@uitopia/<name>` (the form components.json resolves),
+ *   - every relative import is one of the item's own `files`,
+ *   - nothing declared goes unused, and no item name appears twice.
  *
  *   bun run check:registry        report problems, exit 1 if there are any
  *   bun run check:registry --fix  rewrite the lists in registry.json from imports
  *
- * Items without files (the `ui` umbrella) are bundles and are left alone.
+ * Items without files (the `ui` umbrella) are bundles and are left alone. When
+ * a name appears twice, `--fix` keeps the last entry: that is the one
+ * `shadcn build` writes to public/r. `@/lib/utils` is not treated as a registry
+ * import: `shadcn init` puts `cn` there in every project.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { builtinModules } from "node:module";
+import { dirname, join, normalize } from "node:path";
 
 const FIX = process.argv.includes("--fix");
+const REGISTRY_URL = /^https:\/\/uitopia\.vercel\.app\/r\/(.+)\.json$/;
 const registry = JSON.parse(readFileSync("registry.json", "utf8"));
 const items = new Map(registry.items.map((item) => [item.name, item]));
 const itemByFile = new Map(
@@ -26,15 +33,20 @@ const itemByFile = new Map(
   ),
 );
 
-// Provided by the consuming app, never listed on an item.
-const PROVIDED = new Set(["react", "react-dom", "next"]);
+// Provided by every React project, so never listed on an item.
+const PROVIDED = new Set(["react", "react-dom"]);
 const IMPORT =
   /(?:from\s*|import\s*\(\s*|import\s+)["']([^"']+)["']|require\(\s*["']([^"']+)["']\s*\)/g;
+const EXTENSIONS = ["", ".tsx", ".ts", "/index.tsx", "/index.ts"];
 
 const packageOf = (specifier) => {
   const [scope, name] = specifier.split("/");
   return specifier.startsWith("@") ? `${scope}/${name}` : scope;
 };
+
+/** Commented-out imports are not imports. */
+const withoutComments = (source) =>
+  source.replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
 
 /** The item that owns an `@/registry/...` import, or null when it is not one. */
 const registryTarget = (specifier) => {
@@ -43,37 +55,65 @@ const registryTarget = (specifier) => {
   );
   if (!match) return null;
   const base = `registry/${match[1]}/${match[2]}`;
-  for (const candidate of [
-    `${base}.tsx`,
-    `${base}.ts`,
-    `${base}/index.tsx`,
-    `${base}/index.ts`,
-  ]) {
-    if (itemByFile.has(candidate)) return itemByFile.get(candidate);
+  for (const extension of EXTENSIONS) {
+    const owner = itemByFile.get(`${base}${extension}`);
+    if (owner) return owner;
   }
   return null;
+};
+
+/** The item a registryDependencies entry points at, in whatever form it is written. */
+const itemOfDependency = (dependency) => {
+  const name = dependency.startsWith("@uitopia/")
+    ? dependency.slice("@uitopia/".length)
+    : (dependency.match(REGISTRY_URL)?.[1] ??
+      (dependency.startsWith("@/") ? dependency.slice(2) : dependency));
+  return items.has(name) ? name : null;
 };
 
 const problems = [];
 const report = (item, message) => problems.push(`${item.name}: ${message}`);
 
-for (const item of items.values()) {
+const seen = new Set();
+for (const item of registry.items) {
+  if (seen.has(item.name)) {
+    problems.push(`${item.name}: appears more than once in registry.json`);
+  }
+  seen.add(item.name);
+}
+
+for (const item of registry.items) {
   if (!item.files?.length) continue;
-  const files = (item.files ?? []).map((file) => file.path);
+  const files = item.files.map((file) => file.path);
   const imported = new Set();
   const importedItems = new Set();
 
   for (const path of files) {
     let source;
     try {
-      source = readFileSync(path, "utf8");
+      source = withoutComments(readFileSync(path, "utf8"));
     } catch {
       report(item, `file ${path} does not exist`);
       continue;
     }
     for (const match of source.matchAll(IMPORT)) {
       const specifier = match[1] ?? match[2];
-      if (specifier.startsWith(".") || specifier.startsWith("node:")) continue;
+      if (specifier.startsWith("node:")) continue;
+      if (specifier.startsWith(".")) {
+        const base = normalize(join(dirname(path), specifier));
+        const resolved = EXTENSIONS.map(
+          (extension) => `${base}${extension}`,
+        ).find(
+          (candidate) => existsSync(candidate) && /\.\w+$/.test(candidate),
+        );
+        if (resolved && !files.includes(resolved)) {
+          report(
+            item,
+            `imports ${specifier}, but ${resolved} is not in its files`,
+          );
+        }
+        continue;
+      }
       if (specifier.startsWith("@/")) {
         const owner = registryTarget(specifier);
         if (owner && owner !== item.name) importedItems.add(owner);
@@ -87,37 +127,42 @@ for (const item of items.values()) {
 
   const declared = new Set(item.dependencies ?? []);
   for (const pkg of imported) {
-    if (!declared.has(pkg))
+    if (!declared.has(pkg)) {
       report(item, `imports "${pkg}" but does not list it in dependencies`);
+    }
   }
   for (const pkg of declared) {
-    if (!imported.has(pkg) && !PROVIDED.has(pkg))
+    if (!imported.has(pkg) && !PROVIDED.has(pkg)) {
       report(item, `lists "${pkg}" in dependencies but never imports it`);
+    }
   }
 
-  const declaredItems = new Set(
-    (item.registryDependencies ?? [])
-      .filter((dep) => dep.startsWith("@uitopia/"))
-      .map((dep) => dep.slice("@uitopia/".length)),
-  );
+  const declaredItems = new Set();
+  for (const dependency of item.registryDependencies ?? []) {
+    const name = itemOfDependency(dependency);
+    if (!name) continue; // not one of ours (a shadcn built-in, say)
+    if (dependency !== `@uitopia/${name}`) {
+      report(item, `lists ${dependency}; write it as @uitopia/${name}`);
+    } else if (declaredItems.has(name)) {
+      report(item, `lists @uitopia/${name} twice`);
+    }
+    declaredItems.add(name);
+  }
   for (const name of importedItems) {
-    if (!declaredItems.has(name))
+    if (!declaredItems.has(name)) {
       report(
         item,
         `imports registry item "${name}" but does not list @uitopia/${name} in registryDependencies`,
       );
+    }
   }
   for (const name of declaredItems) {
-    if (!items.has(name))
-      report(
-        item,
-        `registryDependencies lists @uitopia/${name}, which is not in registry.json`,
-      );
-    else if (!importedItems.has(name))
+    if (!importedItems.has(name)) {
       report(
         item,
         `lists @uitopia/${name} in registryDependencies but never imports it`,
       );
+    }
   }
 
   if (FIX) {
@@ -126,19 +171,34 @@ for (const item of items.values()) {
     if (dependencies.length) item.dependencies = dependencies;
     else delete item.dependencies;
     const others = (item.registryDependencies ?? []).filter(
-      (dep) => !dep.startsWith("@uitopia/"),
+      (dep) => !itemOfDependency(dep),
     );
     const registryDependencies = [
       ...others,
       ...[...importedItems].sort().map((name) => `@uitopia/${name}`),
     ];
-    if (registryDependencies.length)
+    if (registryDependencies.length) {
       item.registryDependencies = registryDependencies;
-    else delete item.registryDependencies;
+    } else {
+      delete item.registryDependencies;
+    }
   }
 }
 
 if (FIX) {
+  const missing = problems.filter((problem) =>
+    problem.includes("does not exist"),
+  );
+  if (missing.length) {
+    console.error("not rewriting registry.json: a file is missing\n");
+    for (const problem of missing) console.error(`  ${problem}`);
+    process.exit(1);
+  }
+  registry.items = registry.items.filter(
+    (item, index) =>
+      registry.items.findLastIndex((other) => other.name === item.name) ===
+      index,
+  );
   writeFileSync("registry.json", `${JSON.stringify(registry, null, 2)}\n`);
   console.log("registry.json rewritten from imports");
   process.exit(0);
@@ -149,4 +209,4 @@ if (problems.length) {
   for (const problem of problems) console.error(`  ${problem}`);
   process.exit(1);
 }
-console.log(`registry ok: ${items.size} items checked`);
+console.log(`registry ok: ${registry.items.length} items checked`);

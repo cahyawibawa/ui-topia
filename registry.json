@@ -67,19 +67,6 @@
       ]
     },
     {
-      "name": "accordion-demo",
-      "description": "Basic accordion",
-      "type": "registry:example",
-      "registryDependencies": ["@uitopia/accordion"],
-      "files": [
-        {
-          "path": "registry/components/accordion-demo.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": ["accordion"]
-    },
-    {
       "name": "accordion-controlled",
       "description": "Controlled accordion",
       "type": "registry:example",
@@ -733,7 +720,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["badge"]
+      "categories": ["badge"],
+      "dependencies": ["next"]
     },
     {
       "name": "breadcrumb",
@@ -761,7 +749,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["breadcrumb", "menu"]
+      "categories": ["breadcrumb", "menu"],
+      "dependencies": ["next"]
     },
     {
       "name": "breadcrumb-custom-separator",
@@ -774,7 +763,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["breadcrumb"]
+      "categories": ["breadcrumb"],
+      "dependencies": ["next"]
     },
     {
       "name": "button",
@@ -822,19 +812,6 @@
       "categories": ["button"]
     },
     {
-      "name": "button-destructive",
-      "description": "Destructive button",
-      "type": "registry:example",
-      "registryDependencies": ["@uitopia/button"],
-      "files": [
-        {
-          "path": "registry/components/button-destructive.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": ["button", "delete", "destructive"]
-    },
-    {
       "name": "button-destructive-outline",
       "description": "Destructive outline button",
       "type": "registry:example",
@@ -846,19 +823,6 @@
         }
       ],
       "categories": ["button", "delete"]
-    },
-    {
-      "name": "button-outline",
-      "description": "Outline button",
-      "type": "registry:example",
-      "registryDependencies": ["@uitopia/button"],
-      "files": [
-        {
-          "path": "registry/components/button-outline.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": ["button"]
     },
     {
       "name": "button-ghost",
@@ -1018,7 +982,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button"]
+      "categories": ["button"],
+      "dependencies": ["next"]
     },
     {
       "name": "button-loading",
@@ -2178,7 +2143,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["menu", "link"]
+      "categories": ["menu", "link"],
+      "dependencies": ["next"]
     },
     {
       "name": "menu-nested",
@@ -3305,7 +3271,7 @@
       "name": "toast",
       "type": "registry:ui",
       "dependencies": ["@base-ui/react", "lucide-react"],
-      "registryDependencies": ["@/button", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button"],
       "files": [
         {
           "path": "registry/ui/toast.tsx",
@@ -3317,7 +3283,7 @@
       "name": "toast-demo",
       "description": "Status toast",
       "type": "registry:example",
-      "registryDependencies": ["@/toast", "@uitopia/button", "@uitopia/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-demo.tsx",
@@ -3330,7 +3296,7 @@
       "name": "toast-loading",
       "description": "Loading toast",
       "type": "registry:example",
-      "registryDependencies": ["@/toast", "@uitopia/button", "@uitopia/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-loading.tsx",
@@ -3343,7 +3309,7 @@
       "name": "toast-promise",
       "description": "Drive toasts from promise states",
       "type": "registry:example",
-      "registryDependencies": ["@/toast", "@uitopia/button", "@uitopia/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-promise.tsx",
@@ -3356,7 +3322,7 @@
       "name": "toast-with-action",
       "description": "Toast with an action button",
       "type": "registry:example",
-      "registryDependencies": ["@/toast", "@uitopia/button", "@uitopia/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-with-action.tsx",
@@ -3369,7 +3335,7 @@
       "name": "toast-with-status",
       "description": "Success toast",
       "type": "registry:example",
-      "registryDependencies": ["@/toast", "@uitopia/button", "@uitopia/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-with-status.tsx",
@@ -3382,7 +3348,7 @@
       "name": "toast-heights",
       "description": "Toast with varying heights",
       "type": "registry:example",
-      "registryDependencies": ["@/toast", "@uitopia/button", "@uitopia/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-heights.tsx",
@@ -3406,12 +3372,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "dependencies": ["@base-ui/react", "class-variance-authority"],
-      "registryDependencies": [
-        "@/separator",
-        "@/toggle",
-        "@uitopia/separator",
-        "@uitopia/toggle"
-      ],
+      "registryDependencies": ["@uitopia/separator", "@uitopia/toggle"],
       "files": [
         {
           "path": "registry/ui/toggle-group.tsx",
@@ -3423,7 +3384,7 @@
       "name": "toggle-demo",
       "description": "Basic toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-demo.tsx",
@@ -3436,7 +3397,7 @@
       "name": "toggle-disabled",
       "description": "Disabled toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-disabled.tsx",
@@ -3449,7 +3410,7 @@
       "name": "toggle-group-demo",
       "description": "Toggle group",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-demo.tsx",
@@ -3463,7 +3424,7 @@
       "name": "toggle-group-sm",
       "description": "Toggle group with small toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-sm.tsx",
@@ -3477,7 +3438,7 @@
       "name": "toggle-group-lg",
       "description": "Toggle group with large toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-lg.tsx",
@@ -3491,7 +3452,7 @@
       "name": "toggle-group-outline",
       "description": "Toggle group with outline toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-outline.tsx",
@@ -3505,7 +3466,7 @@
       "name": "toggle-group-outline-with-separator",
       "description": "Toggle group with outline toggles and separator",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-outline-with-separator.tsx",
@@ -3519,7 +3480,7 @@
       "name": "toggle-group-disabled",
       "description": "Disabled toggle group",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-disabled.tsx",
@@ -3533,7 +3494,7 @@
       "name": "toggle-group-multiple",
       "description": "Toggle group with multiple selection",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-multiple.tsx",
@@ -3547,7 +3508,7 @@
       "name": "toggle-group-with-disabled-item",
       "description": "Toggle group with disabled item",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group", "@uitopia/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-with-disabled-item.tsx",
@@ -3561,7 +3522,7 @@
       "name": "toggle-icon-group",
       "description": "Multiple toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-icon-group.tsx",
@@ -3575,7 +3536,7 @@
       "name": "toggle-lg",
       "description": "Large toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-lg.tsx",
@@ -3588,7 +3549,7 @@
       "name": "toggle-outline",
       "description": "Outline toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-outline.tsx",
@@ -3601,7 +3562,7 @@
       "name": "toggle-sm",
       "description": "Small toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-sm.tsx",
@@ -3614,7 +3575,7 @@
       "name": "toggle-with-icon",
       "description": "Toggle with icon",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle", "@uitopia/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-with-icon.tsx",
@@ -3640,11 +3601,6 @@
       "description": "Toolbar",
       "type": "registry:example",
       "registryDependencies": [
-        "@/button",
-        "@/select",
-        "@/toggle-group",
-        "@/toolbar",
-        "@/tooltip",
         "@uitopia/button",
         "@uitopia/select",
         "@uitopia/toggle-group",
@@ -3661,26 +3617,10 @@
       "dependencies": ["lucide-react"]
     },
     {
-      "name": "tooltip",
-      "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
-      "files": [
-        {
-          "path": "registry/ui/tooltip.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "tooltip-demo",
       "description": "Basic tooltip",
       "type": "registry:example",
-      "registryDependencies": [
-        "@/tooltip",
-        "@/button",
-        "@uitopia/button",
-        "@uitopia/tooltip"
-      ],
+      "registryDependencies": ["@uitopia/button", "@uitopia/tooltip"],
       "files": [
         {
           "path": "registry/components/tooltip-demo.tsx",
@@ -3693,12 +3633,7 @@
       "name": "tooltip-grouped",
       "description": "Toggle group with grouped tooltips",
       "type": "registry:example",
-      "registryDependencies": [
-        "@/tooltip",
-        "@/toggle-group",
-        "@uitopia/toggle-group",
-        "@uitopia/tooltip"
-      ],
+      "registryDependencies": ["@uitopia/toggle-group", "@uitopia/tooltip"],
       "files": [
         {
           "path": "registry/components/tooltip-grouped.tsx",
@@ -3717,13 +3652,6 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button",
-        "separator",
-        "sheet",
-        "tooltip",
-        "input",
-        "use-mobile",
-        "skeleton",
         "@uitopia/button",
         "@uitopia/input",
         "@uitopia/separator",
@@ -3801,12 +3729,6 @@
       "title": "Button color",
       "description": "custom shadcn/ui button.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json",
-        "@uitopia/button",
-        "@uitopia/stack"
-      ],
       "files": [
         {
           "type": "registry:component",
@@ -3821,11 +3743,7 @@
       "title": "Button Outline",
       "description": "custom shadcn/ui button.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json",
-        "@uitopia/button"
-      ],
+      "registryDependencies": ["@uitopia/button"],
       "files": [
         {
           "type": "registry:component",
@@ -3840,12 +3758,6 @@
       "title": "Button Primary",
       "description": "custom shadcn/ui button.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json",
-        "@uitopia/button",
-        "@uitopia/stack"
-      ],
       "files": [
         {
           "type": "registry:component",
@@ -3860,11 +3772,7 @@
       "title": "Button Destructive",
       "description": "custom shadcn/ui button.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json",
-        "@uitopia/button"
-      ],
+      "registryDependencies": ["@uitopia/button"],
       "files": [
         {
           "type": "registry:component",
@@ -3949,12 +3857,7 @@
       "title": "Action Search Input",
       "description": "Search input that show command menu when focused.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/use-debounce.json",
-        "@uitopia/input",
-        "@uitopia/use-debounce"
-      ],
+      "registryDependencies": ["@uitopia/input", "@uitopia/use-debounce"],
       "files": [
         {
           "type": "registry:component",
@@ -3970,10 +3873,7 @@
       "title": "Family Wallets",
       "description": "An interactive interaction from Family wallets interface featuring smooth layout transitions and animations. Each wallet card can expand to show additional details and controls while collapsing others into a compact view.",
       "dependencies": ["motion", "react", "usehooks-ts"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/icons.json",
-        "@uitopia/icons"
-      ],
+      "registryDependencies": ["@uitopia/icons"],
       "files": [
         {
           "type": "registry:component",
@@ -3988,7 +3888,7 @@
       "type": "registry:component",
       "title": "Disc",
       "description": "CD demo component.",
-      "dependencies": ["@number-flow/react", "motion", "react"],
+      "dependencies": ["@number-flow/react", "motion", "next", "react"],
       "files": [
         {
           "type": "registry:component",
@@ -4044,7 +3944,7 @@
       "type": "registry:component",
       "title": "Transaction",
       "description": "Transaction button component.",
-      "dependencies": ["motion", "react", "usehooks-ts"],
+      "dependencies": ["react"],
       "files": [
         {
           "type": "registry:component",
@@ -4058,11 +3958,6 @@
       "type": "registry:component",
       "title": "Paper Fold",
       "description": "A paper folding animation.",
-      "dependencies": ["@remixicon/react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/utils.json",
-        "@uitopia/utils"
-      ],
       "files": [
         {
           "type": "registry:component",
@@ -4186,7 +4081,6 @@
       "title": "Forecast List",
       "description": "A week of forecasts as rows of type: point at one and a card of that day's sky rides to it while the word itself takes the weather.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4212,7 +4106,6 @@
       "title": "Photo Stack",
       "description": "A pile of photos: drag the top one aside to send it to the back, or press any photo to open it as a carousel.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4238,7 +4131,6 @@
       "title": "Specimen Stack",
       "description": "A fan of dark-fantasy relic cards: drag, scroll sideways or use the arrows to browse, and press the card in front to lift it out and turn it over to its data sheet.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4264,7 +4156,6 @@
       "title": "Morphing Toolbar",
       "description": "A drawing board with one dark toolbar that morphs into each tool's options, its glyph flying across to become the way back.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4295,7 +4186,6 @@
       "title": "Shelf Drop",
       "description": "Six prints on a picture ledge: press one and it topples off, in front of the shelf or behind it, growing or shrinking as it falls.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4321,7 +4211,6 @@
       "title": "Stamp Collection",
       "description": "Three perforated stamps on a table: they lift as you reach, and the one you press comes forward while its print slides under the window.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4352,7 +4241,6 @@
       "title": "Text Reveal",
       "description": "One piece of copy and eight ways to reveal it, from a fade to a cloud of dots that settles into the type. Step through the patterns or replay the current one.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4378,7 +4266,6 @@
       "title": "Sticker Peel",
       "description": "Die-cut stickers on a board, in a swappable set: press one and pull and it peels back over itself to show its backing, then lets go and follows your hand.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4414,10 +4301,7 @@
       "title": "Stack Type",
       "description": "One line of capitals stacked nine deep on a drum, every letter draining to one solid row on its own beat while the outlined echoes scramble.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/use-pause.json",
-        "@uitopia/use-pause"
-      ],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4443,10 +4327,7 @@
       "title": "Warp Type",
       "description": "Six short sentences, half a second each, where the verb bends its own letters.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/use-pause.json",
-        "@uitopia/use-pause"
-      ],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4472,10 +4353,7 @@
       "title": "Roll Type",
       "description": "Short phrases taking turns word by word, each word rolling up off an unseen drum through glass as the next phrase rolls in.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/use-pause.json",
-        "@uitopia/use-pause"
-      ],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4501,10 +4379,7 @@
       "title": "Shutter Type",
       "description": "Type seen through a rolling shutter: whatever moves tears into sliding bands, whatever is still stays whole.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/use-pause.json",
-        "@uitopia/use-pause"
-      ],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4530,10 +4405,7 @@
       "title": "Smear Type",
       "description": "Two lines of heavy capitals uncovered by a glowing cloud, smeared sideways while half hidden, over churning ribbons and streaks of ink.",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/use-pause.json",
-        "@uitopia/use-pause"
-      ],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4585,10 +4457,7 @@
       "title": "Text Loop",
       "description": "Text animation that transitions between multiple items, creating an engaging looping effect",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/text-loop.json",
-        "@uitopia/text-loop"
-      ],
+      "registryDependencies": ["@uitopia/text-loop"],
       "files": [
         {
           "type": "registry:component",
@@ -4603,12 +4472,17 @@
       "type": "registry:component",
       "title": "CSS Box",
       "description": "CSS box component.",
-      "dependencies": ["react"],
+      "dependencies": ["motion", "react"],
       "files": [
         {
           "type": "registry:component",
           "target": "components/css-box-demo.tsx",
           "path": "registry/components/css-box-demo.tsx"
+        },
+        {
+          "type": "registry:component",
+          "target": "components/css-box.tsx",
+          "path": "registry/components/css-box.tsx"
         }
       ],
       "categories": ["motion", "react", "tailwindcss"]
@@ -4635,10 +4509,7 @@
       "title": "Typewriter",
       "description": "text type",
       "dependencies": ["react"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/text-type.json",
-        "@uitopia/text-type"
-      ],
+      "registryDependencies": ["@uitopia/text-type"],
       "files": [
         {
           "type": "registry:component",
@@ -4654,10 +4525,6 @@
       "title": "Login 03",
       "description": "A simple login form.",
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/card.json",
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/label.json",
         "@uitopia/button",
         "@uitopia/card",
         "@uitopia/input",
@@ -4685,10 +4552,6 @@
       "title": "Login 04",
       "description": "Simple Login with Social Buttons.",
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/label.json",
-        "https://uitopia.vercel.app/r/separator.json",
         "@uitopia/button",
         "@uitopia/input",
         "@uitopia/label",
@@ -4716,11 +4579,6 @@
       "title": "Login 05",
       "description": "Full Page Login with Icons.",
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/checkbox.json",
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/label.json",
-        "https://uitopia.vercel.app/r/separator.json",
         "@uitopia/button",
         "@uitopia/checkbox",
         "@uitopia/input",

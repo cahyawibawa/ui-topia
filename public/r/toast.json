@@ -6,7 +6,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@/button",
     "@uitopia/button"
   ],
   "files": [

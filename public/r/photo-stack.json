@@ -8,9 +8,6 @@
     "motion",
     "react"
   ],
-  "registryDependencies": [
-    "https://uitopia.vercel.app/r/utils.json"
-  ],
   "files": [
     {
       "path": "registry/ui/photo-stack/index.tsx",

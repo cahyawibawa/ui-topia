@@ -4,10 +4,6 @@
   "title": "Login 04",
   "description": "Simple Login with Social Buttons.",
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/button.json",
-    "https://uitopia.vercel.app/r/input.json",
-    "https://uitopia.vercel.app/r/label.json",
-    "https://uitopia.vercel.app/r/separator.json",
     "@uitopia/button",
     "@uitopia/input",
     "@uitopia/label",

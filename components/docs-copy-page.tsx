@@ -92,7 +92,9 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
 
   // The menu and popover triggers are buttons already, so the Button is what
   // they render as, not a child (a button inside a button breaks hydration).
-  const triggerButton = <Button variant="secondary" size="xs" />;
+  const triggerButton = (
+    <Button variant="secondary" size="xs" aria-label="More copy options" />
+  );
   const triggerIcon = (
     <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2.5} />
   );

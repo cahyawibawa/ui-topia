@@ -3,13 +3,6 @@
   "name": "paper-fold-demo",
   "title": "Paper Fold",
   "description": "A paper folding animation.",
-  "dependencies": [
-    "@remixicon/react"
-  ],
-  "registryDependencies": [
-    "https://uitopia.vercel.app/r/utils.json",
-    "@uitopia/utils"
-  ],
   "files": [
     {
       "path": "registry/components/paper-fold-demo.tsx",

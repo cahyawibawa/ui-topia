@@ -6,11 +6,6 @@
     "lucide-react"
   ],
   "registryDependencies": [
-    "@/button",
-    "@/select",
-    "@/toggle-group",
-    "@/toolbar",
-    "@/tooltip",
     "@uitopia/button",
     "@uitopia/select",
     "@uitopia/toggle-group",
