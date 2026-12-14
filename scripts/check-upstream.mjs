@@ -67,7 +67,15 @@ for (const [section, entries] of [
   ["planned", planned],
   ["skipped", skipped],
 ]) {
-  for (const name of Object.keys(entries)) {
+  for (const [name, reason] of Object.entries(entries)) {
+    if (typeof reason !== "string" || reason.trim() === "") {
+      problems.push(`"${name}" under "${section}" needs a reason.`);
+    }
+    if (section === "skipped" && name in planned) {
+      problems.push(
+        `"${name}" is under both "planned" and "skipped". Keep one.`,
+      );
+    }
     if (!primitives.includes(name)) {
       problems.push(
         `"${name}" is under "${section}" but Base UI no longer exports it. Remove it from upstream.json.`,
