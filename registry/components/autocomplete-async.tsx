@@ -56,6 +56,9 @@ export default function AutocompleteAsync() {
       return;
     }
 
+    // Drop the previous query's items so a stale one can't be picked while the
+    // new request is pending.
+    setSearchResults([]);
     setIsLoading(true);
     setError(null);
     let ignore = false;

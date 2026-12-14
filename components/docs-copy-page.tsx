@@ -90,10 +90,11 @@ const menuItems = {
 export function DocsCopyPage({ page, url }: { page: string; url: string }) {
   const { copyToClipboard, isCopied } = useCopyToClipboard();
 
-  const trigger = (
-    <Button variant="secondary" size="xs">
-      <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2.5} />
-    </Button>
+  // The menu and popover triggers are buttons already, so the Button is what
+  // they render as, not a child (a button inside a button breaks hydration).
+  const triggerButton = <Button variant="secondary" size="xs" />;
+  const triggerIcon = (
+    <HugeiconsIcon icon={ArrowDown01Icon} strokeWidth={2.5} />
   );
 
   return (
@@ -116,8 +117,11 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
           className="absolute top-0 right-7 z-0 h-6 peer-focus-visible:opacity-0"
         />
         <Menu>
-          <DropdownMenuTrigger className="hidden sm:flex">
-            {trigger}
+          <DropdownMenuTrigger
+            className="hidden sm:flex"
+            render={triggerButton}
+          >
+            {triggerIcon}
           </DropdownMenuTrigger>
           <DropdownMenuContent
             align="end"
@@ -128,7 +132,9 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
             ))}
           </DropdownMenuContent>
         </Menu>
-        <PopoverTrigger className="flex sm:hidden">{trigger}</PopoverTrigger>
+        <PopoverTrigger className="flex sm:hidden" render={triggerButton}>
+          {triggerIcon}
+        </PopoverTrigger>
         <PopoverContent
           className="!origin-center w-fit min-w-0 rounded-lg bg-background/70 p-1 shadow-sm backdrop-blur-sm dark:bg-background/60"
           align="start"
