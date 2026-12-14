@@ -52,6 +52,4 @@ next-env.d.ts
 .next
 out
 
-# Turbo
-.turbo
 repomix-output.xml

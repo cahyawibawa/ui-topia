@@ -44,7 +44,7 @@ jobs:
       - name: Cache Next.js build cache
         uses: actions/cache@v4
         with:
-          path: apps/web/.next/cache
+          path: .next/cache
           key: next-${{ runner.os }}-${{ hashFiles('bun.lockb') }}-${{ github.sha }}
           restore-keys: next-${{ runner.os }}-${{ hashFiles('bun.lockb') }}-
 
@@ -58,11 +58,10 @@ jobs:
       # The committed registry JSON (public/r) is what `shadcn add` serves, so it
       # has to match the source it was built from.
       - name: Registry up to date
-        working-directory: apps/web
         run: |
           bun x shadcn build
           if [ -n "$(git status --porcelain -- public/r)" ]; then
-            echo "::error::public/r is out of date. Run 'bun x shadcn build' in apps/web and commit the result."
+            echo "::error::public/r is out of date. Run 'bun x shadcn build' and commit the result."
             git status --short -- public/r
             git diff --stat -- public/r
             exit 1
@@ -72,9 +71,7 @@ jobs:
       # whose types `lib/docs.ts` imports, so `tsc` cannot pass on a fresh checkout
       # without it.
       - name: Build
-        working-directory: apps/web
         run: bun run build
 
       - name: Typecheck
-        working-directory: apps/web
         run: bun run typecheck

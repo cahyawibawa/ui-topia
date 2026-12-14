@@ -11,11 +11,9 @@ If you have any questions or need assistance, don’t hesitate to reach out to [
 
 ## About the Repository
 
-This is a **monorepo** powered by:  
-- **[bun](https://bun.sh/)** for development.  
-- **[Turborepo](https://turbo.build/repo)** for efficient builds.
+This is a single **Next.js** app, with **[bun](https://bun.sh/)** for development.
 
-We use a **registry system** for organizing and exporting components. The source code for distributable components is located in `apps/web/registry`, categorized by type and declared in `apps/web/registry.json`. All components are **ESM-only** and distributed via the registry.
+We use a **registry system** for organizing and exporting components. The source code for distributable components is located in `registry`, categorized by type and declared in `registry.json`. All components are **ESM-only** and distributed via the registry.
 
 
 ## Structure
@@ -23,26 +21,24 @@ We use a **registry system** for organizing and exporting components. The source
 This repository is structured as follows:
 
 ```
-apps
-└── web
-    ├── app
-    ├── components
-    ├── content
-        └── docs
-    ├── registry
-        ├── ui
-        ├── hooks
-        ├── lib
-        └── blocks
+app
+components
+content
+└── docs
+registry
+├── ui
+├── hooks
+├── lib
+└── blocks
 
 ```
 
 
 | Path                  | Description                              |
 | --------------------- | ---------------------------------------- |
-| `apps/web/app`        | The Next.js application for the website. |
-| `apps/web/content/docs`    | The content for the website.             |
-| `apps/web/registry` |  ui component distribution via shadcn registry.json    |
+| `app`        | The Next.js application for the website. |
+| `content/docs`    | The content for the website.             |
+| `registry` |  ui component distribution via shadcn registry.json    |
 
 ## Development
 
@@ -86,7 +82,7 @@ To add a new component to ui/topia, you will need to modify several files. Follo
 
 ### 1. Create the Component
 
-Create your components in `apps/web/registry`
+Create your components in `registry`
 
 ```typescript
 import { Button, Stack } from '@/components/shadcn-ui';
@@ -110,7 +106,7 @@ export default function Component(): JSX.Element { //make sure set to default
 
 ### 2. Update Registry
 
-Export your component in the registry in `apps/web/registry.json`
+Export your component in the registry in `registry.json`
 
 ```json
     {
