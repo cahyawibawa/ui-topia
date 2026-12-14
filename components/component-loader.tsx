@@ -1,90 +1,32 @@
-import React, { useEffect, useState } from "react";
+"use client";
+
+import { lazy, Suspense, useState } from "react";
 import { V0Button } from "@/components/v0-button";
 import { cn } from "@/lib/utils";
 import { Icons } from "@/registry/components/icons";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "@/registry/ui/tooltip";
-import type {
-  ComponentDisplayProps,
-  ComponentLoaderProps,
-} from "@/types/component";
+import type { ComponentLoaderProps } from "@/types/component";
+
+const demos = new Map<string, React.LazyExoticComponent<React.ComponentType>>();
+
+// One lazy component per demo name, so re-renders keep the same component type.
+function getDemo(name: string) {
+  let Demo = demos.get(name);
+  if (!Demo) {
+    Demo = lazy(() => import(`@/registry/components/${name}`));
+    demos.set(name, Demo);
+  }
+  return Demo;
+}
 
 export function ComponentLoader({
   name,
   hasReTrigger = false,
   classNameComponentContainer,
   showV0Button = true,
-}: ComponentLoaderProps & { showV0Button?: boolean }) {
-  const [Component, setComponent] = useState<React.ComponentType | null>(null);
-  const [reTriggerKey, setReTriggerKey] = useState(() => Date.now());
-
-  useEffect(() => {
-    async function loadComponent() {
-      try {
-        const importedComponent = await import(`@/registry/components/${name}`);
-        setComponent(() => importedComponent.default);
-      } catch (error) {
-        console.error(`Failed to load component: ${name}`, error);
-      }
-    }
-    loadComponent();
-  }, [name]);
-
-  const handleReTrigger = () => {
-    setReTriggerKey(Date.now());
-  };
-
-  if (!Component) {
-    return (
-      <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
-        <Icons.loader className="mr-2 h-4 w-4 animate-spin" />
-        Loading...
-      </div>
-    );
-  }
-
-  return (
-    <ComponentDisplay
-      className={classNameComponentContainer}
-      component={<Component />}
-      hasReTrigger={hasReTrigger}
-      name={name}
-      reTrigger={handleReTrigger}
-      reTriggerKey={reTriggerKey}
-      showV0Button={showV0Button}
-    />
-  );
-}
-
-function ComponentDisplay({
-  component,
-  hasReTrigger,
-  className,
-  reTriggerKey,
-  reTrigger,
-  name,
-  showV0Button = true,
-}: ComponentDisplayProps & { showV0Button?: boolean }) {
-  const [refreshSpinCount, setRefreshSpinCount] = React.useState(0);
-
-  const renderComponent = () => {
-    if (!React.isValidElement(component)) {
-      return null;
-    }
-
-    return hasReTrigger
-      ? React.cloneElement(component, { key: reTriggerKey })
-      : component;
-  };
-
-  const handleRefreshClick = React.useCallback(() => {
-    setRefreshSpinCount((count) => count + 1);
-    reTrigger();
-  }, [reTrigger]);
+}: ComponentLoaderProps) {
+  // Bumping this remounts the demo (key) and replays the refresh icon spin.
+  const [runs, setRuns] = useState(0);
+  const Demo = getDemo(name);
 
   return (
     <>
@@ -100,14 +42,14 @@ function ComponentDisplay({
           <button
             aria-label="Refresh component"
             className="opacity-70 hover:opacity-100 focus-visible:opacity-100"
-            onClick={handleRefreshClick}
+            onClick={() => setRuns((count) => count + 1)}
             type="button"
           >
             <Icons.refresh
-              key={refreshSpinCount}
+              key={runs}
               className={cn(
                 "h-4 w-4 will-change-transform motion-reduce:animate-none",
-                refreshSpinCount > 0 && "animate-[refresh-spin_0.3s_ease-out]",
+                runs > 0 && "animate-[refresh-spin_0.3s_ease-out]",
               )}
             />
           </button>
@@ -116,10 +58,19 @@ function ComponentDisplay({
       <div
         className={cn(
           "relative flex w-full items-center justify-center rounded-md",
-          className,
+          classNameComponentContainer,
         )}
       >
-        {renderComponent()}
+        <Suspense
+          fallback={
+            <div className="flex h-full w-full items-center justify-center text-muted-foreground text-sm">
+              <Icons.loader className="mr-2 h-4 w-4 animate-spin" />
+              Loading...
+            </div>
+          }
+        >
+          <Demo key={runs} />
+        </Suspense>
       </div>
     </>
   );

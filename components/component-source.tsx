@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper";
 import {
@@ -6,7 +5,7 @@ import {
   type SourceFile,
 } from "@/components/component-source-files";
 import { highlightCode } from "@/lib/highlight-code";
-import { convertRegistryPaths, getComponentsByName } from "@/lib/registry";
+import { getComponentsByName, readRegistrySource } from "@/lib/registry";
 import type { ComponentSourceProps } from "@/types/component";
 
 type RegistryFile = { path: string; target?: string };
@@ -42,9 +41,7 @@ export async function ComponentSource({
 
   const files: SourceFile[] = await Promise.all(
     registryFiles.map(async (file, index) => {
-      const raw = convertRegistryPaths(
-        await readFile(path.join(process.cwd(), file.path), "utf8"),
-      );
+      const raw = await readRegistrySource(file);
       const language = path.extname(file.path).slice(1) || "tsx";
       const target = file.target ?? file.path;
       return {

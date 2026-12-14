@@ -389,11 +389,6 @@ html:not(.dark) body:has(.docs-ground) {
   &:has([data-rehype-pretty-code-title]) [data-slot="copy-button"] {
     top: calc(var(--spacing) * 1) !important;
   }
-
-  :where(*[data-tab="code"]) & {
-    border-width: 0px;
-    margin-top: 0;
-  }
 }
 
 .dark [data-rehype-pretty-code-figure] {
