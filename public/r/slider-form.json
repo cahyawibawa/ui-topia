@@ -3,10 +3,10 @@
   "name": "slider-form",
   "description": "Slider in a form",
   "registryDependencies": [
-    "@uitopia/slider",
-    "@uitopia/form",
+    "@uitopia/button",
     "@uitopia/field",
-    "@uitopia/button"
+    "@uitopia/form",
+    "@uitopia/slider"
   ],
   "files": [
     {

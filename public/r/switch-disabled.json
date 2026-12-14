@@ -3,8 +3,8 @@
   "name": "switch-disabled",
   "description": "Disabled switch",
   "registryDependencies": [
-    "@uitopia/switch",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/switch"
   ],
   "files": [
     {

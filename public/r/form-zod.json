@@ -6,9 +6,9 @@
     "zod"
   ],
   "registryDependencies": [
-    "@uitopia/form",
+    "@uitopia/button",
     "@uitopia/field",
-    "@uitopia/button"
+    "@uitopia/form"
   ],
   "files": [
     {

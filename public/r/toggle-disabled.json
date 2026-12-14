@@ -3,7 +3,7 @@
   "name": "toggle-disabled",
   "description": "Disabled toggle",
   "registryDependencies": [
-    "@/toggle"
+    "@uitopia/toggle"
   ],
   "files": [
     {

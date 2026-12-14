@@ -4,11 +4,10 @@
   "title": "Text Loop",
   "description": "Text animation that transitions between multiple items, creating an engaging looping effect",
   "dependencies": [
-    "motion",
     "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/text-loop.json"
+    "@uitopia/text-loop"
   ],
   "files": [
     {

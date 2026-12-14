@@ -2,11 +2,14 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field-form",
   "description": "A number in a form",
+  "dependencies": [
+    "zod"
+  ],
   "registryDependencies": [
-    "@uitopia/number-field",
+    "@uitopia/button",
     "@uitopia/field",
     "@uitopia/form",
-    "@uitopia/button"
+    "@uitopia/number-field"
   ],
   "files": [
     {

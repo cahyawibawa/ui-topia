@@ -2,8 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group-demo",
   "description": "Toggle group",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@/toggle-group"
+    "@uitopia/toggle-group"
   ],
   "files": [
     {

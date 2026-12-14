@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton-demo",
   "description": "Skeleton demo",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@uitopia/avatar",
     "@uitopia/button",

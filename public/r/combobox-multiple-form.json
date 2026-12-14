@@ -3,10 +3,10 @@
   "name": "combobox-multiple-form",
   "description": "Combobox multiple selection form",
   "registryDependencies": [
-    "@uitopia/combobox",
     "@uitopia/button",
-    "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/combobox",
+    "@uitopia/field",
+    "@uitopia/form"
   ],
   "files": [
     {

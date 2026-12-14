@@ -2,6 +2,8 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "icons",
   "dependencies": [
+    "@hugeicons/core-free-icons",
+    "@hugeicons/react",
     "lucide-react"
   ],
   "files": [

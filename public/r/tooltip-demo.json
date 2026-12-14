@@ -3,8 +3,8 @@
   "name": "tooltip-demo",
   "description": "Basic tooltip",
   "registryDependencies": [
-    "@/tooltip",
-    "@/button"
+    "@uitopia/button",
+    "@uitopia/tooltip"
   ],
   "files": [
     {

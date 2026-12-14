@@ -3,7 +3,7 @@
   "name": "toggle-sm",
   "description": "Small toggle",
   "registryDependencies": [
-    "@/toggle"
+    "@uitopia/toggle"
   ],
   "files": [
     {

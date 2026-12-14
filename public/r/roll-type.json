@@ -7,7 +7,7 @@
     "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/use-pause.json"
+    "@uitopia/use-pause"
   ],
   "files": [
     {

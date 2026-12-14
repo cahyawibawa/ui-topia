@@ -4,15 +4,7 @@
   "title": "Button Primary",
   "description": "custom shadcn/ui button.",
   "dependencies": [
-    "@radix-ui/react-slot",
-    "class-variance-authority",
-    "clsx",
-    "react",
-    "tailwind-merge"
-  ],
-  "registryDependencies": [
-    "https://uitopia.vercel.app/r/button.json",
-    "https://uitopia.vercel.app/r/stack.json"
+    "react"
   ],
   "files": [
     {

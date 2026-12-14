@@ -4,12 +4,12 @@
   "title": "Text Reveal",
   "description": "One piece of copy and eight ways to reveal it, from a fade to a cloud of dots that settles into the type. Step through the patterns or replay the current one.",
   "dependencies": [
+    "lucide-react",
     "motion",
-    "react",
-    "lucide-react"
+    "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/utils.json"
+    "@uitopia/utils"
   ],
   "files": [
     {

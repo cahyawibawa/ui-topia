@@ -3,8 +3,8 @@
   "name": "radio-group-card",
   "description": "Card-style radio options",
   "registryDependencies": [
-    "@uitopia/radio-group",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/radio-group"
   ],
   "files": [
     {

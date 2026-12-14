@@ -3,8 +3,8 @@
   "name": "dialog-nested",
   "description": "Dialog with a nested dialog",
   "registryDependencies": [
-    "@uitopia/dialog",
     "@uitopia/button",
+    "@uitopia/dialog",
     "@uitopia/field"
   ],
   "files": [

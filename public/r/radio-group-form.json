@@ -3,11 +3,11 @@
   "name": "radio-group-form",
   "description": "Radio group in a form",
   "registryDependencies": [
-    "@uitopia/radio-group",
+    "@uitopia/button",
     "@uitopia/field",
     "@uitopia/fieldset",
     "@uitopia/form",
-    "@uitopia/button"
+    "@uitopia/radio-group"
   ],
   "files": [
     {

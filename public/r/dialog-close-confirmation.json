@@ -4,10 +4,10 @@
   "description": "Prompt before closing with unsaved changes",
   "registryDependencies": [
     "@uitopia/alert-dialog",
-    "@uitopia/dialog",
     "@uitopia/button",
-    "@uitopia/form",
+    "@uitopia/dialog",
     "@uitopia/field",
+    "@uitopia/form",
     "@uitopia/textarea"
   ],
   "files": [

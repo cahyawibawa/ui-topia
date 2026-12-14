@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge-with-icon",
   "description": "Badge with icon",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
     "@uitopia/badge"
   ],

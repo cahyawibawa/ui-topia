@@ -3,10 +3,10 @@
   "name": "combobox-form",
   "description": "Combobox form",
   "registryDependencies": [
-    "@uitopia/combobox",
     "@uitopia/button",
-    "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/combobox",
+    "@uitopia/field",
+    "@uitopia/form"
   ],
   "files": [
     {

@@ -3,12 +3,15 @@
   "name": "login-05",
   "title": "Login 05",
   "description": "Full Page Login with Icons.",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/button.json",
-    "https://uitopia.vercel.app/r/checkbox.json",
-    "https://uitopia.vercel.app/r/input.json",
-    "https://uitopia.vercel.app/r/label.json",
-    "https://uitopia.vercel.app/r/separator.json"
+    "@uitopia/button",
+    "@uitopia/checkbox",
+    "@uitopia/input",
+    "@uitopia/label",
+    "@uitopia/separator"
   ],
   "files": [
     {

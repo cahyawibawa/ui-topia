@@ -3,10 +3,10 @@
   "name": "textarea-form",
   "description": "Textarea in a form",
   "registryDependencies": [
-    "@uitopia/textarea",
-    "@uitopia/form",
+    "@uitopia/button",
     "@uitopia/field",
-    "@uitopia/button"
+    "@uitopia/form",
+    "@uitopia/textarea"
   ],
   "files": [
     {

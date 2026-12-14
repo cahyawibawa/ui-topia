@@ -3,8 +3,8 @@
   "name": "slider-with-label-value",
   "description": "Slider with label and value",
   "registryDependencies": [
-    "@uitopia/slider",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/slider"
   ],
   "files": [
     {

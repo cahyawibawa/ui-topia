@@ -58,26 +58,13 @@
     {
       "name": "accordion",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/accordion.tsx",
           "type": "registry:ui"
         }
       ]
-    },
-    {
-      "name": "accordion-demo",
-      "description": "Basic accordion",
-      "type": "registry:example",
-      "registryDependencies": ["@uitopia/accordion"],
-      "files": [
-        {
-          "path": "registry/components/accordion-demo.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": ["accordion"]
     },
     {
       "name": "accordion-controlled",
@@ -159,7 +146,8 @@
           "warning": "oklch(0.769 0.188 70.08)",
           "warning-foreground": "oklch(0.828 0.189 84.429)"
         }
-      }
+      },
+      "dependencies": ["class-variance-authority"]
     },
     {
       "name": "alert-demo",
@@ -185,7 +173,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["alert"]
+      "categories": ["alert"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "alert-with-icon-action",
@@ -198,7 +187,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["alert"]
+      "categories": ["alert"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "alert-info",
@@ -211,7 +201,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["alert", "info"]
+      "categories": ["alert", "info"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "alert-success",
@@ -224,7 +215,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["alert", "success"]
+      "categories": ["alert", "success"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "alert-warning",
@@ -237,7 +229,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["alert", "warning"]
+      "categories": ["alert", "warning"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "alert-error",
@@ -250,7 +243,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["alert", "error"]
+      "categories": ["alert", "error"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "alert-dialog",
@@ -279,7 +273,7 @@
     {
       "name": "autocomplete",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": ["@uitopia/input", "@uitopia/scroll-area"],
       "files": [
         {
@@ -429,7 +423,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["autocomplete", "input"]
+      "categories": ["autocomplete", "input"],
+      "dependencies": ["@base-ui/react"]
     },
     {
       "name": "autocomplete-async",
@@ -442,7 +437,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["autocomplete", "input", "async"]
+      "categories": ["autocomplete", "input", "async"],
+      "dependencies": ["@base-ui/react", "lucide-react"]
     },
     {
       "name": "autocomplete-form",
@@ -450,8 +446,9 @@
       "type": "registry:example",
       "registryDependencies": [
         "@uitopia/autocomplete",
-        "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/button",
+        "@uitopia/field",
+        "@uitopia/form"
       ],
       "files": [
         {
@@ -540,7 +537,7 @@
     {
       "name": "badge",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/ui/badge.tsx",
@@ -709,7 +706,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["badge"]
+      "categories": ["badge"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "badge-with-link",
@@ -722,12 +720,13 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["badge"]
+      "categories": ["badge"],
+      "dependencies": ["next"]
     },
     {
       "name": "breadcrumb",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/breadcrumb.tsx",
@@ -739,14 +738,19 @@
       "name": "breadcrumb-demo",
       "description": "Breadcrumb with menu example",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/breadcrumb", "@uitopia/menu"],
+      "registryDependencies": [
+        "@uitopia/breadcrumb",
+        "@uitopia/button",
+        "@uitopia/menu"
+      ],
       "files": [
         {
           "path": "registry/components/breadcrumb-demo.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["breadcrumb", "menu"]
+      "categories": ["breadcrumb", "menu"],
+      "dependencies": ["next"]
     },
     {
       "name": "breadcrumb-custom-separator",
@@ -759,12 +763,13 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["breadcrumb"]
+      "categories": ["breadcrumb"],
+      "dependencies": ["next"]
     },
     {
       "name": "button",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/ui/button.tsx",
@@ -807,19 +812,6 @@
       "categories": ["button"]
     },
     {
-      "name": "button-destructive",
-      "description": "Destructive button",
-      "type": "registry:example",
-      "registryDependencies": ["@uitopia/button"],
-      "files": [
-        {
-          "path": "registry/components/button-destructive.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": ["button", "delete", "destructive"]
-    },
-    {
       "name": "button-destructive-outline",
       "description": "Destructive outline button",
       "type": "registry:example",
@@ -831,19 +823,6 @@
         }
       ],
       "categories": ["button", "delete"]
-    },
-    {
-      "name": "button-outline",
-      "description": "Outline button",
-      "type": "registry:example",
-      "registryDependencies": ["@uitopia/button"],
-      "files": [
-        {
-          "path": "registry/components/button-outline.tsx",
-          "type": "registry:example"
-        }
-      ],
-      "categories": ["button"]
     },
     {
       "name": "button-ghost",
@@ -947,7 +926,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button"]
+      "categories": ["button"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "button-icon-sm",
@@ -960,7 +940,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button"]
+      "categories": ["button"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "button-icon-lg",
@@ -973,7 +954,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button"]
+      "categories": ["button"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "button-with-icon",
@@ -986,7 +968,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button"]
+      "categories": ["button"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "button-with-link",
@@ -999,7 +982,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button"]
+      "categories": ["button"],
+      "dependencies": ["next"]
     },
     {
       "name": "button-loading",
@@ -1012,12 +996,12 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["button", "loading"]
+      "categories": ["button", "loading"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "card",
       "type": "registry:ui",
-      "dependencies": [],
       "files": [
         {
           "path": "registry/ui/card.tsx",
@@ -1030,11 +1014,11 @@
       "description": "Card example with form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/card",
         "@uitopia/button",
-        "@uitopia/select",
+        "@uitopia/card",
+        "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/select"
       ],
       "files": [
         {
@@ -1086,10 +1070,10 @@
       "description": "Checkbox in a form",
       "type": "registry:example",
       "registryDependencies": [
+        "@uitopia/button",
         "@uitopia/checkbox",
         "@uitopia/field",
-        "@uitopia/form",
-        "@uitopia/button"
+        "@uitopia/form"
       ],
       "files": [
         {
@@ -1128,8 +1112,8 @@
       "description": "Checkbox group",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/checkbox-group",
         "@uitopia/checkbox",
+        "@uitopia/checkbox-group",
         "@uitopia/label"
       ],
       "files": [
@@ -1145,8 +1129,8 @@
       "description": "Checkbox group with disabled item",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/checkbox-group",
         "@uitopia/checkbox",
+        "@uitopia/checkbox-group",
         "@uitopia/label"
       ],
       "files": [
@@ -1162,9 +1146,9 @@
       "description": "Checkbox group in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/checkbox-group",
-        "@uitopia/checkbox",
         "@uitopia/button",
+        "@uitopia/checkbox",
+        "@uitopia/checkbox-group",
         "@uitopia/field",
         "@uitopia/fieldset",
         "@uitopia/form"
@@ -1189,8 +1173,8 @@
       "description": "Checkbox group parent with nested children controls",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/checkbox-group",
         "@uitopia/checkbox",
+        "@uitopia/checkbox-group",
         "@uitopia/label"
       ],
       "files": [
@@ -1206,8 +1190,8 @@
       "description": "Checkbox group select/deselect all checkboxes",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/checkbox-group",
         "@uitopia/checkbox",
+        "@uitopia/checkbox-group",
         "@uitopia/label"
       ],
       "files": [
@@ -1253,12 +1237,13 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["collapsible"]
+      "categories": ["collapsible"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "combobox",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": ["@uitopia/input", "@uitopia/scroll-area"],
       "files": [
         {
@@ -1388,24 +1373,25 @@
       "name": "combobox-with-inner-input",
       "description": "Combobox with popup",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/combobox", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/combobox"],
       "files": [
         {
           "path": "registry/components/combobox-with-inner-input.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["combobox", "input"]
+      "categories": ["combobox", "input"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "combobox-form",
       "description": "Combobox form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/combobox",
         "@uitopia/button",
-        "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/combobox",
+        "@uitopia/field",
+        "@uitopia/form"
       ],
       "files": [
         {
@@ -1420,10 +1406,10 @@
       "description": "Combobox multiple selection form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/combobox",
         "@uitopia/button",
-        "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/combobox",
+        "@uitopia/field",
+        "@uitopia/form"
       ],
       "files": [
         {
@@ -1436,7 +1422,7 @@
     {
       "name": "dialog",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/dialog.tsx",
@@ -1449,10 +1435,10 @@
       "description": "Basic dialog",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/dialog",
         "@uitopia/button",
-        "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/dialog",
+        "@uitopia/field",
+        "@uitopia/form"
       ],
       "files": [
         {
@@ -1468,10 +1454,10 @@
       "type": "registry:example",
       "registryDependencies": [
         "@uitopia/alert-dialog",
-        "@uitopia/dialog",
         "@uitopia/button",
-        "@uitopia/form",
+        "@uitopia/dialog",
         "@uitopia/field",
+        "@uitopia/form",
         "@uitopia/textarea"
       ],
       "files": [
@@ -1494,9 +1480,9 @@
       "description": "Open dialog from a menu item",
       "type": "registry:example",
       "registryDependencies": [
+        "@uitopia/button",
         "@uitopia/dialog",
-        "@uitopia/menu",
-        "@uitopia/button"
+        "@uitopia/menu"
       ],
       "files": [
         {
@@ -1511,8 +1497,8 @@
       "description": "Dialog with a nested dialog",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/dialog",
         "@uitopia/button",
+        "@uitopia/dialog",
         "@uitopia/field"
       ],
       "files": [
@@ -1531,20 +1517,22 @@
           "path": "registry/ui/empty.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["class-variance-authority"]
     },
     {
       "name": "empty-demo",
       "description": "Basic empty state with icon",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/empty", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/empty"],
       "files": [
         {
           "path": "registry/components/empty-demo.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["empty"]
+      "categories": ["empty"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "field",
@@ -1582,7 +1570,7 @@
       "name": "field-checkbox",
       "description": "Field with checkbox",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/field", "@uitopia/checkbox"],
+      "registryDependencies": ["@uitopia/checkbox", "@uitopia/field"],
       "files": [
         {
           "path": "registry/components/field-checkbox.tsx",
@@ -1596,9 +1584,9 @@
       "description": "Field with checkbox group",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/field",
-        "@uitopia/checkbox-group",
         "@uitopia/checkbox",
+        "@uitopia/checkbox-group",
+        "@uitopia/field",
         "@uitopia/fieldset"
       ],
       "files": [
@@ -1614,11 +1602,11 @@
       "description": "Complete form built with field",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/field",
-        "@uitopia/select",
+        "@uitopia/button",
         "@uitopia/checkbox",
+        "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/button"
+        "@uitopia/select"
       ],
       "files": [
         {
@@ -1667,7 +1655,7 @@
       "name": "field-autocomplete",
       "description": "Field with autocomplete",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/field", "@uitopia/autocomplete"],
+      "registryDependencies": ["@uitopia/autocomplete", "@uitopia/field"],
       "files": [
         {
           "path": "registry/components/field-autocomplete.tsx",
@@ -1680,7 +1668,7 @@
       "name": "field-combobox",
       "description": "Field with combobox",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/field", "@uitopia/combobox"],
+      "registryDependencies": ["@uitopia/combobox", "@uitopia/field"],
       "files": [
         {
           "path": "registry/components/field-combobox.tsx",
@@ -1693,7 +1681,7 @@
       "name": "field-combobox-multiple",
       "description": "Field with multiple selection combobox",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/field", "@uitopia/combobox"],
+      "registryDependencies": ["@uitopia/combobox", "@uitopia/field"],
       "files": [
         {
           "path": "registry/components/field-combobox-multiple.tsx",
@@ -1721,8 +1709,8 @@
       "type": "registry:example",
       "registryDependencies": [
         "@uitopia/field",
-        "@uitopia/radio-group",
-        "@uitopia/fieldset"
+        "@uitopia/fieldset",
+        "@uitopia/radio-group"
       ],
       "files": [
         {
@@ -1825,7 +1813,7 @@
       "name": "fieldset-demo",
       "description": "Fieldset with legend and labeled fields",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/fieldset", "@uitopia/field"],
+      "registryDependencies": ["@uitopia/field", "@uitopia/fieldset"],
       "files": [
         {
           "path": "registry/components/fieldset-demo.tsx",
@@ -1850,9 +1838,9 @@
       "description": "Input in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/form",
+        "@uitopia/button",
         "@uitopia/field",
-        "@uitopia/button"
+        "@uitopia/form"
       ],
       "files": [
         {
@@ -1867,9 +1855,9 @@
       "description": "Form with zod validation",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/form",
+        "@uitopia/button",
         "@uitopia/field",
-        "@uitopia/button"
+        "@uitopia/form"
       ],
       "dependencies": ["zod"],
       "files": [
@@ -1919,22 +1907,23 @@
       "name": "group-demo",
       "description": "Group example",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/group", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/group"],
       "files": [
         {
           "path": "registry/components/group-demo.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["group"]
+      "categories": ["group"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "group-with-input",
       "description": "Group with input",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/group",
         "@uitopia/button",
+        "@uitopia/group",
         "@uitopia/input"
       ],
       "files": [
@@ -1943,7 +1932,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["group"]
+      "categories": ["group"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "input",
@@ -2038,7 +2028,7 @@
       "name": "input-with-button",
       "description": "Input with button",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/input", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/input"],
       "files": [
         {
           "path": "registry/components/input-with-button.tsx",
@@ -2060,7 +2050,7 @@
     {
       "name": "menu",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/menu.tsx",
@@ -2080,20 +2070,21 @@
       "name": "menu-demo",
       "description": "Basic menu",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-demo.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["menu"]
+      "categories": ["menu"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "menu-checkbox",
       "description": "Menu with checkbox items",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-checkbox.tsx",
@@ -2106,7 +2097,7 @@
       "name": "menu-close-on-click",
       "description": "Close menu when items are clicked",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-close-on-click.tsx",
@@ -2119,7 +2110,7 @@
       "name": "menu-group-labels",
       "description": "Menu items grouped with labels",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-group-labels.tsx",
@@ -2132,7 +2123,7 @@
       "name": "menu-hover",
       "description": "Open the menu on hover",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-hover.tsx",
@@ -2145,20 +2136,21 @@
       "name": "menu-link",
       "description": "Menu items as links",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-link.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["menu", "link"]
+      "categories": ["menu", "link"],
+      "dependencies": ["next"]
     },
     {
       "name": "menu-nested",
       "description": "Menu with submenu",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-nested.tsx",
@@ -2171,7 +2163,7 @@
       "name": "menu-radio-group",
       "description": "Menu with radio options",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/menu", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/menu"],
       "files": [
         {
           "path": "registry/components/menu-radio-group.tsx",
@@ -2246,13 +2238,14 @@
     {
       "name": "number-field",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/number-field.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "registryDependencies": ["@uitopia/label"]
     },
     {
       "name": "number-field-demo",
@@ -2311,10 +2304,10 @@
       "description": "A number in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/number-field",
+        "@uitopia/button",
         "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/button"
+        "@uitopia/number-field"
       ],
       "files": [
         {
@@ -2322,7 +2315,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["number field", "field", "form", "button"]
+      "categories": ["number field", "field", "form", "button"],
+      "dependencies": ["zod"]
     },
     {
       "name": "number-field-with-formatted-value",
@@ -2341,8 +2335,7 @@
       "name": "number-field-with-label",
       "description": "A number field with an external label",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/number-field", "@uitopia/label"],
-      "dependencies": ["@radix-ui/react-label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/number-field"],
       "files": [
         {
           "path": "registry/components/number-field-with-label.tsx",
@@ -2393,7 +2386,7 @@
     {
       "name": "pagination",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "registryDependencies": ["@uitopia/button"],
       "files": [
         {
@@ -2431,11 +2424,11 @@
       "description": "Popover with a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/popover",
         "@uitopia/button",
-        "@uitopia/textarea",
+        "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/popover",
+        "@uitopia/textarea"
       ],
       "files": [
         {
@@ -2449,14 +2442,15 @@
       "name": "popover-with-close",
       "description": "Popover with close button",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/popover", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/popover"],
       "files": [
         {
           "path": "registry/components/popover-with-close.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["popover", "button"]
+      "categories": ["popover", "button"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "preview-card",
@@ -2473,14 +2467,15 @@
       "name": "preview-card-demo",
       "description": "Preview card example",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/preview-card", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/preview-card"],
       "files": [
         {
           "path": "registry/components/preview-card-demo.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["preview card", "button"]
+      "categories": ["preview card", "button"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "progress",
@@ -2547,7 +2542,7 @@
       "name": "radio-group-demo",
       "description": "Basic radio group",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/radio-group", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/radio-group"],
       "files": [
         {
           "path": "registry/components/radio-group-demo.tsx",
@@ -2560,7 +2555,7 @@
       "name": "radio-group-card",
       "description": "Card-style radio options",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/radio-group", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/radio-group"],
       "files": [
         {
           "path": "registry/components/radio-group-card.tsx",
@@ -2573,7 +2568,7 @@
       "name": "radio-group-disabled",
       "description": "Radio group with one option disabled",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/radio-group", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/radio-group"],
       "files": [
         {
           "path": "registry/components/radio-group-disabled.tsx",
@@ -2587,11 +2582,11 @@
       "description": "Radio group in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/radio-group",
+        "@uitopia/button",
         "@uitopia/field",
         "@uitopia/fieldset",
         "@uitopia/form",
-        "@uitopia/button"
+        "@uitopia/radio-group"
       ],
       "files": [
         {
@@ -2605,7 +2600,7 @@
       "name": "radio-group-with-description",
       "description": "Radio options with helper text",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/radio-group", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/radio-group"],
       "files": [
         {
           "path": "registry/components/radio-group-with-description.tsx",
@@ -2667,7 +2662,7 @@
     {
       "name": "select",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/select.tsx",
@@ -2772,9 +2767,9 @@
       "type": "registry:example",
       "registryDependencies": [
         "@uitopia/button",
-        "@uitopia/select",
+        "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/select"
       ],
       "files": [
         {
@@ -2811,8 +2806,7 @@
     {
       "name": "sheet",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@uitopia/dialog"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/sheet.tsx",
@@ -2824,7 +2818,6 @@
       "name": "drawer",
       "type": "registry:ui",
       "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@uitopia/dialog"],
       "files": [
         {
           "path": "registry/ui/drawer.tsx",
@@ -2837,10 +2830,10 @@
       "description": "Basic sheet",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/sheet",
         "@uitopia/button",
+        "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/field"
+        "@uitopia/sheet"
       ],
       "files": [
         {
@@ -2854,7 +2847,7 @@
       "name": "sheet-position",
       "description": "Sheet position",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/sheet", "@uitopia/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/sheet"],
       "files": [
         {
           "path": "registry/components/sheet-position.tsx",
@@ -2900,7 +2893,8 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["skeleton"]
+      "categories": ["skeleton"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "skeleton-only",
@@ -2943,7 +2937,7 @@
       "name": "slider-with-label-value",
       "description": "Slider with label and value",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/slider", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/slider"],
       "files": [
         {
           "path": "registry/components/slider-with-label-value.tsx",
@@ -2983,10 +2977,10 @@
       "description": "Slider in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/slider",
-        "@uitopia/form",
+        "@uitopia/button",
         "@uitopia/field",
-        "@uitopia/button"
+        "@uitopia/form",
+        "@uitopia/slider"
       ],
       "files": [
         {
@@ -3011,7 +3005,7 @@
       "name": "switch-demo",
       "description": "Basic switch",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/switch", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/switch"],
       "files": [
         {
           "path": "registry/components/switch-demo.tsx",
@@ -3024,7 +3018,7 @@
       "name": "switch-disabled",
       "description": "Disabled switch",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/switch", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/switch"],
       "files": [
         {
           "path": "registry/components/switch-disabled.tsx",
@@ -3037,7 +3031,7 @@
       "name": "switch-with-description",
       "description": "Switch with description",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/switch", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/switch"],
       "files": [
         {
           "path": "registry/components/switch-with-description.tsx",
@@ -3050,7 +3044,7 @@
       "name": "switch-card",
       "description": "Card-style switch",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/switch", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/switch"],
       "files": [
         {
           "path": "registry/components/switch-card.tsx",
@@ -3064,10 +3058,10 @@
       "description": "Switch in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/switch",
+        "@uitopia/button",
         "@uitopia/field",
         "@uitopia/form",
-        "@uitopia/button"
+        "@uitopia/switch"
       ],
       "files": [
         {
@@ -3080,7 +3074,6 @@
     {
       "name": "table",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/table.tsx",
@@ -3092,7 +3085,7 @@
       "name": "table-demo",
       "description": "Basic table",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/table", "@uitopia/badge"],
+      "registryDependencies": ["@uitopia/badge", "@uitopia/table"],
       "files": [
         {
           "path": "registry/components/table-demo.tsx",
@@ -3106,9 +3099,9 @@
       "description": "Framed table",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/table",
         "@uitopia/badge",
-        "@uitopia/frame"
+        "@uitopia/frame",
+        "@uitopia/table"
       ],
       "files": [
         {
@@ -3184,7 +3177,6 @@
     {
       "name": "textarea",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/textarea.tsx",
@@ -3248,7 +3240,7 @@
       "name": "textarea-with-label",
       "description": "Textarea labelled with Field",
       "type": "registry:example",
-      "registryDependencies": ["@uitopia/textarea", "@uitopia/label"],
+      "registryDependencies": ["@uitopia/label", "@uitopia/textarea"],
       "files": [
         {
           "path": "registry/components/textarea-with-label.tsx",
@@ -3262,10 +3254,10 @@
       "description": "Textarea in a form",
       "type": "registry:example",
       "registryDependencies": [
-        "@uitopia/textarea",
-        "@uitopia/form",
+        "@uitopia/button",
         "@uitopia/field",
-        "@uitopia/button"
+        "@uitopia/form",
+        "@uitopia/textarea"
       ],
       "files": [
         {
@@ -3278,8 +3270,8 @@
     {
       "name": "toast",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@/button"],
+      "dependencies": ["@base-ui/react", "lucide-react"],
+      "registryDependencies": ["@uitopia/button"],
       "files": [
         {
           "path": "registry/ui/toast.tsx",
@@ -3291,7 +3283,7 @@
       "name": "toast-demo",
       "description": "Status toast",
       "type": "registry:example",
-      "registryDependencies": ["@/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-demo.tsx",
@@ -3304,7 +3296,7 @@
       "name": "toast-loading",
       "description": "Loading toast",
       "type": "registry:example",
-      "registryDependencies": ["@/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-loading.tsx",
@@ -3317,7 +3309,7 @@
       "name": "toast-promise",
       "description": "Drive toasts from promise states",
       "type": "registry:example",
-      "registryDependencies": ["@/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-promise.tsx",
@@ -3330,7 +3322,7 @@
       "name": "toast-with-action",
       "description": "Toast with an action button",
       "type": "registry:example",
-      "registryDependencies": ["@/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-with-action.tsx",
@@ -3343,7 +3335,7 @@
       "name": "toast-with-status",
       "description": "Success toast",
       "type": "registry:example",
-      "registryDependencies": ["@/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-with-status.tsx",
@@ -3356,7 +3348,7 @@
       "name": "toast-heights",
       "description": "Toast with varying heights",
       "type": "registry:example",
-      "registryDependencies": ["@/toast"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/toast"],
       "files": [
         {
           "path": "registry/components/toast-heights.tsx",
@@ -3368,7 +3360,7 @@
     {
       "name": "toggle",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
       "files": [
         {
           "path": "registry/ui/toggle.tsx",
@@ -3379,8 +3371,8 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
-      "registryDependencies": ["@/separator", "@/toggle"],
+      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "registryDependencies": ["@uitopia/separator", "@uitopia/toggle"],
       "files": [
         {
           "path": "registry/ui/toggle-group.tsx",
@@ -3392,7 +3384,7 @@
       "name": "toggle-demo",
       "description": "Basic toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-demo.tsx",
@@ -3405,7 +3397,7 @@
       "name": "toggle-disabled",
       "description": "Disabled toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-disabled.tsx",
@@ -3418,124 +3410,133 @@
       "name": "toggle-group-demo",
       "description": "Toggle group",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-demo.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle"]
+      "categories": ["toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-sm",
       "description": "Toggle group with small toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-sm.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle"]
+      "categories": ["toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-lg",
       "description": "Toggle group with large toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-lg.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle"]
+      "categories": ["toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-outline",
       "description": "Toggle group with outline toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-outline.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle"]
+      "categories": ["toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-outline-with-separator",
       "description": "Toggle group with outline toggles and separator",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-outline-with-separator.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle"]
+      "categories": ["toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-disabled",
       "description": "Disabled toggle group",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-disabled.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle", "disabled"]
+      "categories": ["toggle group", "toggle", "disabled"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-multiple",
       "description": "Toggle group with multiple selection",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-multiple.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle"]
+      "categories": ["toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-group-with-disabled-item",
       "description": "Toggle group with disabled item",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group"],
       "files": [
         {
           "path": "registry/components/toggle-group-with-disabled-item.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle group", "toggle", "disabled"]
+      "categories": ["toggle group", "toggle", "disabled"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-icon-group",
       "description": "Multiple toggles",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-icon-group.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle"]
+      "categories": ["toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toggle-lg",
       "description": "Large toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-lg.tsx",
@@ -3548,7 +3549,7 @@
       "name": "toggle-outline",
       "description": "Outline toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-outline.tsx",
@@ -3561,7 +3562,7 @@
       "name": "toggle-sm",
       "description": "Small toggle",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-sm.tsx",
@@ -3574,14 +3575,15 @@
       "name": "toggle-with-icon",
       "description": "Toggle with icon",
       "type": "registry:example",
-      "registryDependencies": ["@/toggle"],
+      "registryDependencies": ["@uitopia/toggle"],
       "files": [
         {
           "path": "registry/components/toggle-with-icon.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["toggle"]
+      "categories": ["toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "toolbar",
@@ -3599,11 +3601,11 @@
       "description": "Toolbar",
       "type": "registry:example",
       "registryDependencies": [
-        "@/button",
-        "@/select",
-        "@/toggle-group",
-        "@/toolbar",
-        "@/tooltip"
+        "@uitopia/button",
+        "@uitopia/select",
+        "@uitopia/toggle-group",
+        "@uitopia/toolbar",
+        "@uitopia/tooltip"
       ],
       "files": [
         {
@@ -3611,24 +3613,14 @@
           "type": "registry:example"
         }
       ],
-      "categories": ["toolbar", "button", "select", "toggle", "tooltip"]
-    },
-    {
-      "name": "tooltip",
-      "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
-      "files": [
-        {
-          "path": "registry/ui/tooltip.tsx",
-          "type": "registry:ui"
-        }
-      ]
+      "categories": ["toolbar", "button", "select", "toggle", "tooltip"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "tooltip-demo",
       "description": "Basic tooltip",
       "type": "registry:example",
-      "registryDependencies": ["@/tooltip", "@/button"],
+      "registryDependencies": ["@uitopia/button", "@uitopia/tooltip"],
       "files": [
         {
           "path": "registry/components/tooltip-demo.tsx",
@@ -3641,14 +3633,15 @@
       "name": "tooltip-grouped",
       "description": "Toggle group with grouped tooltips",
       "type": "registry:example",
-      "registryDependencies": ["@/tooltip", "@/toggle-group"],
+      "registryDependencies": ["@uitopia/toggle-group", "@uitopia/tooltip"],
       "files": [
         {
           "path": "registry/components/tooltip-grouped.tsx",
           "type": "registry:example"
         }
       ],
-      "categories": ["tooltip", "toggle group", "toggle"]
+      "categories": ["tooltip", "toggle group", "toggle"],
+      "dependencies": ["lucide-react"]
     },
     {
       "name": "sidebar",
@@ -3659,13 +3652,14 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "button",
-        "separator",
-        "sheet",
-        "tooltip",
-        "input",
-        "use-mobile",
-        "skeleton"
+        "@uitopia/button",
+        "@uitopia/input",
+        "@uitopia/separator",
+        "@uitopia/sheet",
+        "@uitopia/skeleton",
+        "@uitopia/tooltip",
+        "@uitopia/use-mobile",
+        "@uitopia/utils"
       ],
       "files": [
         {
@@ -3720,7 +3714,7 @@
     {
       "name": "tooltip",
       "type": "registry:ui",
-      "dependencies": ["@radix-ui/react-tooltip"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/tooltip.tsx",
@@ -3734,17 +3728,7 @@
       "type": "registry:component",
       "title": "Button color",
       "description": "custom shadcn/ui button.",
-      "dependencies": [
-        "@radix-ui/react-slot",
-        "class-variance-authority",
-        "clsx",
-        "react",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json"
-      ],
+      "dependencies": ["react"],
       "files": [
         {
           "type": "registry:component",
@@ -3758,17 +3742,8 @@
       "type": "registry:component",
       "title": "Button Outline",
       "description": "custom shadcn/ui button.",
-      "dependencies": [
-        "@radix-ui/react-slot",
-        "class-variance-authority",
-        "clsx",
-        "react",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json"
-      ],
+      "dependencies": ["react"],
+      "registryDependencies": ["@uitopia/button"],
       "files": [
         {
           "type": "registry:component",
@@ -3782,17 +3757,7 @@
       "type": "registry:component",
       "title": "Button Primary",
       "description": "custom shadcn/ui button.",
-      "dependencies": [
-        "@radix-ui/react-slot",
-        "class-variance-authority",
-        "clsx",
-        "react",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json"
-      ],
+      "dependencies": ["react"],
       "files": [
         {
           "type": "registry:component",
@@ -3806,17 +3771,8 @@
       "type": "registry:component",
       "title": "Button Destructive",
       "description": "custom shadcn/ui button.",
-      "dependencies": [
-        "@radix-ui/react-slot",
-        "class-variance-authority",
-        "clsx",
-        "react",
-        "tailwind-merge"
-      ],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/stack.json"
-      ],
+      "dependencies": ["react"],
+      "registryDependencies": ["@uitopia/button"],
       "files": [
         {
           "type": "registry:component",
@@ -3828,7 +3784,6 @@
     {
       "name": "stack",
       "type": "registry:ui",
-      "dependencies": ["clsx", "tailwind-merge"],
       "files": [
         {
           "type": "registry:ui",
@@ -3840,7 +3795,11 @@
     {
       "name": "icons",
       "type": "registry:component",
-      "dependencies": ["lucide-react"],
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "lucide-react"
+      ],
       "files": [
         {
           "type": "registry:component",
@@ -3897,11 +3856,8 @@
       "type": "registry:component",
       "title": "Action Search Input",
       "description": "Search input that show command menu when focused.",
-      "dependencies": ["lucide-react", "motion", "react", "usehooks-ts"],
-      "registryDependencies": [
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/use-debounce.json"
-      ],
+      "dependencies": ["lucide-react", "motion", "react"],
+      "registryDependencies": ["@uitopia/input", "@uitopia/use-debounce"],
       "files": [
         {
           "type": "registry:component",
@@ -3916,8 +3872,8 @@
       "type": "registry:component",
       "title": "Family Wallets",
       "description": "An interactive interaction from Family wallets interface featuring smooth layout transitions and animations. Each wallet card can expand to show additional details and controls while collapsing others into a compact view.",
-      "dependencies": ["lucide-react", "motion", "react", "usehooks-ts"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/icons.json"],
+      "dependencies": ["motion", "react", "usehooks-ts"],
+      "registryDependencies": ["@uitopia/icons"],
       "files": [
         {
           "type": "registry:component",
@@ -3932,7 +3888,7 @@
       "type": "registry:component",
       "title": "Disc",
       "description": "CD demo component.",
-      "dependencies": ["@number-flow/react", "motion", "react"],
+      "dependencies": ["@number-flow/react", "motion", "next", "react"],
       "files": [
         {
           "type": "registry:component",
@@ -3960,7 +3916,7 @@
       "type": "registry:component",
       "title": "Expandable Tabs",
       "description": "Expandable tabs component.",
-      "dependencies": ["motion", "react", "usehooks-ts"],
+      "dependencies": ["lucide-react", "motion", "react", "usehooks-ts"],
       "files": [
         {
           "type": "registry:component",
@@ -3988,7 +3944,7 @@
       "type": "registry:component",
       "title": "Transaction",
       "description": "Transaction button component.",
-      "dependencies": ["motion", "react", "usehooks-ts"],
+      "dependencies": ["react"],
       "files": [
         {
           "type": "registry:component",
@@ -4002,8 +3958,6 @@
       "type": "registry:component",
       "title": "Paper Fold",
       "description": "A paper folding animation.",
-      "dependencies": ["@remixicon/react", "clsx", "tailwind-merge"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:component",
@@ -4026,7 +3980,8 @@
           "path": "registry/ui/card-stack.tsx"
         }
       ],
-      "categories": ["motion", "react", "tailwindcss"]
+      "categories": ["motion", "react", "tailwindcss"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "smooth-caret",
@@ -4046,7 +4001,8 @@
           "path": "registry/ui/smooth-caret/caret.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "dynamic-island",
@@ -4081,14 +4037,15 @@
           "path": "registry/ui/dynamic-island/digits.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "tear-calendar",
       "type": "registry:ui",
       "title": "Tear Calendar",
       "description": "A tear-off wall calendar, a page a day: pull a page and it tears along the perforation.",
-      "dependencies": ["motion", "react", "react-dom", "lucide-react"],
+      "dependencies": ["lucide-react", "motion", "react", "react-dom"],
       "files": [
         {
           "type": "registry:ui",
@@ -4124,7 +4081,6 @@
       "title": "Forecast List",
       "description": "A week of forecasts as rows of type: point at one and a card of that day's sky rides to it while the word itself takes the weather.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4142,7 +4098,8 @@
           "path": "registry/ui/forecast-list/word.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "photo-stack",
@@ -4150,7 +4107,6 @@
       "title": "Photo Stack",
       "description": "A pile of photos: drag the top one aside to send it to the back, or press any photo to open it as a carousel.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4168,7 +4124,8 @@
           "path": "registry/ui/photo-stack/stack.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "specimen-stack",
@@ -4176,7 +4133,6 @@
       "title": "Specimen Stack",
       "description": "A fan of dark-fantasy relic cards: drag, scroll sideways or use the arrows to browse, and press the card in front to lift it out and turn it over to its data sheet.",
       "dependencies": ["lucide-react", "motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4194,7 +4150,8 @@
           "path": "registry/ui/specimen-stack/specimens.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "morphing-toolbar",
@@ -4202,7 +4159,6 @@
       "title": "Morphing Toolbar",
       "description": "A drawing board with one dark toolbar that morphs into each tool's options, its glyph flying across to become the way back.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4225,7 +4181,8 @@
           "path": "registry/ui/morphing-toolbar/canvas.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "shelf-drop",
@@ -4233,7 +4190,6 @@
       "title": "Shelf Drop",
       "description": "Six prints on a picture ledge: press one and it topples off, in front of the shelf or behind it, growing or shrinking as it falls.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4251,7 +4207,8 @@
           "path": "registry/ui/shelf-drop/throw.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "stamp-collection",
@@ -4259,7 +4216,6 @@
       "title": "Stamp Collection",
       "description": "Three perforated stamps on a table: they lift as you reach, and the one you press comes forward while its print slides under the window.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4282,15 +4238,15 @@
           "path": "registry/ui/stamp-collection/poses.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text Reveal",
       "description": "One piece of copy and eight ways to reveal it, from a fade to a cloud of dots that settles into the type. Step through the patterns or replay the current one.",
-      "dependencies": ["motion", "react", "lucide-react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
+      "dependencies": ["lucide-react", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4308,7 +4264,8 @@
           "path": "registry/ui/text-reveal/assemble.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "sticker-peel",
@@ -4316,7 +4273,6 @@
       "title": "Sticker Peel",
       "description": "Die-cut stickers on a board, in a swappable set: press one and pull and it peels back over itself to show its backing, then lets go and follows your hand.",
       "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/utils.json"],
       "files": [
         {
           "type": "registry:ui",
@@ -4344,7 +4300,8 @@
           "path": "registry/ui/sticker-peel/peel.ts"
         }
       ],
-      "categories": ["motion", "react"]
+      "categories": ["motion", "react"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "stack-type",
@@ -4352,7 +4309,7 @@
       "title": "Stack Type",
       "description": "One line of capitals stacked nine deep on a drum, every letter draining to one solid row on its own beat while the outlined echoes scramble.",
       "dependencies": ["react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4378,7 +4335,7 @@
       "title": "Warp Type",
       "description": "Six short sentences, half a second each, where the verb bends its own letters.",
       "dependencies": ["react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4404,7 +4361,7 @@
       "title": "Roll Type",
       "description": "Short phrases taking turns word by word, each word rolling up off an unseen drum through glass as the next phrase rolls in.",
       "dependencies": ["react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4430,7 +4387,7 @@
       "title": "Shutter Type",
       "description": "Type seen through a rolling shutter: whatever moves tears into sliding bands, whatever is still stays whole.",
       "dependencies": ["react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4456,7 +4413,7 @@
       "title": "Smear Type",
       "description": "Two lines of heavy capitals uncovered by a glowing cloud, smeared sideways while half hidden, over churning ribbons and streaks of ink.",
       "dependencies": ["react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/use-pause.json"],
+      "registryDependencies": ["@uitopia/use-pause"],
       "files": [
         {
           "type": "registry:ui",
@@ -4499,15 +4456,16 @@
           "path": "registry/ui/text-loop.tsx"
         }
       ],
-      "categories": ["motion", "react", "tailwindcss"]
+      "categories": ["motion", "react", "tailwindcss"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "text-loop-demo",
       "type": "registry:component",
       "title": "Text Loop",
       "description": "Text animation that transitions between multiple items, creating an engaging looping effect",
-      "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/text-loop.json"],
+      "dependencies": ["react"],
+      "registryDependencies": ["@uitopia/text-loop"],
       "files": [
         {
           "type": "registry:component",
@@ -4528,6 +4486,11 @@
           "type": "registry:component",
           "target": "components/css-box-demo.tsx",
           "path": "registry/components/css-box-demo.tsx"
+        },
+        {
+          "type": "registry:component",
+          "target": "components/css-box.tsx",
+          "path": "registry/components/css-box.tsx"
         }
       ],
       "categories": ["motion", "react", "tailwindcss"]
@@ -4545,15 +4508,16 @@
           "path": "registry/ui/text-type.tsx"
         }
       ],
-      "categories": ["motion", "react", "tailwindcss"]
+      "categories": ["motion", "react", "tailwindcss"],
+      "registryDependencies": ["@uitopia/utils"]
     },
     {
       "name": "text-type-demo",
       "type": "registry:component",
       "title": "Typewriter",
       "description": "text type",
-      "dependencies": ["motion", "react"],
-      "registryDependencies": ["https://uitopia.vercel.app/r/text-type.json"],
+      "dependencies": ["react"],
+      "registryDependencies": ["@uitopia/text-type"],
       "files": [
         {
           "type": "registry:component",
@@ -4569,10 +4533,10 @@
       "title": "Login 03",
       "description": "A simple login form.",
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/card.json",
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/label.json"
+        "@uitopia/button",
+        "@uitopia/card",
+        "@uitopia/input",
+        "@uitopia/label"
       ],
       "meta": {
         "iframeHeight": "auto"
@@ -4596,10 +4560,10 @@
       "title": "Login 04",
       "description": "Simple Login with Social Buttons.",
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/label.json",
-        "https://uitopia.vercel.app/r/separator.json"
+        "@uitopia/button",
+        "@uitopia/input",
+        "@uitopia/label",
+        "@uitopia/separator"
       ],
       "meta": {
         "iframeHeight": "auto"
@@ -4623,11 +4587,11 @@
       "title": "Login 05",
       "description": "Full Page Login with Icons.",
       "registryDependencies": [
-        "https://uitopia.vercel.app/r/button.json",
-        "https://uitopia.vercel.app/r/checkbox.json",
-        "https://uitopia.vercel.app/r/input.json",
-        "https://uitopia.vercel.app/r/label.json",
-        "https://uitopia.vercel.app/r/separator.json"
+        "@uitopia/button",
+        "@uitopia/checkbox",
+        "@uitopia/input",
+        "@uitopia/label",
+        "@uitopia/separator"
       ],
       "meta": {
         "iframeHeight": "auto"
@@ -4643,7 +4607,8 @@
           "type": "registry:component"
         }
       ],
-      "categories": ["authentication"]
+      "categories": ["authentication"],
+      "dependencies": ["lucide-react"]
     }
   ]
 }

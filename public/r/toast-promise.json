@@ -3,7 +3,8 @@
   "name": "toast-promise",
   "description": "Drive toasts from promise states",
   "registryDependencies": [
-    "@/toast"
+    "@uitopia/button",
+    "@uitopia/toast"
   ],
   "files": [
     {

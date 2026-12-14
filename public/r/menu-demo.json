@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu-demo",
   "description": "Basic menu",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/menu",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/menu"
   ],
   "files": [
     {

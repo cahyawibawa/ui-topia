@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover-with-close",
   "description": "Popover with close button",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/popover",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/popover"
   ],
   "files": [
     {

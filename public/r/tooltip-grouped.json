@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip-grouped",
   "description": "Toggle group with grouped tooltips",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@/tooltip",
-    "@/toggle-group"
+    "@uitopia/toggle-group",
+    "@uitopia/tooltip"
   ],
   "files": [
     {

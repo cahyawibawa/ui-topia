@@ -3,7 +3,7 @@
   "name": "toggle-lg",
   "description": "Large toggle",
   "registryDependencies": [
-    "@/toggle"
+    "@uitopia/toggle"
   ],
   "files": [
     {

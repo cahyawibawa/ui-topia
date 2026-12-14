@@ -3,8 +3,8 @@
   "name": "switch-demo",
   "description": "Basic switch",
   "registryDependencies": [
-    "@uitopia/switch",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/switch"
   ],
   "files": [
     {

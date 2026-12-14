@@ -2,12 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field-with-label",
   "description": "A number field with an external label",
-  "dependencies": [
-    "@radix-ui/react-label"
-  ],
   "registryDependencies": [
-    "@uitopia/number-field",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/number-field"
   ],
   "files": [
     {

@@ -3,7 +3,7 @@
   "name": "toggle-demo",
   "description": "Basic toggle",
   "registryDependencies": [
-    "@/toggle"
+    "@uitopia/toggle"
   ],
   "files": [
     {

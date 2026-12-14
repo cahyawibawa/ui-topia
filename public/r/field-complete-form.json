@@ -3,11 +3,11 @@
   "name": "field-complete-form",
   "description": "Complete form built with field",
   "registryDependencies": [
-    "@uitopia/field",
-    "@uitopia/select",
+    "@uitopia/button",
     "@uitopia/checkbox",
+    "@uitopia/field",
     "@uitopia/form",
-    "@uitopia/button"
+    "@uitopia/select"
   ],
   "files": [
     {

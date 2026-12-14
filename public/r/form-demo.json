@@ -3,9 +3,9 @@
   "name": "form-demo",
   "description": "Input in a form",
   "registryDependencies": [
-    "@uitopia/form",
+    "@uitopia/button",
     "@uitopia/field",
-    "@uitopia/button"
+    "@uitopia/form"
   ],
   "files": [
     {

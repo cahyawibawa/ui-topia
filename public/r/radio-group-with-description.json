@@ -3,8 +3,8 @@
   "name": "radio-group-with-description",
   "description": "Radio options with helper text",
   "registryDependencies": [
-    "@uitopia/radio-group",
-    "@uitopia/label"
+    "@uitopia/label",
+    "@uitopia/radio-group"
   ],
   "files": [
     {

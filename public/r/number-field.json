@@ -2,7 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field",
   "dependencies": [
-    "@base-ui/react"
+    "@base-ui/react",
+    "lucide-react"
+  ],
+  "registryDependencies": [
+    "@uitopia/label"
   ],
   "files": [
     {

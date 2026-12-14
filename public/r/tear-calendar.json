@@ -4,10 +4,10 @@
   "title": "Tear Calendar",
   "description": "A tear-off wall calendar, a page a day: pull a page and it tears along the perforation.",
   "dependencies": [
+    "lucide-react",
     "motion",
     "react",
-    "react-dom",
-    "lucide-react"
+    "react-dom"
   ],
   "files": [
     {

@@ -19,7 +19,10 @@
     "check": "biome check --fix .",
     "shadcn": "bun x shadcn@latest add",
     "previews": "node scripts/record-previews.mjs",
-    "registry:build": "shadcn build"
+    "registry:build": "shadcn build",
+    "check:registry": "node scripts/check-registry.mjs",
+    "check:demos": "node scripts/check-demos.mjs",
+    "start": "next start"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",
@@ -67,7 +70,8 @@
     "playwright-core": "^1.66.0",
     "postcss": "^8.5.35",
     "tailwindcss": "^4.3.5",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "wait-on": "^9.5.1"
   },
   "overrides": {
     "csstype": "3.1.3"

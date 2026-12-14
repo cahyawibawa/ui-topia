@@ -3,10 +3,10 @@
   "name": "checkbox-form",
   "description": "Checkbox in a form",
   "registryDependencies": [
+    "@uitopia/button",
     "@uitopia/checkbox",
     "@uitopia/field",
-    "@uitopia/form",
-    "@uitopia/button"
+    "@uitopia/form"
   ],
   "files": [
     {

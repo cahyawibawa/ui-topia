@@ -4,8 +4,8 @@
   "description": "Field with radio group",
   "registryDependencies": [
     "@uitopia/field",
-    "@uitopia/radio-group",
-    "@uitopia/fieldset"
+    "@uitopia/fieldset",
+    "@uitopia/radio-group"
   ],
   "files": [
     {

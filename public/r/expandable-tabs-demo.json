@@ -4,6 +4,7 @@
   "title": "Expandable Tabs",
   "description": "Expandable tabs component.",
   "dependencies": [
+    "lucide-react",
     "motion",
     "react",
     "usehooks-ts"

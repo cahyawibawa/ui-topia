@@ -4,8 +4,9 @@
   "description": "Autocomplete form",
   "registryDependencies": [
     "@uitopia/autocomplete",
-    "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/button",
+    "@uitopia/field",
+    "@uitopia/form"
   ],
   "files": [
     {

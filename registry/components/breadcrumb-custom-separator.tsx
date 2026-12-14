@@ -18,7 +18,7 @@ export default function BreadcrumbDemo() {
         </BreadcrumbItem>
         <BreadcrumbSeparator> / </BreadcrumbSeparator>
         <BreadcrumbItem>
-          <BreadcrumbLink render={<Link href="/docs/components" />}>
+          <BreadcrumbLink render={<Link href="/docs/ui" />}>
             Components
           </BreadcrumbLink>
         </BreadcrumbItem>

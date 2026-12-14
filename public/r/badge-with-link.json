@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge-with-link",
   "description": "Badge with link",
+  "dependencies": [
+    "next"
+  ],
   "registryDependencies": [
     "@uitopia/badge"
   ],

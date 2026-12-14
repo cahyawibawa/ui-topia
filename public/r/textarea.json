@@ -1,9 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
-  "dependencies": [
-    "@base-ui/react"
-  ],
   "files": [
     {
       "path": "registry/ui/textarea.tsx",

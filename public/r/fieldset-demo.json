@@ -3,8 +3,8 @@
   "name": "fieldset-demo",
   "description": "Fieldset with legend and labeled fields",
   "registryDependencies": [
-    "@uitopia/fieldset",
-    "@uitopia/field"
+    "@uitopia/field",
+    "@uitopia/fieldset"
   ],
   "files": [
     {

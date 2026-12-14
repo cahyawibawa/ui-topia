@@ -7,7 +7,7 @@ import {
 
 export default function AccordionMultipleDemo() {
   return (
-    <Accordion className="w-full max-w-2xl" multiple={true}>
+    <Accordion className="w-full max-w-md" multiple={true}>
       <AccordionItem value="item-1">
         <AccordionTrigger>What is Base UI?</AccordionTrigger>
         <AccordionPanel>

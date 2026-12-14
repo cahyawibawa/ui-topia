@@ -3,8 +3,8 @@
   "name": "field-combobox",
   "description": "Field with combobox",
   "registryDependencies": [
-    "@uitopia/field",
-    "@uitopia/combobox"
+    "@uitopia/combobox",
+    "@uitopia/field"
   ],
   "files": [
     {

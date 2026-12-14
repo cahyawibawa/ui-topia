@@ -3,8 +3,8 @@
   "name": "input-with-button",
   "description": "Input with button",
   "registryDependencies": [
-    "@uitopia/input",
-    "@uitopia/button"
+    "@uitopia/button",
+    "@uitopia/input"
   ],
   "files": [
     {

@@ -3,8 +3,8 @@
   "name": "checkbox-group-demo",
   "description": "Checkbox group",
   "registryDependencies": [
-    "@uitopia/checkbox-group",
     "@uitopia/checkbox",
+    "@uitopia/checkbox-group",
     "@uitopia/label"
   ],
   "files": [

@@ -2,6 +2,9 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "autocomplete-limit",
   "description": "Autocomplete with limited number of results",
+  "dependencies": [
+    "@base-ui/react"
+  ],
   "registryDependencies": [
     "@uitopia/autocomplete"
   ],

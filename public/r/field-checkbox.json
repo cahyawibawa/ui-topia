@@ -3,8 +3,8 @@
   "name": "field-checkbox",
   "description": "Field with checkbox",
   "registryDependencies": [
-    "@uitopia/field",
-    "@uitopia/checkbox"
+    "@uitopia/checkbox",
+    "@uitopia/field"
   ],
   "files": [
     {

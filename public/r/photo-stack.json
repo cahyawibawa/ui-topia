@@ -9,7 +9,7 @@
     "react"
   ],
   "registryDependencies": [
-    "https://uitopia.vercel.app/r/utils.json"
+    "@uitopia/utils"
   ],
   "files": [
     {

@@ -2,9 +2,12 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "group-with-input",
   "description": "Group with input",
+  "dependencies": [
+    "lucide-react"
+  ],
   "registryDependencies": [
-    "@uitopia/group",
     "@uitopia/button",
+    "@uitopia/group",
     "@uitopia/input"
   ],
   "files": [

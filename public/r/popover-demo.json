@@ -3,11 +3,11 @@
   "name": "popover-demo",
   "description": "Popover with a form",
   "registryDependencies": [
-    "@uitopia/popover",
     "@uitopia/button",
-    "@uitopia/textarea",
+    "@uitopia/field",
     "@uitopia/form",
-    "@uitopia/field"
+    "@uitopia/popover",
+    "@uitopia/textarea"
   ],
   "files": [
     {
