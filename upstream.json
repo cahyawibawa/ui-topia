@@ -1,9 +1,10 @@
 {
-  "baseUi": { "reviewed": "1.9.0" },
+  "baseUi": {
+    "reviewed": "1.9.0"
+  },
   "planned": {
     "context-menu": "right-click menu, built like our menu wrapper",
     "menubar": "application-style menu bar",
-    "navigation-menu": "site navigation with flyout panels",
     "drawer": "rebuild registry/ui/drawer.tsx on Base UI's drawer instead of Dialog"
   },
   "skipped": {

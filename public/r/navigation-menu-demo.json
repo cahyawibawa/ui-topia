@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-demo",
+  "description": "Navigation menu with two panels and a link",
+  "registryDependencies": [
+    "@uitopia/navigation-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/navigation-menu-demo.tsx",
+      "content": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/registry/ui/navigation-menu\";\n\nconst components = [\n  {\n    title: \"Dialog\",\n    description: \"A window on top of the page that asks for a decision.\",\n  },\n  {\n    title: \"Tabs\",\n    description: \"Switch between views of the same content.\",\n  },\n  {\n    title: \"Tooltip\",\n    description: \"A short hint when you hover or focus an element.\",\n  },\n  {\n    title: \"Menu\",\n    description: \"A list of actions in a dropdown with keyboard navigation.\",\n  },\n];\n\nconst guides = [\"Getting started\", \"Theming\", \"Accessibility\"];\n\nexport default function NavigationMenuDemo() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Components</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid gap-1 sm:w-[28rem] sm:grid-cols-2\">\n              {components.map((item) => (\n                <li key={item.title}>\n                  <NavigationMenuLink href=\"#\">\n                    <span className=\"font-medium\">{item.title}</span>\n                    <span className=\"text-muted-foreground\">\n                      {item.description}\n                    </span>\n                  </NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Guides</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid min-w-48 gap-1\">\n              {guides.map((title) => (\n                <li key={title}>\n                  <NavigationMenuLink href=\"#\">{title}</NavigationMenuLink>\n                </li>\n              ))}\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n\n        <NavigationMenuItem>\n          <NavigationMenuLink href=\"#\" variant=\"bar\">\n            Changelog\n          </NavigationMenuLink>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "navigation-menu"
+  ],
+  "type": "registry:example"
+}

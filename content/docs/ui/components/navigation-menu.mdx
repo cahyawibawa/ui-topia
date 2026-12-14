@@ -1,0 +1,104 @@
+---
+title: Navigation Menu
+description: A collection of links and panels for navigating a site, with one popup that moves and resizes between items.
+
+links:
+  doc: https://base-ui.com/react/components/navigation-menu#api-reference
+---
+
+<ComponentPreview name="navigation-menu-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+<ComponentCli name="navigation-menu" />
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @base-ui/react class-variance-authority lucide-react
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource name="navigation-menu" title="components/ui/navigation-menu.tsx" />
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```tsx
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from "@/components/ui/navigation-menu"
+```
+
+```tsx
+<NavigationMenu>
+  <NavigationMenuList>
+    <NavigationMenuItem>
+      <NavigationMenuTrigger>Components</NavigationMenuTrigger>
+      <NavigationMenuContent>
+        <NavigationMenuLink href="/dialog">Dialog</NavigationMenuLink>
+        <NavigationMenuLink href="/tabs">Tabs</NavigationMenuLink>
+      </NavigationMenuContent>
+    </NavigationMenuItem>
+
+    <NavigationMenuItem>
+      <NavigationMenuLink href="/changelog" variant="bar">
+        Changelog
+      </NavigationMenuLink>
+    </NavigationMenuItem>
+  </NavigationMenuList>
+</NavigationMenu>
+```
+
+`NavigationMenu` renders the shared popup for you, so there is no viewport or portal to place. Move between two triggers and the popup glides and resizes to fit the next panel, while the panel slides in the direction you moved. With reduced motion it only fades.
+
+## Props
+
+### NavigationMenu
+
+| Prop         | Type                                | Default    | Description                                                    |
+| ------------ | ----------------------------------- | ---------- | -------------------------------------------------------------- |
+| `align`      | `"start" \| "center" \| "end"`      | `"center"` | How the popup lines up with the active trigger.                |
+| `sideOffset` | `number`                            | `8`        | Gap between the bar and the popup, in pixels.                  |
+| `delay`      | `number`                            | `50`       | Milliseconds to wait before opening on hover.                  |
+| `closeDelay` | `number`                            | `50`       | Milliseconds to wait before closing after the pointer leaves.  |
+
+### NavigationMenuLink
+
+| Prop      | Type                | Default  | Description                                                                         |
+| --------- | ------------------- | -------- | ----------------------------------------------------------------------------------- |
+| `variant` | `"item" \| "bar"`   | `"item"` | `item` is a row inside a panel. `bar` looks like a trigger, for links in the bar.   |
+| `active`  | `boolean`           | `false`  | Marks the link as the current page.                                                 |
+
+## Examples
+
+### With an active link
+
+<ComponentPreview name="navigation-menu-simple" />

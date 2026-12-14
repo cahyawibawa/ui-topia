@@ -31,6 +31,7 @@
         "@uitopia/input",
         "@uitopia/label",
         "@uitopia/menu",
+        "@uitopia/navigation-menu",
         "@uitopia/meter",
         "@uitopia/number-field",
         "@uitopia/pagination",
@@ -2171,6 +2172,47 @@
         }
       ],
       "categories": ["menu", "radio"]
+    },
+    {
+      "name": "navigation-menu",
+      "type": "registry:ui",
+      "dependencies": [
+        "@base-ui/react",
+        "lucide-react",
+        "class-variance-authority"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/navigation-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "navigation-menu-demo",
+      "description": "Navigation menu with two panels and a link",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/navigation-menu"],
+      "files": [
+        {
+          "path": "registry/components/navigation-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["navigation-menu"]
+    },
+    {
+      "name": "navigation-menu-simple",
+      "description": "Navigation menu with one panel and an active link",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/navigation-menu"],
+      "files": [
+        {
+          "path": "registry/components/navigation-menu-simple.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["navigation-menu"]
     },
     {
       "name": "meter",
