@@ -119,10 +119,9 @@ export async function GET(request: Request) {
                 lineHeight: 1.1,
                 letterSpacing: "-0.04em",
                 color: "#0b1b3a",
-                lineClamp: 2,
               }}
             >
-              {title}
+              {clamp(title, 60)}
             </div>
             <div
               tw="flex mt-4"
@@ -131,7 +130,6 @@ export async function GET(request: Request) {
                 fontSize: 22,
                 lineHeight: 1.5,
                 color: "#4b5b78",
-                lineClamp: 3,
               }}
             >
               {clamp(description, 110)}

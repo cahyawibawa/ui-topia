@@ -7,9 +7,9 @@ import {
 import { MobileNav } from "@/components/docs/mobile-nav";
 import { GroupTabs, type NavGroup, SidebarNav } from "@/components/docs/nav";
 import { DocsSearch } from "@/components/docs/search";
+import { Logo } from "@/components/logo";
 import { siteConfig } from "@/config/site";
 import { getGroups, getSearchIndex, getSections, isNew } from "@/lib/docs";
-import { Icons } from "@/registry/components/icons";
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   const groups: NavGroup[] = getGroups().map((group) => ({
@@ -55,7 +55,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <div className="flex items-center gap-4">
           <Link className="flex items-center gap-1.5" href="/">
-            <Icons.logo aria-hidden="true" className="size-5" />
+            <Logo aria-hidden="true" className="size-5" />
             <span className="font-semibold text-sm">{siteConfig.name}</span>
           </Link>
         </div>
