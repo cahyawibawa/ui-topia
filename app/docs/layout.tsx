@@ -7,6 +7,7 @@ import {
 import { MobileNav } from "@/components/docs/mobile-nav";
 import { GroupTabs, type NavGroup, SidebarNav } from "@/components/docs/nav";
 import { DocsSearch } from "@/components/docs/search";
+import { Logo } from "@/components/logo";
 import { siteConfig } from "@/config/site";
 import { getGroups, getSearchIndex, getSections, isNew } from "@/lib/docs";
 
@@ -53,11 +54,9 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           <div className="header-tint" />
         </div>
         <div className="flex items-center gap-4">
-          <Link className="flex items-center gap-2" href="/">
+          <Link className="flex items-center gap-1.5" href="/">
+            <Logo aria-hidden="true" className="size-5" />
             <span className="font-semibold text-sm">{siteConfig.name}</span>
-            <span className="select-none rounded-full bg-secondary px-1.5 py-px font-medium text-[10px]">
-              beta
-            </span>
           </Link>
         </div>
         <div className="col-start-2">

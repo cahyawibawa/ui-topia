@@ -6,6 +6,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Fragment, type RefObject, useEffect, useRef, useState } from "react";
+import { Logo } from "@/components/logo";
 import { CRITTERS } from "./critters/critters";
 import { youngSerif } from "./fonts";
 import { PixelScan } from "./pixel-scan";
@@ -34,7 +35,8 @@ export function LandingHero() {
       className={`${youngSerif.variable} relative isolate flex h-svh min-h-[30rem] touch-none flex-col overflow-hidden`}
       ref={rootRef}
     >
-      <header className="relative z-10 flex items-center px-4 pt-4 sm:px-6">
+      <header className="relative z-10 flex items-center gap-1.5 px-4 pt-4 sm:px-6">
+        <Logo aria-hidden="true" className="size-5 text-foreground" />
         <span className="font-semibold text-foreground text-sm tracking-tight">
           ui/topia
         </span>
