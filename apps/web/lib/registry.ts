@@ -10,6 +10,7 @@ export interface RegistryItem {
     path: string;
     content?: string;
     type?: string;
+    target?: string;
   }>;
   dependencies?: string[];
   registryDependencies?: string[];
