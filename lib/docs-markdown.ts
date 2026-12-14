@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { siteConfig } from "@/config/site";
 import {
@@ -9,7 +8,7 @@ import {
   getSections,
   publishedDocs,
 } from "@/lib/docs";
-import { convertRegistryPaths, getComponentsByName } from "@/lib/registry";
+import { getComponentsByName, readRegistrySource } from "@/lib/registry";
 
 const fence = (code: string, language = "") =>
   `\`\`\`${language}\n${code.trimEnd()}\n\`\`\``;
@@ -25,9 +24,7 @@ async function sourceOf(tag: string) {
 
   const blocks = await Promise.all(
     files.map(async (file, index) => {
-      const code = convertRegistryPaths(
-        await readFile(path.join(process.cwd(), file.path), "utf8"),
-      );
+      const code = await readRegistrySource(file);
       const target = (index === 0 && title) || file.target || file.path;
       return `${target}\n\n${fence(code, path.extname(file.path).slice(1) || "tsx")}`;
     }),

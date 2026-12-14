@@ -57,7 +57,7 @@ export async function ComponentPreview({
           keepMounted
           data-slot="code"
           value="code"
-          className="h-[350px] rounded-xl"
+          className="h-[350px] flex-none rounded-xl"
         >
           {code ? (
             <CodeBlock fullHeight showLineNumbers code={code} language="tsx" />
