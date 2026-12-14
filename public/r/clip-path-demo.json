@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "clip-path-demo",
-  "type": "registry:component",
   "title": "Clip Path",
   "description": "Clip path component.",
   "dependencies": [
@@ -15,5 +14,6 @@
       "type": "registry:component",
       "target": "components/clip-path-demo.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

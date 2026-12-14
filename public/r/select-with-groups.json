@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "select-with-groups",
-  "type": "registry:example",
   "description": "Select items grouped with labels",
   "registryDependencies": [
     "@uitopia/select"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "select"
-  ]
+  ],
+  "type": "registry:example"
 }

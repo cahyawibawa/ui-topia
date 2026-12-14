@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "combobox-with-clear",
-  "type": "registry:example",
   "description": "Combobox with clear button",
   "registryDependencies": [
     "@uitopia/combobox"
@@ -16,5 +15,6 @@
   "categories": [
     "combobox",
     "input"
-  ]
+  ],
+  "type": "registry:example"
 }

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sticker-peel",
-  "type": "registry:ui",
   "title": "Sticker Peel",
   "description": "Die-cut stickers on a board, in a swappable set: press one and pull and it peels back over itself to show its backing, then lets go and follows your hand.",
   "dependencies": [
@@ -46,5 +45,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

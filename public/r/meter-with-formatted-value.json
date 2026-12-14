@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "meter-with-formatted-value",
-  "type": "registry:example",
   "description": "Meter with a custom formatted value",
   "registryDependencies": [
     "@uitopia/meter"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "meter"
-  ]
+  ],
+  "type": "registry:example"
 }

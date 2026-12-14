@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog as DrawerPrimitive } from "@base-ui-components/react/dialog";
+import { Dialog as DrawerPrimitive } from "@base-ui/react/dialog";
 
 import { cn } from "@/lib/utils";
 

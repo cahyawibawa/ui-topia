@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "number-field-disabled",
-  "type": "registry:example",
   "description": "A disabled number field",
   "registryDependencies": [
     "@uitopia/number-field"
@@ -17,5 +16,6 @@
     "number field",
     "disabled",
     "label"
-  ]
+  ],
+  "type": "registry:example"
 }

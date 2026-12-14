@@ -58,7 +58,7 @@
     {
       "name": "accordion",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/accordion.tsx",
@@ -255,7 +255,7 @@
     {
       "name": "alert-dialog",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/alert-dialog.tsx",
@@ -279,7 +279,7 @@
     {
       "name": "autocomplete",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@uitopia/input", "@uitopia/scroll-area"],
       "files": [
         {
@@ -464,7 +464,7 @@
     {
       "name": "avatar",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/avatar.tsx",
@@ -540,7 +540,7 @@
     {
       "name": "badge",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/badge.tsx",
@@ -727,7 +727,7 @@
     {
       "name": "breadcrumb",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/breadcrumb.tsx",
@@ -764,7 +764,7 @@
     {
       "name": "button",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/button.tsx",
@@ -1047,7 +1047,7 @@
     {
       "name": "checkbox",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/checkbox.tsx",
@@ -1115,7 +1115,7 @@
     {
       "name": "checkbox-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/checkbox-group.tsx",
@@ -1234,7 +1234,7 @@
     {
       "name": "collapsible",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/collapsible.tsx",
@@ -1258,7 +1258,7 @@
     {
       "name": "combobox",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@uitopia/input", "@uitopia/scroll-area"],
       "files": [
         {
@@ -1436,7 +1436,7 @@
     {
       "name": "dialog",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/dialog.tsx",
@@ -1549,7 +1549,7 @@
     {
       "name": "field",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/field.tsx",
@@ -1813,7 +1813,7 @@
     {
       "name": "fieldset",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/fieldset.tsx",
@@ -1837,7 +1837,7 @@
     {
       "name": "form",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/form.tsx",
@@ -1906,7 +1906,7 @@
     {
       "name": "group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@uitopia/separator"],
       "files": [
         {
@@ -1948,7 +1948,7 @@
     {
       "name": "input",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/input.tsx",
@@ -2060,7 +2060,7 @@
     {
       "name": "menu",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/menu.tsx",
@@ -2183,7 +2183,7 @@
     {
       "name": "meter",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/meter.tsx",
@@ -2246,7 +2246,7 @@
     {
       "name": "number-field",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/number-field.tsx",
@@ -2393,7 +2393,7 @@
     {
       "name": "pagination",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@uitopia/button"],
       "files": [
         {
@@ -2418,7 +2418,7 @@
     {
       "name": "popover",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/popover.tsx",
@@ -2461,7 +2461,7 @@
     {
       "name": "preview-card",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/preview-card.tsx",
@@ -2485,7 +2485,7 @@
     {
       "name": "progress",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/progress.tsx",
@@ -2535,7 +2535,7 @@
     {
       "name": "radio-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/radio-group.tsx",
@@ -2617,7 +2617,7 @@
     {
       "name": "scroll-area",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/scroll-area.tsx",
@@ -2667,7 +2667,7 @@
     {
       "name": "select",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/select.tsx",
@@ -2787,7 +2787,7 @@
     {
       "name": "separator",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/separator.tsx",
@@ -2811,7 +2811,7 @@
     {
       "name": "sheet",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@uitopia/dialog"],
       "files": [
         {
@@ -2823,7 +2823,7 @@
     {
       "name": "drawer",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@uitopia/dialog"],
       "files": [
         {
@@ -2918,7 +2918,7 @@
     {
       "name": "slider",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/slider.tsx",
@@ -2999,7 +2999,7 @@
     {
       "name": "switch",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/switch.tsx",
@@ -3080,7 +3080,7 @@
     {
       "name": "table",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/table.tsx",
@@ -3121,7 +3121,7 @@
     {
       "name": "tabs",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/tabs.tsx",
@@ -3184,7 +3184,7 @@
     {
       "name": "textarea",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/textarea.tsx",
@@ -3278,7 +3278,7 @@
     {
       "name": "toast",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@/button"],
       "files": [
         {
@@ -3368,7 +3368,7 @@
     {
       "name": "toggle",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/toggle.tsx",
@@ -3379,7 +3379,7 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "registryDependencies": ["@/separator", "@/toggle"],
       "files": [
         {
@@ -3586,7 +3586,7 @@
     {
       "name": "toolbar",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/toolbar.tsx",
@@ -3616,7 +3616,7 @@
     {
       "name": "tooltip",
       "type": "registry:ui",
-      "dependencies": ["@base-ui-components/react"],
+      "dependencies": ["@base-ui/react"],
       "files": [
         {
           "path": "registry/ui/tooltip.tsx",
@@ -3654,7 +3654,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "dependencies": [
-        "@base-ui-components/react",
+        "@base-ui/react",
         "class-variance-authority",
         "lucide-react"
       ],

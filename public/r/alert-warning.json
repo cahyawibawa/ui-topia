@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-warning",
-  "type": "registry:example",
   "description": "Warning alert",
   "registryDependencies": [
     "@uitopia/alert"
@@ -16,5 +15,6 @@
   "categories": [
     "alert",
     "warning"
-  ]
+  ],
+  "type": "registry:example"
 }

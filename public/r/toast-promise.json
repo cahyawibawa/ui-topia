@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toast-promise",
-  "type": "registry:example",
   "description": "Drive toasts from promise states",
   "registryDependencies": [
     "@/toast"
@@ -16,5 +15,6 @@
   "categories": [
     "toast",
     "button"
-  ]
+  ],
+  "type": "registry:example"
 }

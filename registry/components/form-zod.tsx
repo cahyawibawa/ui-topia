@@ -40,7 +40,6 @@ async function submitForm(event: React.FormEvent<HTMLFormElement>) {
 export default function FormZodDemo() {
   const [loading, setLoading] = React.useState(false);
   const [errors, setErrors] = React.useState<Errors>({});
-  const handleClearErrors = (next: Errors) => setErrors(next);
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     const formEl = event.currentTarget;
@@ -60,12 +59,7 @@ export default function FormZodDemo() {
   };
 
   return (
-    <Form
-      className="max-w-64"
-      errors={errors}
-      onClearErrors={handleClearErrors}
-      onSubmit={onSubmit}
-    >
+    <Form className="max-w-64" errors={errors} onSubmit={onSubmit}>
       <Field name="name">
         <FieldLabel>Name</FieldLabel>
         <FieldControl placeholder="Enter name" disabled={loading} />

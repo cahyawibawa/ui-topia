@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dynamic-island",
-  "type": "registry:ui",
   "title": "Dynamic Island",
   "description": "A phone's Dynamic Island running live activities: a timer, a song, a call, a charger and the silent switch, each its own shape on springs.",
   "dependencies": [
@@ -43,5 +42,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

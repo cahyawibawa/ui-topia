@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "button-color",
-  "type": "registry:component",
   "title": "Button color",
   "description": "custom shadcn/ui button.",
   "dependencies": [
@@ -22,5 +21,6 @@
       "type": "registry:component",
       "target": "components/button-color.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

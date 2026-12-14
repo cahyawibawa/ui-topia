@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "expandable-tabs-demo",
-  "type": "registry:component",
   "title": "Expandable Tabs",
   "description": "Expandable tabs component.",
   "dependencies": [
@@ -16,5 +15,6 @@
       "type": "registry:component",
       "target": "components/expandable-tabs-demo.tsx"
     }
-  ]
+  ],
+  "type": "registry:component"
 }

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "switch-form",
-  "type": "registry:example",
   "description": "Switch in a form",
   "registryDependencies": [
     "@uitopia/switch",
@@ -21,5 +20,6 @@
     "form",
     "field",
     "button"
-  ]
+  ],
+  "type": "registry:example"
 }

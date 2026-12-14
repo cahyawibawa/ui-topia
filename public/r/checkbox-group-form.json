@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "checkbox-group-form",
-  "type": "registry:example",
   "description": "Checkbox group in a form",
   "registryDependencies": [
     "@uitopia/checkbox-group",
@@ -25,5 +24,6 @@
     "button",
     "field",
     "fieldset"
-  ]
+  ],
+  "type": "registry:example"
 }

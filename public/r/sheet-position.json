@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sheet-position",
-  "type": "registry:example",
   "description": "Sheet position",
   "registryDependencies": [
     "@uitopia/sheet",
@@ -16,5 +15,6 @@
   ],
   "categories": [
     "sheet"
-  ]
+  ],
+  "type": "registry:example"
 }

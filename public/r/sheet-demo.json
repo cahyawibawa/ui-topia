@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "sheet-demo",
-  "type": "registry:example",
   "description": "Basic sheet",
   "registryDependencies": [
     "@uitopia/sheet",
@@ -19,5 +18,6 @@
   "categories": [
     "sheet",
     "dialog"
-  ]
+  ],
+  "type": "registry:example"
 }

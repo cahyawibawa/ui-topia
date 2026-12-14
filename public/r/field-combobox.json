@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "field-combobox",
-  "type": "registry:example",
   "description": "Field with combobox",
   "registryDependencies": [
     "@uitopia/field",
@@ -19,5 +18,6 @@
     "input",
     "combobox",
     "label"
-  ]
+  ],
+  "type": "registry:example"
 }

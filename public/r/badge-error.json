@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "badge-error",
-  "type": "registry:example",
   "description": "Error badge",
   "registryDependencies": [
     "@uitopia/badge"
@@ -16,5 +15,6 @@
   "categories": [
     "badge",
     "error"
-  ]
+  ],
+  "type": "registry:example"
 }

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tear-calendar",
-  "type": "registry:ui",
   "title": "Tear Calendar",
   "description": "A tear-off wall calendar, a page a day: pull a page and it tears along the perforation.",
   "dependencies": [
@@ -45,5 +44,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

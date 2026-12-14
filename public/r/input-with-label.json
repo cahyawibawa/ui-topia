@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "input-with-label",
-  "type": "registry:example",
   "description": "Input with label",
   "registryDependencies": [
     "@uitopia/input",
@@ -17,5 +16,6 @@
   "categories": [
     "input",
     "label"
-  ]
+  ],
+  "type": "registry:example"
 }

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "roll-type",
-  "type": "registry:ui",
   "title": "Roll Type",
   "description": "Short phrases taking turns word by word, each word rolling up off an unseen drum through glass as the next phrase rolls in.",
   "dependencies": [
@@ -34,5 +33,6 @@
     "motion",
     "react",
     "type"
-  ]
+  ],
+  "type": "registry:ui"
 }

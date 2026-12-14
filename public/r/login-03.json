@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "login-03",
-  "type": "registry:block",
   "title": "Login 03",
   "description": "A simple login form.",
   "registryDependencies": [
@@ -28,5 +27,6 @@
   },
   "categories": [
     "authentication"
-  ]
+  ],
+  "type": "registry:block"
 }

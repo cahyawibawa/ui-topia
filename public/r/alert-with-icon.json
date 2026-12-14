@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "alert-with-icon",
-  "type": "registry:example",
   "description": "Alert with icon",
   "registryDependencies": [
     "@uitopia/alert"
@@ -15,5 +14,6 @@
   ],
   "categories": [
     "alert"
-  ]
+  ],
+  "type": "registry:example"
 }

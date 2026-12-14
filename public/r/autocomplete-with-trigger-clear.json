@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "autocomplete-with-trigger-clear",
-  "type": "registry:example",
   "description": "Autocomplete with trigger and clear buttons",
   "registryDependencies": [
     "@uitopia/autocomplete"
@@ -16,5 +15,6 @@
   "categories": [
     "autocomplete",
     "input"
-  ]
+  ],
+  "type": "registry:example"
 }

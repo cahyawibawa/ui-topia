@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "smooth-caret",
-  "type": "registry:ui",
   "title": "Smooth Caret",
   "description": "A textarea whose caret glides to where it is going instead of jumping, and reveals what you type as it passes.",
   "dependencies": [
@@ -25,5 +24,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }

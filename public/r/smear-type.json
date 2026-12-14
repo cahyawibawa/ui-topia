@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "smear-type",
-  "type": "registry:ui",
   "title": "Smear Type",
   "description": "Two lines of heavy capitals uncovered by a glowing cloud, smeared sideways while half hidden, over churning ribbons and streaks of ink.",
   "dependencies": [
@@ -46,5 +45,6 @@
     "motion",
     "react",
     "type"
-  ]
+  ],
+  "type": "registry:ui"
 }

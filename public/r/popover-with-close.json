@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover-with-close",
-  "type": "registry:example",
   "description": "Popover with close button",
   "registryDependencies": [
     "@uitopia/popover",
@@ -17,5 +16,6 @@
   "categories": [
     "popover",
     "button"
-  ]
+  ],
+  "type": "registry:example"
 }

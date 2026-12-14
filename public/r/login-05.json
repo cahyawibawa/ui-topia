@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "login-05",
-  "type": "registry:block",
   "title": "Login 05",
   "description": "Full Page Login with Icons.",
   "registryDependencies": [
@@ -29,5 +28,6 @@
   },
   "categories": [
     "authentication"
-  ]
+  ],
+  "type": "registry:block"
 }

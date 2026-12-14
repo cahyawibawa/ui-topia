@@ -1,6 +1,6 @@
 "use client";
 
-import { Dialog } from "@base-ui-components/react/dialog";
+import { Dialog } from "@base-ui/react/dialog";
 import { Menu, Search, X } from "lucide-react";
 import { motion, useDragControls, useReducedMotion } from "motion/react";
 import Link from "next/link";

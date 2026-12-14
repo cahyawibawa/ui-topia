@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "menu-hover",
-  "type": "registry:example",
   "description": "Open the menu on hover",
   "registryDependencies": [
     "@uitopia/menu",
@@ -10,11 +9,12 @@
   "files": [
     {
       "path": "registry/components/menu-hover.tsx",
-      "content": "import { Button } from \"@/registry/ui/button\";\nimport { Menu, MenuItem, MenuPopup, MenuTrigger } from \"@/registry/ui/menu\";\n\nexport default function MenuHoverDemo() {\n  return (\n    <Menu openOnHover>\n      <MenuTrigger render={<Button variant=\"outline\" />}>Hover me</MenuTrigger>\n      <MenuPopup>\n        <MenuItem>Item one</MenuItem>\n        <MenuItem>Item two</MenuItem>\n      </MenuPopup>\n    </Menu>\n  );\n}\n",
+      "content": "import { Button } from \"@/registry/ui/button\";\nimport { Menu, MenuItem, MenuPopup, MenuTrigger } from \"@/registry/ui/menu\";\n\nexport default function MenuHoverDemo() {\n  return (\n    <Menu>\n      <MenuTrigger openOnHover render={<Button variant=\"outline\" />}>\n        Hover me\n      </MenuTrigger>\n      <MenuPopup>\n        <MenuItem>Item one</MenuItem>\n        <MenuItem>Item two</MenuItem>\n      </MenuPopup>\n    </Menu>\n  );\n}\n",
       "type": "registry:example"
     }
   ],
   "categories": [
     "menu"
-  ]
+  ],
+  "type": "registry:example"
 }

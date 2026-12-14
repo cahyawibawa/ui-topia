@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "toggle-group-disabled",
-  "type": "registry:example",
   "description": "Disabled toggle group",
   "registryDependencies": [
     "@/toggle-group"
@@ -17,5 +16,6 @@
     "toggle group",
     "toggle",
     "disabled"
-  ]
+  ],
+  "type": "registry:example"
 }

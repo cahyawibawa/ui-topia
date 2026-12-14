@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "radio-group-demo",
-  "type": "registry:example",
   "description": "Basic radio group",
   "registryDependencies": [
     "@uitopia/radio-group",
@@ -17,5 +16,6 @@
   "categories": [
     "radio",
     "label"
-  ]
+  ],
+  "type": "registry:example"
 }

@@ -1,7 +1,6 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "forecast-list",
-  "type": "registry:ui",
   "title": "Forecast List",
   "description": "A week of forecasts as rows of type: point at one and a card of that day's sky rides to it while the word itself takes the weather.",
   "dependencies": [
@@ -35,5 +34,6 @@
   "categories": [
     "motion",
     "react"
-  ]
+  ],
+  "type": "registry:ui"
 }
