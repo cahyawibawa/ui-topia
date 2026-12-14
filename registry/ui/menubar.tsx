@@ -42,8 +42,8 @@ function MenubarTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
     <MenuTrigger
       data-slot="menubar-trigger"
       className={cn(
-        // The bar is rounded-lg with p-1, so its triggers take that radius minus the padding.
-        "relative inline-flex cursor-default select-none items-center justify-center rounded-[calc(var(--radius-lg)-0.25rem)] px-2.5 py-1 font-medium text-sm outline-none transition-[color,background-color,box-shadow] duration-150 pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-popup-open:bg-accent data-disabled:opacity-64",
+        // The bar is rounded-lg with a 1px border and p-1, so its triggers take that radius minus both.
+        "relative inline-flex cursor-default select-none items-center justify-center rounded-[calc(var(--radius-lg)-0.3125rem)] px-2.5 py-1 font-medium text-sm outline-none transition-[color,background-color,box-shadow] duration-150 pointer-coarse:after:absolute pointer-coarse:after:size-full pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring data-disabled:pointer-events-none data-popup-open:bg-accent data-disabled:opacity-64",
         className,
       )}
       {...props}

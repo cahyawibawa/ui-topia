@@ -104,7 +104,7 @@ import {
 </Menubar>
 ```
 
-Open one menu and hovering another trigger switches to it; the arrow keys move between triggers and Escape closes. A `MenubarLabel` has to sit inside a `MenubarGroup`, as in the Menu, or opening the menu throws.
+Open one menu and hovering another trigger switches to it; the arrow keys move between triggers and Escape closes. A `MenubarLabel` has to sit inside a `MenubarGroup`, as in the Menu, or opening the menu throws. The bar is styled as a horizontal row; a vertical bar is not styled, and its menus would still open below it.
 
 ## Props
 
@@ -112,7 +112,6 @@ Open one menu and hovering another trigger switches to it; the arrow keys move b
 
 | Prop          | Type                           | Default        | Description                                                            |
 | ------------- | ------------------------------ | -------------- | ---------------------------------------------------------------------- |
-| `orientation` | `"horizontal" \| "vertical"`   | `"horizontal"` | The direction the arrow keys move between triggers.                    |
 | `loopFocus`   | `boolean`                      | `true`         | Whether the arrow keys wrap from the last trigger back to the first.   |
 | `modal`       | `boolean`                      | `true`         | Whether an open menu blocks interaction with the rest of the page.     |
 | `disabled`    | `boolean`                      | `false`        | Disables every menu in the bar.                                        |
