@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "drawer-snap-points",
-  "description": "Drawer that snaps between a short and a full height",
+  "description": "Drawer that snaps between a short and an expanded height",
   "registryDependencies": [
     "@uitopia/button",
     "@uitopia/drawer"

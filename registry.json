@@ -2947,7 +2947,7 @@
     },
     {
       "name": "drawer-snap-points",
-      "description": "Drawer that snaps between a short and a full height",
+      "description": "Drawer that snaps between a short and an expanded height",
       "type": "registry:example",
       "registryDependencies": ["@uitopia/button", "@uitopia/drawer"],
       "files": [

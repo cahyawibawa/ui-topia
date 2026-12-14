@@ -94,9 +94,9 @@ Give the root `snapPoints` to let the drawer rest at more than one height. Numbe
 | `defaultOpen`      | `boolean`                               | `false` | Whether the drawer starts open.                                      |
 | `onOpenChange`     | `(open: boolean) => void`               | -       | Called when the drawer opens or closes.                              |
 | `snapPoints`       | `(number \| string)[]`                  | -       | Heights the drawer can rest at.                                      |
-| `defaultSnapPoint` | `number \| string`                      | -       | The snap point it opens at.                                          |
+| `defaultSnapPoint` | `number \| string \| null`           | -       | The snap point it opens at.                                          |
 | `snapPoint`        | `number \| string \| null`              | -       | The current snap point, to control it.                               |
-| `onSnapPointChange`| `(snapPoint) => void`                   | -       | Called when the drawer settles on another snap point.                |
+| `onSnapPointChange`| `(snapPoint: number \| string \| null, eventDetails) => void` | - | Called when the drawer settles on another snap point.      |
 
 ## Migrating from the previous Drawer
 
