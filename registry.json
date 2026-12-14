@@ -20,6 +20,7 @@
         "@uitopia/checkbox-group",
         "@uitopia/collapsible",
         "@uitopia/combobox",
+        "@uitopia/context-menu",
         "@uitopia/dialog",
         "@uitopia/drawer",
         "@uitopia/empty",
@@ -1419,6 +1420,44 @@
         }
       ],
       "categories": ["combobox", "input", "form", "multiple"]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react"],
+      "registryDependencies": ["@uitopia/menu"],
+      "files": [
+        {
+          "path": "registry/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu-demo",
+      "description": "Context menu with shortcuts, a submenu and a destructive item",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/context-menu"],
+      "files": [
+        {
+          "path": "registry/components/context-menu-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["context-menu"]
+    },
+    {
+      "name": "context-menu-checkbox",
+      "description": "Context menu with checkbox and radio items",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/context-menu"],
+      "files": [
+        {
+          "path": "registry/components/context-menu-checkbox.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["context-menu"]
     },
     {
       "name": "dialog",
