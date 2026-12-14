@@ -54,7 +54,7 @@ function DrawerContent({
           className={cn(
             // A solid shadow below the popup fills the gap if it is pulled up past its resting height,
             // and unlike padding it does not add to the popup's height, so snap points mean what they say.
-            "max-h-[80dvh] w-full touch-auto overflow-y-auto overscroll-contain rounded-t-xl border border-b-0 bg-background pb-[env(safe-area-inset-bottom,0px)] text-foreground shadow-[0_3rem_0_0_var(--background)] outline-none",
+            "flex max-h-[80dvh] w-full touch-auto flex-col overflow-y-auto overscroll-contain rounded-t-xl border border-b-0 bg-background pb-[env(safe-area-inset-bottom,0px)] text-foreground shadow-[0_3rem_0_0_var(--background)] outline-none",
             // Follows the finger while swiping, and rests at the current snap point.
             "transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] [transform:translateY(calc(var(--drawer-snap-point-offset,0px)+var(--drawer-swipe-movement-y)))] data-swiping:select-none data-ending-style:duration-[calc(var(--drawer-swipe-strength)*400ms)] data-swiping:duration-0",
             "data-ending-style:[transform:translateY(100%)] data-starting-style:[transform:translateY(100%)]",
@@ -67,7 +67,7 @@ function DrawerContent({
           <div className="mx-auto mt-3 h-1.5 w-12 shrink-0 rounded-full bg-muted" />
           <DrawerPrimitive.Content
             data-slot="drawer-body"
-            className="mx-auto w-full max-w-lg"
+            className="mx-auto flex w-full max-w-lg flex-1 flex-col"
           >
             {children}
           </DrawerPrimitive.Content>
