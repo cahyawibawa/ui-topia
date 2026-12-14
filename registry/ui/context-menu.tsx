@@ -5,9 +5,10 @@ import type { Menu as MenuPrimitive } from "@base-ui/react/menu";
 
 import { cn } from "@/lib/utils";
 
-// The popup, items, checkboxes, radios and submenus are the same parts as in a
-// dropdown menu, so they come from there. Only the root, the trigger area and
-// the pointer-anchored positioner are specific to a context menu.
+// The items, checkboxes, radios and submenus are the same parts as in a
+// dropdown menu, so they come from there. The root, the trigger area and the
+// pointer-anchored positioner are specific to a context menu, so the popup
+// surface is repeated below (as popover.tsx does) with that positioner.
 export {
   MenuCheckboxItem as ContextMenuCheckboxItem,
   MenuGroup as ContextMenuGroup,

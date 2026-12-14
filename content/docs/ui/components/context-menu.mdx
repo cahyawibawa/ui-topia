@@ -29,7 +29,7 @@ links:
 <Step>Install the following dependencies:</Step>
 
 ```bash
-npm install @base-ui/react
+npm install @base-ui/react lucide-react
 ```
 
 <Step>Add the [Menu](/docs/ui/components/menu) component. A context menu uses its items, checkboxes, radios and submenus.</Step>
@@ -78,6 +78,14 @@ import {
       <ContextMenuShortcut>⌘R</ContextMenuShortcut>
     </ContextMenuItem>
     <ContextMenuSeparator />
+    <ContextMenuGroup>
+      <ContextMenuLabel>Sort by</ContextMenuLabel>
+      <ContextMenuRadioGroup defaultValue="name">
+        <ContextMenuRadioItem value="name">Name</ContextMenuRadioItem>
+        <ContextMenuRadioItem value="date">Date</ContextMenuRadioItem>
+      </ContextMenuRadioGroup>
+    </ContextMenuGroup>
+    <ContextMenuSeparator />
     <ContextMenuSub>
       <ContextMenuSubTrigger>More tools</ContextMenuSubTrigger>
       <ContextMenuSubPopup>
@@ -89,7 +97,7 @@ import {
 </ContextMenu>
 ```
 
-`ContextMenuTrigger` is the area that listens for a right click, or a long press on touch. The menu opens where the pointer is and scales out from that point. Its items are the same parts as the [Menu](/docs/ui/components/menu), exported here under `ContextMenu*` names so you have one place to import from. As in the Menu, a `ContextMenuLabel` has to sit inside a `ContextMenuGroup`.
+`ContextMenuTrigger` is the area that listens for a right click, or a long press on touch. The menu opens where the pointer is and scales out from that point. Its items are the same parts as the [Menu](/docs/ui/components/menu), exported here under `ContextMenu*` names so you have one place to import from. A `ContextMenuLabel` has to sit inside a `ContextMenuGroup`, as in the Menu, or opening the menu throws.
 
 ## Examples
 
