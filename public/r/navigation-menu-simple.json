@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu-simple",
+  "description": "Navigation menu with one panel and an active link",
+  "registryDependencies": [
+    "@uitopia/navigation-menu"
+  ],
+  "files": [
+    {
+      "path": "registry/components/navigation-menu-simple.tsx",
+      "content": "import {\n  NavigationMenu,\n  NavigationMenuContent,\n  NavigationMenuItem,\n  NavigationMenuLink,\n  NavigationMenuList,\n  NavigationMenuTrigger,\n} from \"@/registry/ui/navigation-menu\";\n\nexport default function NavigationMenuSimple() {\n  return (\n    <NavigationMenu>\n      <NavigationMenuList>\n        <NavigationMenuItem>\n          <NavigationMenuTrigger>Account</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <ul className=\"grid min-w-44 gap-1\">\n              <li>\n                <NavigationMenuLink active href=\"#\">\n                  Profile\n                </NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Billing</NavigationMenuLink>\n              </li>\n              <li>\n                <NavigationMenuLink href=\"#\">Sign out</NavigationMenuLink>\n              </li>\n            </ul>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n    </NavigationMenu>\n  );\n}\n",
+      "type": "registry:example"
+    }
+  ],
+  "categories": [
+    "navigation-menu"
+  ],
+  "type": "registry:example"
+}
