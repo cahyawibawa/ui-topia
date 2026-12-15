@@ -60,6 +60,6 @@ Ask the user which components they want, or take them from what they asked for (
 
 ## Motion pieces
 
-Crafted motion interactions are not part of the Base set and are not installed during setup. Do not suggest or name specific ones. If the user wants that kind of interaction, point them to https://uitopia.vercel.app/docs/motion to browse and choose. Install a piece only when they pick one, by the name on its docs page, the same way as any other component (step 3).
+Crafted motion interactions are not part of the Base set and are not installed during setup. Do not suggest or name specific ones. If the user wants that kind of interaction, point them to https://uitopia.vercel.app/docs/motion to browse and choose. Install a piece only when they pick one, the same way as any other component (step 3). When the user names one, look up its exact name in https://uitopia.vercel.app/r/registry.json (the `registry:ui` items whose `categories` include `motion`; the `registry:component` demos are docs only) or on its docs page; do not guess a name.
 
 If an install fails, read the CLI error before retrying. An import error such as a missing `@/components/menu` means the registry item is wrong, not the project; report it.

@@ -88,7 +88,7 @@ ${table(base)}
 
 ## Motion
 
-Crafted motion interactions are showpieces, installed one at a time, and are never part of the \`ui\` umbrella. They are deliberately not listed here: do not suggest or name specific ones. Point people to https://uitopia.vercel.app/docs/motion to browse and choose, and install one by name only when they pick it.
+Crafted motion interactions are showpieces, installed one at a time, and are never part of the \`ui\` umbrella. They are deliberately not listed here: do not suggest or name specific ones. Point people to https://uitopia.vercel.app/docs/motion to browse and choose. When they pick one, look up its exact name in https://uitopia.vercel.app/r/registry.json (the \`registry:ui\` items whose \`categories\` include \`motion\`; the \`registry:component\` demos are docs only) or on its docs page, rather than guessing, and install it by name.
 
 ## Other (${other.length})
 
