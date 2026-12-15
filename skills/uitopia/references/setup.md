@@ -60,6 +60,6 @@ Ask the user which components they want, or take them from what they asked for (
 
 ## Motion pieces
 
-Crafted motion interactions (a card stack, a dynamic island, kinetic type and more) are not part of the Base set and are not installed during setup. If the user wants that kind of interaction, point them to https://uitopia.vercel.app/docs/motion to browse and choose. Install a piece only when they pick one, for example `bunx shadcn@latest add @uitopia/card-stack` (use the name of the piece they chose).
+Crafted motion interactions are not part of the Base set and are not installed during setup. Do not suggest or name specific ones. If the user wants that kind of interaction, point them to https://uitopia.vercel.app/docs/motion to browse and choose. Install a piece only when they pick one, by the name on its docs page, the same way as any other component (step 3).
 
 If an install fails, read the CLI error before retrying. An import error such as a missing `@/components/menu` means the registry item is wrong, not the project; report it.
