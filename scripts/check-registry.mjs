@@ -16,9 +16,10 @@
  *
  * Items without files (the `ui` umbrella) are bundles and are left alone. When
  * a name appears twice, `--fix` keeps the last entry: that is the one
- * `shadcn build` writes to public/r. `@/lib/utils` is not required to come with
- * `@uitopia/utils` (`shadcn init` puts `cn` there in every project), but an item
- * that imports it may list `@uitopia/utils` to ship it, and `--fix` keeps that.
+ * `shadcn build` writes to public/r. `cn` is a package like any other: an item
+ * that imports it lists `cn` in `dependencies`, so it installs without a
+ * `lib/utils.ts`. A file that imports `@/lib/utils` is reported, because that
+ * path only exists in projects that happen to have it.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { builtinModules } from "node:module";
@@ -90,7 +91,6 @@ for (const item of registry.items) {
   const files = item.files.map((file) => file.path);
   const imported = new Set();
   const importedItems = new Set();
-  let usesLibUtils = false;
 
   for (const path of files) {
     let source;
@@ -126,7 +126,12 @@ for (const item of registry.items) {
         }
         continue;
       }
-      if (specifier === "@/lib/utils") usesLibUtils = true;
+      if (specifier === "@/lib/utils") {
+        report(
+          item,
+          `${path} imports "@/lib/utils"; import { cn } from "cn" so it installs without a lib/utils.ts`,
+        );
+      }
       if (specifier.startsWith("@/")) {
         const owner = registryTarget(specifier);
         if (owner && owner !== item.name) importedItems.add(owner);
@@ -170,7 +175,7 @@ for (const item of registry.items) {
     }
   }
   for (const name of declaredItems) {
-    if (!importedItems.has(name) && !(name === "utils" && usesLibUtils)) {
+    if (!importedItems.has(name)) {
       report(
         item,
         `lists @uitopia/${name} in registryDependencies but never imports it`,
@@ -187,7 +192,6 @@ for (const item of registry.items) {
       (dep) => !itemOfDependency(dep),
     );
     const wanted = new Set(importedItems);
-    if (usesLibUtils && declaredItems.has("utils")) wanted.add("utils");
     const registryDependencies = [
       ...others,
       ...[...wanted].sort().map((name) => `@uitopia/${name}`),

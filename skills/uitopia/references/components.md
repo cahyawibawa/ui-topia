@@ -52,7 +52,7 @@ Quiet, accessible primitives on Base UI. `add @uitopia/ui` installs the theme an
 | `select` | `add @uitopia/select` | - |
 | `separator` | `add @uitopia/separator` | - |
 | `sheet` | `add @uitopia/sheet` | - |
-| `sidebar` | `add @uitopia/sidebar` | button, input, separator, sheet, skeleton, tooltip, use-mobile, utils |
+| `sidebar` | `add @uitopia/sidebar` | button, input, separator, sheet, skeleton, tooltip, use-mobile |
 | `skeleton` | `add @uitopia/skeleton` | - |
 | `slider` | `add @uitopia/slider` | - |
 | `switch` | `add @uitopia/switch` | - |
@@ -71,22 +71,22 @@ Showpieces and kinetic type. The CLI installs what each item needs: most use the
 
 | Name | Install | Also installs |
 | --- | --- | --- |
-| `card-stack` | `add @uitopia/card-stack` | utils |
-| `dynamic-island` | `add @uitopia/dynamic-island` | utils |
-| `forecast-list` | `add @uitopia/forecast-list` | utils |
-| `morphing-toolbar` | `add @uitopia/morphing-toolbar` | utils |
-| `photo-stack` | `add @uitopia/photo-stack` | utils |
+| `card-stack` | `add @uitopia/card-stack` | - |
+| `dynamic-island` | `add @uitopia/dynamic-island` | - |
+| `forecast-list` | `add @uitopia/forecast-list` | - |
+| `morphing-toolbar` | `add @uitopia/morphing-toolbar` | - |
+| `photo-stack` | `add @uitopia/photo-stack` | - |
 | `roll-type` | `add @uitopia/roll-type` | use-pause |
-| `shelf-drop` | `add @uitopia/shelf-drop` | utils |
+| `shelf-drop` | `add @uitopia/shelf-drop` | - |
 | `shutter-type` | `add @uitopia/shutter-type` | use-pause |
 | `smear-type` | `add @uitopia/smear-type` | use-pause |
-| `smooth-caret` | `add @uitopia/smooth-caret` | utils |
-| `specimen-stack` | `add @uitopia/specimen-stack` | utils |
+| `smooth-caret` | `add @uitopia/smooth-caret` | - |
+| `specimen-stack` | `add @uitopia/specimen-stack` | - |
 | `stack-type` | `add @uitopia/stack-type` | use-pause |
-| `stamp-collection` | `add @uitopia/stamp-collection` | utils |
-| `sticker-peel` | `add @uitopia/sticker-peel` | utils |
+| `stamp-collection` | `add @uitopia/stamp-collection` | - |
+| `sticker-peel` | `add @uitopia/sticker-peel` | - |
 | `tear-calendar` | `add @uitopia/tear-calendar` | - |
-| `text-reveal` | `add @uitopia/text-reveal` | utils |
+| `text-reveal` | `add @uitopia/text-reveal` | - |
 | `warp-type` | `add @uitopia/warp-type` | use-pause |
 
 ## Other (1)

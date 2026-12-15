@@ -1,8 +1,7 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
+import { cn } from "cn";
 import type * as React from "react";
-
-import { cn } from "@/lib/utils";
 import { Separator } from "@/registry/ui/separator";
 
 function Group({

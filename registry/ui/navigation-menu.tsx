@@ -2,9 +2,8 @@
 
 import { NavigationMenu as NavigationMenuPrimitive } from "@base-ui/react/navigation-menu";
 import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
 import { ChevronDownIcon } from "lucide-react";
-
-import { cn } from "@/lib/utils";
 
 // The bar buttons and bar links look the same, so they share one recipe.
 const barItem =

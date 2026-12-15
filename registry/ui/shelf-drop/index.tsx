@@ -5,6 +5,7 @@
 
 "use client";
 
+import { cn } from "cn";
 import { motion, useReducedMotion } from "motion/react";
 import {
   type ReactNode,
@@ -16,7 +17,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/lib/utils";
 import { GAP, layoutRow, PRINTS, type Print } from "./items";
 import { createSideBag, rollThrow, type Throw } from "./throw";
 

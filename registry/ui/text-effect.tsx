@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import {
   AnimatePresence,
   motion,
@@ -9,7 +10,6 @@ import {
   type Variants,
 } from "motion/react";
 import { type FC, type JSX, memo } from "react";
-import { cn } from "@/registry/lib/utils";
 
 export type TextEffectProps = {
   children: string;

@@ -5,11 +5,11 @@
 
 "use client";
 
+import { cn } from "cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useReducedMotion } from "motion/react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import { CARD, Card } from "./card";
 import { formulaText, pad, type Specimen, specimensAt } from "./specimens";
 

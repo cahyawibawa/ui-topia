@@ -1,9 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { motion } from "motion/react";
 import { useMemo, useState } from "react";
-
-import { cn } from "@/lib/utils";
 
 const buttons = [
   "Dashboard",

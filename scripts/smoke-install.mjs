@@ -28,8 +28,10 @@ if (!url || url.startsWith("--")) {
   process.exit(1);
 }
 const base = url.replace(/\/$/, "");
-// `theme` is not listed: the `ui` umbrella must pull it in on its own.
-const items = ["ui", "card-stack"];
+// Neither `theme` nor `cn` is listed: the `ui` umbrella must pull them in on
+// its own, so `ui` alone has to typecheck. A Motion piece is added afterwards.
+const items = ["ui"];
+const motionItem = "card-stack";
 // A mapping alone doesn't prove its value landed, so check values, the dark
 // palette and the animate plugin too.
 const tokens = [
@@ -97,14 +99,22 @@ try {
     )}\n`,
   );
 
-  // A fresh create-next-app has no lib/utils.ts, so `@uitopia/utils` installs
-  // `cn` itself. (After `shadcn init` the file exists and `add` needs
-  // `--overwrite`; see the skill's setup notes.)
+  // No `shadcn init`, so there is no lib/utils.ts. Components import `cn` from
+  // the `cn` package, which each item declares, so `ui` must work on its own.
   run(
     "bunx",
     ["shadcn@latest", "add", ...items.map((n) => `@uitopia/${n}`), "--yes"],
     app,
   );
+  run("bunx", ["tsc", "--noEmit"], app);
+
+  // A Motion piece on top, as a project would add one later.
+  run("bunx", ["shadcn@latest", "add", `@uitopia/${motionItem}`, "--yes"], app);
+
+  const pkg = JSON.parse(readFileSync(join(app, "package.json"), "utf8"));
+  if (!pkg.dependencies?.cn) {
+    throw new Error("`cn` was not added to package.json dependencies");
+  }
 
   const css = readFileSync(join(app, "app/globals.css"), "utf8");
   const missing = tokens.filter((t) => !css.includes(t));

@@ -3,7 +3,7 @@
 import type { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 
-import { cn } from "@/lib/utils";
+import { cn } from "cn";
 import {
   Menu,
   MenuCheckboxItem,

@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { AnimatePresence, motion } from "motion/react";
 import type React from "react";
-import { cn } from "@/registry/lib/utils";
 
 /*
  * The platform's replace transition, for a glyph or a word that changes in

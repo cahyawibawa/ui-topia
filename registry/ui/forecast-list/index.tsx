@@ -5,6 +5,7 @@
 
 "use client";
 
+import { cn } from "cn";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   useCallback,
@@ -14,7 +15,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/lib/utils";
 import { FORECASTS, type Forecast, type Kind, REST_LINE } from "./forecasts";
 import {
   buildMask,

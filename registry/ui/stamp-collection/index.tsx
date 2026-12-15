@@ -1,8 +1,8 @@
 "use client";
 
+import { cn } from "cn";
 import { useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import {
   HOLD,
   liftFor,

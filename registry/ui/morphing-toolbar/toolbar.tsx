@@ -5,6 +5,7 @@
 
 "use client";
 
+import { cn } from "cn";
 import {
   AnimatePresence,
   animate,
@@ -20,7 +21,6 @@ import {
   useLayoutEffect,
   useRef,
 } from "react";
-import { cn } from "@/lib/utils";
 import type { ShapeKind } from "./canvas";
 import {
   ArrowGlyph,

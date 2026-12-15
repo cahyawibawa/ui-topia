@@ -5,6 +5,7 @@
 
 "use client";
 
+import { cn } from "cn";
 import { ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import {
   type AnimationPlaybackControls,
@@ -24,7 +25,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/lib/utils";
 import { type Cloud, clear, draw, sample } from "./assemble";
 import {
   buildLayout,

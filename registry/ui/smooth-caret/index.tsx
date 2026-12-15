@@ -5,6 +5,7 @@
  * (https://github.com/SanyamPunia/www), used with his permission.
  */
 
+import { cn } from "cn";
 import {
   type AnimationPlaybackControls,
   animate,
@@ -20,7 +21,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/registry/lib/utils";
 import { type Affinity, type CaretBox, caretAt, syncMirror } from "./caret";
 
 /*

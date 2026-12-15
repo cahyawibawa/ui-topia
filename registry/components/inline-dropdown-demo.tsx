@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -13,7 +14,6 @@ import {
   TbTrash,
   TbX,
 } from "react-icons/tb";
-import { cn } from "@/lib/utils";
 
 export default function InlineDropdownDemo() {
   const [favorite, setFavorite] = useState(false);

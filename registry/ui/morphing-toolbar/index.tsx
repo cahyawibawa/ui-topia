@@ -5,10 +5,10 @@
 
 "use client";
 
+import { cn } from "cn";
 import { useReducedMotion } from "motion/react";
 import type React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import {
   bbox,
   cloneAll,
