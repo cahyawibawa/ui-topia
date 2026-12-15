@@ -108,13 +108,15 @@ try {
   );
   run("bunx", ["tsc", "--noEmit"], app);
 
-  // A Motion piece on top, as a project would add one later.
-  run("bunx", ["shadcn@latest", "add", `@uitopia/${motionItem}`, "--yes"], app);
-
+  // Checked before any Motion piece: `card-stack` also declares `cn`, so after
+  // adding it this would pass even if `ui` alone did not bring `cn` in.
   const pkg = JSON.parse(readFileSync(join(app, "package.json"), "utf8"));
   if (!pkg.dependencies?.cn) {
-    throw new Error("`cn` was not added to package.json dependencies");
+    throw new Error("`ui` did not add `cn` to package.json dependencies");
   }
+
+  // A Motion piece on top, as a project would add one later.
+  run("bunx", ["shadcn@latest", "add", `@uitopia/${motionItem}`, "--yes"], app);
 
   const css = readFileSync(join(app, "app/globals.css"), "utf8");
   const missing = tokens.filter((t) => !css.includes(t));

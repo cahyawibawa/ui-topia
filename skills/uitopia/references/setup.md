@@ -26,7 +26,7 @@ UI/TOPIA is a set of components on **Base UI** (`@base-ui/react`), styled with T
    # Motion pieces are never in `ui`; add the ones you want on top:
    bunx shadcn@latest add @uitopia/card-stack
    ```
-4. Components import `cn` from the `cn` npm package, which the CLI installs as a dependency. There is no `lib/utils.ts` to create and nothing to overwrite. The package needs Node.js 22 or newer, so the project should run on Node 22+.
+4. Components import `cn` from the `cn` npm package, which the CLI installs as a dependency. The components do not need a `lib/utils.ts`, so installing them never overwrites yours. The package needs Node.js 22 or newer, so the project should run on Node 22+.
 5. Fonts are app-level, not in the registry: load Inter and Geist Mono with `next/font` and expose `--font-inter` / `--font-geist-mono`, or point `--font-sans` / `--font-mono` at the project's own.
 6. Dark mode is the `.dark` class on `<html>` (for example `next-themes` with `attribute="class"`).
 7. Verify: `bunx tsc --noEmit` and the production build.
