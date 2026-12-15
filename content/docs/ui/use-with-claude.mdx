@@ -1,0 +1,68 @@
+---
+title: Use with Claude
+description: Install the uitopia skill so Claude Code builds with this design system in any project.
+order: 1
+publishedAt: "2026-12-15"
+---
+
+The **uitopia** skill teaches Claude Code the design system: which components exist, the tokens, the component and motion rules, and how to set up the `@uitopia` registry in a new project. With it installed, a portfolio, a studio site or a product starts from the same parts and stays consistent.
+
+## Install the skill
+
+Clone the repository, then link the skill into Claude Code's personal skills folder:
+
+```bash
+git clone https://github.com/cahyawibawa/ui-topia
+cd ui-topia
+bun run skill:install
+```
+
+This creates a symlink, `~/.claude/skills/uitopia`, so pulling the repository updates the skill everywhere. Set `CLAUDE_SKILLS_DIR` to link into a different folder.
+
+The skill lives in `skills/uitopia`: `SKILL.md` plus references for components, tokens, motion and adopting the system in another project.
+
+## Start a project
+
+Ask Claude for what you want, for example "set up a portfolio with the uitopia design system". Under the hood it:
+
+1. Creates `components.json` with `bunx shadcn@latest init` if the project has none, and adds the registry to it:
+
+   ```jsonc
+   {
+     // ...existing keys stay as they are
+     "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
+   }
+   ```
+
+2. Installs the theme and the components it needs. `@uitopia/ui` already includes the theme and the Base set (except `sidebar`, which is added on its own); Motion pieces such as `card-stack` are added on top:
+
+   ```bash
+   bunx shadcn@latest add @uitopia/ui
+   bunx shadcn@latest add @uitopia/card-stack
+   ```
+
+3. Loads fonts, turns on the `.dark` class for dark mode, then typechecks and builds.
+
+If the project already ran `shadcn init`, it has a `lib/utils.ts` and the CLI stops at an overwrite prompt. Pass `--overwrite` after comparing the two `cn` helpers.
+
+## Brand it without forking
+
+Colour, radius and fonts are CSS variables. Override them in the project, after the theme, and leave the installed components alone:
+
+```css
+:root {
+  --primary: oklch(0.55 0.2 260);
+  --radius: 0.5rem;
+}
+```
+
+## Keep it healthy
+
+These scripts live in the repository:
+
+| Command | What it does |
+| --- | --- |
+| `bun run smoke:install` | Scaffolds a clean Next app, installs the theme and components from the registry, then typechecks and builds it. Add `--url http://localhost:3000` to test a local registry. |
+| `bun run skill:sync` | Regenerates the skill's component list from `registry.json`. CI runs it with `--check`. |
+| `bun run skill:install` | Links the skill into `~/.claude/skills`. |
+| `bun run check:registry` | Checks every registry item declares what its files import. |

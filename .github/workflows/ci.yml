@@ -59,6 +59,11 @@ jobs:
       - name: Registry dependencies
         run: bun run check:registry
 
+      # The uitopia skill lists the registry's components. If registry.json
+      # changed, `bun run skill:sync` regenerates the list.
+      - name: Skill references up to date
+        run: bun run skill:sync --check
+
       # Every Base UI primitive is wrapped or has a recorded decision in
       # upstream.json, and the Base UI minor was reviewed. See CONTRIBUTING.md.
       - name: Base UI upstream

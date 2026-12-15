@@ -24,6 +24,8 @@
     "check:upstream": "node scripts/check-upstream.mjs",
     "check:demos": "node scripts/check-demos.mjs",
     "smoke:install": "node scripts/smoke-install.mjs",
+    "skill:sync": "node scripts/sync-skill.mjs",
+    "skill:install": "bash scripts/install-skill.sh",
     "start": "next start"
   },
   "dependencies": {
