@@ -2,9 +2,9 @@
  * Smoke-test the install path a consumer (portfolio, studio, anyone) uses.
  *
  * Scaffolds a throwaway Next + Tailwind v4 app outside the repo, points its
- * `@uitopia` registry at a base URL, runs `shadcn add` for the theme, the `ui`
- * umbrella and one Motion piece, then checks the tokens landed, the types
- * resolve and the app builds.
+ * `@uitopia` registry at a base URL, runs `shadcn add` for the `ui` umbrella
+ * (which must pull in the theme itself) and one Motion piece, then checks the
+ * tokens landed, the types resolve and the app builds.
  *
  *   bun run smoke:install                     # against https://uitopia.vercel.app
  *   bun run smoke:install -- --url http://localhost:3000   # against `bun run dev`
