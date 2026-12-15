@@ -4,7 +4,7 @@ For a portfolio, a studio site or a product. The goal is the same look and feel 
 
 ## 1. Set up once
 
-Follow "Set up a project" in `SKILL.md`. Then add a short `DESIGN.md` at the project root so later sessions start with the context:
+Follow [setup.md](setup.md). Then add a short `DESIGN.md` at the project root so later sessions start with the context:
 
 ```md
 # Design notes
