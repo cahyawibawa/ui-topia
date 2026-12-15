@@ -8,6 +8,7 @@
  *
  *   bun run smoke:install                     # against https://uitopia.vercel.app
  *   bun run smoke:install -- --url http://localhost:3000   # against `bun run dev`
+ *   bun run smoke:install -- --items theme,button   # only what a project needs
  *   bun run smoke:install -- --keep           # leave the temp app for poking
  */
 import { spawnSync } from "node:child_process";
@@ -28,9 +29,16 @@ if (!url || url.startsWith("--")) {
   process.exit(1);
 }
 const base = url.replace(/\/$/, "");
-// Neither `theme` nor `cn` is listed: the `ui` umbrella must pull them in on
-// its own, so `ui` alone has to typecheck. A Motion piece is added afterwards.
-const items = ["ui"];
+// By default neither `theme` nor `cn` is listed: the `ui` umbrella must pull
+// them in on its own, so `ui` alone has to typecheck. `--items theme,button`
+// covers the flow the skill recommends: the theme, then only the components
+// the project needs. A Motion piece is added afterwards.
+const itemsArg = option("items", "ui");
+if (!itemsArg || itemsArg.startsWith("--")) {
+  console.error("--items needs a value, e.g. --items theme,button");
+  process.exit(1);
+}
+const items = itemsArg.split(",");
 const motionItem = "card-stack";
 // A mapping alone doesn't prove its value landed, so check values, the dark
 // palette and the animate plugin too.
@@ -112,7 +120,7 @@ try {
   // adding it this would pass even if `ui` alone did not bring `cn` in.
   const pkg = JSON.parse(readFileSync(join(app, "package.json"), "utf8"));
   if (!pkg.dependencies?.cn) {
-    throw new Error("`ui` did not add `cn` to package.json dependencies");
+    throw new Error(`${items.join(", ")} did not add \`cn\` to package.json dependencies`);
   }
 
   // A Motion piece on top, as a project would add one later.
