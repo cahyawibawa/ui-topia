@@ -38,6 +38,8 @@ const itemByFile = new Map(
 const PROVIDED = new Set(["react", "react-dom"]);
 const IMPORT =
   /(?:from\s*|import\s*\(\s*|import\s+)["']([^"']+)["']|require\(\s*["']([^"']+)["']\s*\)/g;
+const REEXPORT =
+  /\bexport\s+(?:type\s+)?(?:\*|\{[^}]*\})(?:\s+as\s+\w+)?\s+from\s*["']@\/registry\//;
 const EXTENSIONS = ["", ".tsx", ".ts", "/index.tsx", "/index.ts"];
 
 const packageOf = (specifier) => {
@@ -97,6 +99,14 @@ for (const item of registry.items) {
     } catch {
       report(item, `file ${path} does not exist`);
       continue;
+    }
+    // The shadcn CLI rewrites `@/registry/...` in import declarations only, so a
+    // re-export installs as a path that does not exist in the consumer's project.
+    if (REEXPORT.test(source)) {
+      report(
+        item,
+        `${path} re-exports from "@/registry/..."; import the names, then export them`,
+      );
     }
     for (const match of source.matchAll(IMPORT)) {
       const specifier = match[1] ?? match[2];
@@ -206,6 +216,13 @@ if (FIX) {
   );
   writeFileSync("registry.json", `${JSON.stringify(registry, null, 2)}\n`);
   console.log("registry.json rewritten from imports");
+  // Re-exports can't be fixed from the lists, so don't claim success.
+  const manual = problems.filter((problem) => problem.includes("re-exports"));
+  if (manual.length) {
+    console.error("\nstill needs a manual fix:\n");
+    for (const problem of manual) console.error(`  ${problem}`);
+    process.exit(1);
+  }
   process.exit(0);
 }
 

@@ -2,8 +2,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-@source '../../../node_modules/@ui/topia/dist/**/*.js';
-
 @plugin 'tailwindcss-animate';
 
 @theme inline {
@@ -12,7 +10,6 @@
   --font-redaction: var(--font-redaction);
 
   --color-background: var(--background);
-  --color-background-subtle: var(--background-subtle);
   --color-foreground: var(--foreground);
 
   --color-card: var(--card);
@@ -48,6 +45,15 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
   --color-neutral-loud: var(--neutral-loud);
   --color-neutral-faint: var(--neutral-faint);
 
@@ -63,6 +69,10 @@
 
   --indigo-100: 213.8 100% 96.9%;
   --indigo-700: 217.2 91.2% 59.8%;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   --animate-accordion-down: accordion-down 0.2s ease-out;
   --animate-accordion-up: accordion-up 0.2s ease-out;
