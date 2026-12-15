@@ -20,15 +20,16 @@ A curated component library on **Base UI** (`@base-ui/react`), styled with Tailw
 ## Set up a project
 
 1. Next.js + Tailwind v4 (`create-next-app`, or an existing app). A fresh app has no `components.json`: run `bunx shadcn@latest init` to create it (this also creates `lib/utils.ts`, see step 4). An existing shadcn project already has one.
-2. In `components.json` add the registry to the top-level object:
-   ```json
+2. In `components.json`, merge the `registries` key into the existing top-level object. Do not replace the file:
+   ```jsonc
    {
+     // ...existing keys stay as they are
      "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
    }
    ```
-3. Install the theme and what you need. Pick what fits; these are alternatives, not a sequence (`ui` already includes the theme and every Base component):
+3. Install the theme and what you need. Pick what fits; these are alternatives, not a sequence (`ui` already includes the theme and the Base components, except `sidebar`, which you add on its own):
    ```bash
-   bunx shadcn@latest add @uitopia/ui             # theme + all Base components
+   bunx shadcn@latest add @uitopia/ui             # theme + the Base set (not sidebar)
    bunx shadcn@latest add @uitopia/theme          # tokens only
    bunx shadcn@latest add @uitopia/dialog         # or just the components you need
    # Motion pieces are never in `ui`; add the ones you want on top:

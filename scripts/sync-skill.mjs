@@ -88,7 +88,7 @@ ${table(base)}
 
 ## Motion (${motion.length}) - one at a time, never in \`ui\`
 
-Showpieces and kinetic type. Each needs the \`motion\` package, which the CLI installs.
+Showpieces and kinetic type. The CLI installs what each item needs: most use the \`motion\` package, while the kinetic type pieces (\`*-type\`) need only \`react\` and \`use-pause\`.
 
 ${table(motion)}
 
