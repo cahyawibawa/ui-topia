@@ -19,17 +19,20 @@ A curated component library on **Base UI** (`@base-ui/react`), styled with Tailw
 
 ## Set up a project
 
-1. Next.js + Tailwind v4 (`create-next-app`, or an existing app). For an existing shadcn project, skip to step 2.
-2. In `components.json` add the registry:
+1. Next.js + Tailwind v4 (`create-next-app`, or an existing app). A fresh app has no `components.json`: run `bunx shadcn@latest init` to create it (this also creates `lib/utils.ts`, see step 4). An existing shadcn project already has one.
+2. In `components.json` add the registry to the top-level object:
    ```json
-   "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
+   {
+     "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
+   }
    ```
-3. Install the theme and what you need:
+3. Install the theme and what you need. Pick what fits; these are alternatives, not a sequence (`ui` already includes the theme and every Base component):
    ```bash
-   bunx shadcn@latest add @uitopia/theme          # tokens only
    bunx shadcn@latest add @uitopia/ui             # theme + all Base components
-   bunx shadcn@latest add @uitopia/dialog         # or one at a time
-   bunx shadcn@latest add @uitopia/card-stack     # Motion pieces are never in `ui`
+   bunx shadcn@latest add @uitopia/theme          # tokens only
+   bunx shadcn@latest add @uitopia/dialog         # or just the components you need
+   # Motion pieces are never in `ui`; add the ones you want on top:
+   bunx shadcn@latest add @uitopia/card-stack
    ```
 4. If the project already has `lib/utils.ts` (it ran `shadcn init`), the CLI stops at an overwrite prompt that `--yes` does not answer. Compare it with the registry's `cn`, then pass `--overwrite`.
 5. Fonts are app-level, not in the registry: load Inter and Geist Mono with `next/font` and expose `--font-inter` / `--font-geist-mono`, or point `--font-sans` / `--font-mono` at the project's own.
@@ -53,7 +56,7 @@ If an install fails, read the CLI error before retrying. An import error such as
 
 Full detail in [references/motion.md](references/motion.md). The short version:
 
-- Animate `transform` and `opacity`; keep UI under 300ms; `ease-out` for enter/exit, never `ease-in`.
+- Animate `transform` and `opacity`; keep UI under 300ms (modals, drawers and sheets may take 200-500ms); `ease-out` for enter/exit, never `ease-in`.
 - Never start from `scale(0)`; start at `0.95` with `opacity: 0`.
 - Popovers scale from their trigger (`transform-origin: var(--transform-origin)`); modals stay centred.
 - Press feedback `scale(0.97)`; honour `prefers-reduced-motion`.

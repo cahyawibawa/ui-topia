@@ -25,13 +25,15 @@ The skill lives in `skills/uitopia`: `SKILL.md` plus references for components, 
 
 Ask Claude for what you want, for example "set up a portfolio with the uitopia design system". Under the hood it:
 
-1. Adds the registry to `components.json`:
+1. Creates `components.json` with `bunx shadcn@latest init` if the project has none, and adds the registry to it:
 
    ```json
-   "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
+   {
+     "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
+   }
    ```
 
-2. Installs the theme and the components it needs:
+2. Installs the theme and the components it needs. `@uitopia/ui` already includes the theme; Motion pieces such as `card-stack` are added on top:
 
    ```bash
    bunx shadcn@latest add @uitopia/ui

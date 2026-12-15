@@ -89,6 +89,14 @@ Showpieces and kinetic type. Each needs the `motion` package, which the CLI inst
 | `text-reveal` | `add @uitopia/text-reveal` | utils |
 | `warp-type` | `add @uitopia/warp-type` | use-pause |
 
+## Other (1)
+
+Installable items that are not part of the Base set or the Motion set.
+
+| Name | Install | Also installs |
+| --- | --- | --- |
+| `stack` | `add @uitopia/stack` | - |
+
 ## Hooks (3)
 
 | Name | Install | Also installs |
@@ -102,6 +110,10 @@ Showpieces and kinetic type. Each needs the `motion` package, which the CLI inst
 | Name | Install | Also installs |
 | --- | --- | --- |
 | `utils` | `add @uitopia/utils` | - |
+
+## Not listed
+
+`registry:component` items (the `button-*` variants, `icons` and several `-demo` showpieces) exist to render the UI/TOPIA docs site. They are not part of the design system and are not installed by `ui`.
 
 ## Examples
 

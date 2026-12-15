@@ -37,7 +37,7 @@ Installed components are source files in the project. To update one:
 2. `bunx shadcn@latest add @uitopia/<name> --overwrite`
 3. Review `git diff`; re-apply any local edit you intended to keep.
 
-If the theme changed, re-run `add @uitopia/theme` and check `globals.css`, where your brand overrides must stay after it.
+If the theme changed, re-run `bunx shadcn@latest add @uitopia/theme --overwrite`. That rewrites the tokens in `globals.css`, so re-apply your brand overrides in `:root` / `.dark` afterwards (they must stay after the theme's) and check `git diff` first.
 
 ## 5. When something is missing or broken
 

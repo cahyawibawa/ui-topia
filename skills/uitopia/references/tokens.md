@@ -1,6 +1,6 @@
 # Tokens
 
-All tokens come from the `@uitopia/theme` registry item, generated from `styles/globals.css` in the UI/TOPIA repo. They are CSS variables, mapped into Tailwind through `@theme inline`, so they work as utilities (`bg-primary`, `text-muted-foreground`, `rounded-lg`, `ease-out-strong`).
+All tokens come from the `@uitopia/theme` registry item, generated from `styles/globals.css` in the UI/TOPIA repo. They are CSS variables, mapped into Tailwind through `@theme inline`, so they work as utilities (`bg-primary`, `text-muted-foreground`, `rounded-lg`, `ease-out-strong`). The exception is `chart-1` .. `chart-5`, which are variables only (see below).
 
 ## Colour
 
@@ -17,7 +17,7 @@ oklch, neutral base, with a `-foreground` partner for every surface:
 | `info`, `success`, `warning` | status colours, each with `-foreground` for tinted text |
 | `border`, `input`, `ring` | outlines, field borders, focus ring |
 | `sidebar*` | the sidebar component's own set |
-| `chart-1` .. `chart-5` | data colours |
+| `chart-1` .. `chart-5` | data colours; no Tailwind utility, use `var(--chart-1)` (for example `fill-[var(--chart-1)]`) |
 
 Use the semantic name, never a raw palette colour, so dark mode and re-branding work.
 

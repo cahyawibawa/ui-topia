@@ -34,6 +34,16 @@ const base = sorted(
 const motion = sorted(
   withFiles.filter((item) => item.type === "registry:ui" && isMotion(item)),
 );
+// Installable `registry:ui` items that are neither Base nor Motion, such as the
+// layout `stack`. Listed so no installable item is missing from the skill.
+const other = sorted(
+  withFiles.filter(
+    (item) =>
+      item.type === "registry:ui" &&
+      !base.includes(item) &&
+      !motion.includes(item),
+  ),
+);
 const hooks = sorted(withFiles.filter((item) => item.type === "registry:hook"));
 const lib = sorted(withFiles.filter((item) => item.type === "registry:lib"));
 const examples = registry.items.filter(
@@ -82,6 +92,12 @@ Showpieces and kinetic type. Each needs the \`motion\` package, which the CLI in
 
 ${table(motion)}
 
+## Other (${other.length})
+
+Installable items that are not part of the Base set or the Motion set.
+
+${table(other)}
+
 ## Hooks (${hooks.length})
 
 ${table(hooks)}
@@ -89,6 +105,10 @@ ${table(hooks)}
 ## Lib (${lib.length})
 
 ${table(lib)}
+
+## Not listed
+
+\`registry:component\` items (the \`button-*\` variants, \`icons\` and several \`-demo\` showpieces) exist to render the UI/TOPIA docs site. They are not part of the design system and are not installed by \`ui\`.
 
 ## Examples
 
