@@ -9,7 +9,17 @@ The **uitopia** skill teaches Claude Code the design system: which components ex
 
 ## Install the skill
 
-Clone the repository, then link the skill into Claude Code's personal skills folder:
+One command, no clone needed:
+
+<CopyCommand command="npx skills@latest add cahyawibawa/ui-topia --skill uitopia" />
+
+Add `-g` to install it for every project instead of only the current one.
+
+The skill lives in `skills/uitopia`: `SKILL.md` plus references for components, tokens, motion and adopting the system in another project.
+
+### Or link it from a clone
+
+Only needed if you work on UI/TOPIA itself and want the skill to follow your checkout. Clone the repository and link the skill into Claude Code's personal skills folder:
 
 ```bash
 git clone https://github.com/cahyawibawa/ui-topia
@@ -17,9 +27,7 @@ cd ui-topia
 bun run skill:install
 ```
 
-This creates a symlink, `~/.claude/skills/uitopia`, so pulling the repository updates the skill everywhere. Set `CLAUDE_SKILLS_DIR` to link into a different folder.
-
-The skill lives in `skills/uitopia`: `SKILL.md` plus references for components, tokens, motion and adopting the system in another project.
+This creates a symlink, `~/.claude/skills/uitopia`, so pulling the repository updates the skill. Set `CLAUDE_SKILLS_DIR` to link into a different folder.
 
 ## Start a project
 
