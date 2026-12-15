@@ -202,7 +202,7 @@
     {
       "name": "accordion",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/accordion.tsx",
@@ -291,7 +291,7 @@
           "warning-foreground": "oklch(0.828 0.189 84.429)"
         }
       },
-      "dependencies": ["class-variance-authority"]
+      "dependencies": ["class-variance-authority", "cn"]
     },
     {
       "name": "alert-demo",
@@ -393,7 +393,7 @@
     {
       "name": "alert-dialog",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/alert-dialog.tsx",
@@ -417,7 +417,7 @@
     {
       "name": "autocomplete",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": ["@uitopia/input", "@uitopia/scroll-area"],
       "files": [
         {
@@ -605,7 +605,7 @@
     {
       "name": "avatar",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/avatar.tsx",
@@ -681,7 +681,7 @@
     {
       "name": "badge",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "files": [
         {
           "path": "registry/ui/badge.tsx",
@@ -870,7 +870,7 @@
     {
       "name": "breadcrumb",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/breadcrumb.tsx",
@@ -913,7 +913,7 @@
     {
       "name": "button",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "files": [
         {
           "path": "registry/ui/button.tsx",
@@ -1151,7 +1151,8 @@
           "path": "registry/ui/card.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["cn"]
     },
     {
       "name": "card-demo",
@@ -1175,7 +1176,7 @@
     {
       "name": "checkbox",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/checkbox.tsx",
@@ -1243,7 +1244,7 @@
     {
       "name": "checkbox-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/checkbox-group.tsx",
@@ -1362,7 +1363,7 @@
     {
       "name": "collapsible",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/collapsible.tsx",
@@ -1387,7 +1388,7 @@
     {
       "name": "combobox",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": ["@uitopia/input", "@uitopia/scroll-area"],
       "files": [
         {
@@ -1566,7 +1567,7 @@
     {
       "name": "context-menu",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": ["@uitopia/menu"],
       "files": [
         {
@@ -1604,7 +1605,7 @@
     {
       "name": "dialog",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/dialog.tsx",
@@ -1700,7 +1701,7 @@
           "type": "registry:ui"
         }
       ],
-      "dependencies": ["class-variance-authority"]
+      "dependencies": ["class-variance-authority", "cn"]
     },
     {
       "name": "empty-demo",
@@ -1719,7 +1720,7 @@
     {
       "name": "field",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/field.tsx",
@@ -1983,7 +1984,7 @@
     {
       "name": "fieldset",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/fieldset.tsx",
@@ -2007,7 +2008,7 @@
     {
       "name": "form",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/form.tsx",
@@ -2058,7 +2059,8 @@
           "path": "registry/ui/frame.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["cn"]
     },
     {
       "name": "frame-demo",
@@ -2076,7 +2078,7 @@
     {
       "name": "group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": ["@uitopia/separator"],
       "files": [
         {
@@ -2120,7 +2122,7 @@
     {
       "name": "input",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/input.tsx",
@@ -2227,12 +2229,13 @@
           "path": "registry/ui/label.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["cn"]
     },
     {
       "name": "menu",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/menu.tsx",
@@ -2357,7 +2360,7 @@
     {
       "name": "menubar",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "registryDependencies": ["@uitopia/menu"],
       "files": [
         {
@@ -2384,8 +2387,9 @@
       "type": "registry:ui",
       "dependencies": [
         "@base-ui/react",
-        "lucide-react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "cn",
+        "lucide-react"
       ],
       "files": [
         {
@@ -2423,7 +2427,7 @@
     {
       "name": "meter",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/meter.tsx",
@@ -2486,7 +2490,7 @@
     {
       "name": "number-field",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/number-field.tsx",
@@ -2634,7 +2638,7 @@
     {
       "name": "pagination",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": ["@uitopia/button"],
       "files": [
         {
@@ -2659,7 +2663,7 @@
     {
       "name": "popover",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/popover.tsx",
@@ -2703,7 +2707,7 @@
     {
       "name": "preview-card",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/preview-card.tsx",
@@ -2728,7 +2732,7 @@
     {
       "name": "progress",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/progress.tsx",
@@ -2778,7 +2782,7 @@
     {
       "name": "radio-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/radio-group.tsx",
@@ -2860,7 +2864,7 @@
     {
       "name": "scroll-area",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/scroll-area.tsx",
@@ -2910,7 +2914,7 @@
     {
       "name": "select",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/select.tsx",
@@ -3030,7 +3034,7 @@
     {
       "name": "separator",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/separator.tsx",
@@ -3054,7 +3058,7 @@
     {
       "name": "sheet",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "files": [
         {
           "path": "registry/ui/sheet.tsx",
@@ -3065,7 +3069,7 @@
     {
       "name": "drawer",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/drawer.tsx",
@@ -3150,7 +3154,8 @@
             "background-position": "-200% 0"
           }
         }
-      }
+      },
+      "dependencies": ["cn"]
     },
     {
       "name": "skeleton-demo",
@@ -3186,7 +3191,7 @@
     {
       "name": "slider",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/slider.tsx",
@@ -3267,7 +3272,7 @@
     {
       "name": "switch",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/switch.tsx",
@@ -3353,7 +3358,8 @@
           "path": "registry/ui/table.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["cn"]
     },
     {
       "name": "table-demo",
@@ -3388,7 +3394,7 @@
     {
       "name": "tabs",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/tabs.tsx",
@@ -3456,7 +3462,8 @@
           "path": "registry/ui/textarea.tsx",
           "type": "registry:ui"
         }
-      ]
+      ],
+      "dependencies": ["cn"]
     },
     {
       "name": "textarea-demo",
@@ -3544,7 +3551,7 @@
     {
       "name": "toast",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "lucide-react"],
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
       "registryDependencies": ["@uitopia/button"],
       "files": [
         {
@@ -3634,7 +3641,7 @@
     {
       "name": "toggle",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "files": [
         {
           "path": "registry/ui/toggle.tsx",
@@ -3645,7 +3652,7 @@
     {
       "name": "toggle-group",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react", "class-variance-authority"],
+      "dependencies": ["@base-ui/react", "class-variance-authority", "cn"],
       "registryDependencies": ["@uitopia/separator", "@uitopia/toggle"],
       "files": [
         {
@@ -3862,7 +3869,7 @@
     {
       "name": "toolbar",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/toolbar.tsx",
@@ -3923,6 +3930,7 @@
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
+        "cn",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -3932,8 +3940,7 @@
         "@uitopia/sheet",
         "@uitopia/skeleton",
         "@uitopia/tooltip",
-        "@uitopia/use-mobile",
-        "@uitopia/utils"
+        "@uitopia/use-mobile"
       ],
       "files": [
         {
@@ -3978,7 +3985,7 @@
     {
       "name": "tooltip",
       "type": "registry:ui",
-      "dependencies": ["@base-ui/react"],
+      "dependencies": ["@base-ui/react", "cn"],
       "files": [
         {
           "path": "registry/ui/tooltip.tsx",
@@ -4054,7 +4061,8 @@
           "target": "components/ui/stack.tsx",
           "path": "registry/ui/stack.tsx"
         }
-      ]
+      ],
+      "dependencies": ["cn"]
     },
     {
       "name": "icons",
@@ -4106,7 +4114,7 @@
     {
       "name": "utils",
       "type": "registry:lib",
-      "dependencies": ["clsx", "tailwind-merge"],
+      "dependencies": ["cn"],
       "files": [
         {
           "path": "registry/lib/utils.ts",
@@ -4194,7 +4202,7 @@
       "type": "registry:component",
       "title": "Inline Dropdown",
       "description": "Inline dropdown component.",
-      "dependencies": ["motion", "react", "react-icons"],
+      "dependencies": ["cn", "motion", "react", "react-icons"],
       "files": [
         {
           "type": "registry:component",
@@ -4236,7 +4244,7 @@
       "type": "registry:ui",
       "title": "Card Stack",
       "description": "A deck of cards that fans out on hover, with a spring you can tune.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4244,15 +4252,14 @@
           "path": "registry/ui/card-stack.tsx"
         }
       ],
-      "categories": ["motion", "react", "tailwindcss"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react", "tailwindcss"]
     },
     {
       "name": "smooth-caret",
       "type": "registry:ui",
       "title": "Smooth Caret",
       "description": "A textarea whose caret glides to where it is going instead of jumping, and reveals what you type as it passes.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4265,15 +4272,14 @@
           "path": "registry/ui/smooth-caret/caret.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "dynamic-island",
       "type": "registry:ui",
       "title": "Dynamic Island",
       "description": "A phone's Dynamic Island running live activities: a timer, a song, a call, a charger and the silent switch, each its own shape on springs.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4301,8 +4307,7 @@
           "path": "registry/ui/dynamic-island/digits.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "tear-calendar",
@@ -4344,7 +4349,7 @@
       "type": "registry:ui",
       "title": "Forecast List",
       "description": "A week of forecasts as rows of type: point at one and a card of that day's sky rides to it while the word itself takes the weather.",
-      "dependencies": ["lucide-react", "motion", "react"],
+      "dependencies": ["cn", "lucide-react", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4362,15 +4367,14 @@
           "path": "registry/ui/forecast-list/word.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "photo-stack",
       "type": "registry:ui",
       "title": "Photo Stack",
       "description": "A pile of photos: drag the top one aside to send it to the back, or press any photo to open it as a carousel.",
-      "dependencies": ["lucide-react", "motion", "react"],
+      "dependencies": ["cn", "lucide-react", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4388,15 +4392,14 @@
           "path": "registry/ui/photo-stack/stack.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "specimen-stack",
       "type": "registry:ui",
       "title": "Specimen Stack",
       "description": "A fan of dark-fantasy relic cards: drag, scroll sideways or use the arrows to browse, and press the card in front to lift it out and turn it over to its data sheet.",
-      "dependencies": ["lucide-react", "motion", "react"],
+      "dependencies": ["cn", "lucide-react", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4414,15 +4417,14 @@
           "path": "registry/ui/specimen-stack/specimens.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "morphing-toolbar",
       "type": "registry:ui",
       "title": "Morphing Toolbar",
       "description": "A drawing board with one dark toolbar that morphs into each tool's options, its glyph flying across to become the way back.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4445,15 +4447,14 @@
           "path": "registry/ui/morphing-toolbar/canvas.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "shelf-drop",
       "type": "registry:ui",
       "title": "Shelf Drop",
       "description": "Six prints on a picture ledge: press one and it topples off, in front of the shelf or behind it, growing or shrinking as it falls.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4471,15 +4472,14 @@
           "path": "registry/ui/shelf-drop/throw.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "stamp-collection",
       "type": "registry:ui",
       "title": "Stamp Collection",
       "description": "Three perforated stamps on a table: they lift as you reach, and the one you press comes forward while its print slides under the window.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4502,15 +4502,14 @@
           "path": "registry/ui/stamp-collection/poses.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "text-reveal",
       "type": "registry:ui",
       "title": "Text Reveal",
       "description": "One piece of copy and eight ways to reveal it, from a fade to a cloud of dots that settles into the type. Step through the patterns or replay the current one.",
-      "dependencies": ["lucide-react", "motion", "react"],
+      "dependencies": ["cn", "lucide-react", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4528,15 +4527,14 @@
           "path": "registry/ui/text-reveal/assemble.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "sticker-peel",
       "type": "registry:ui",
       "title": "Sticker Peel",
       "description": "Die-cut stickers on a board, in a swappable set: press one and pull and it peels back over itself to show its backing, then lets go and follows your hand.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:ui",
@@ -4564,8 +4562,7 @@
           "path": "registry/ui/sticker-peel/peel.ts"
         }
       ],
-      "categories": ["motion", "react"],
-      "registryDependencies": ["@uitopia/utils"]
+      "categories": ["motion", "react"]
     },
     {
       "name": "stack-type",
@@ -4712,7 +4709,7 @@
       "type": "registry:component",
       "title": "CSS Box",
       "description": "CSS box component.",
-      "dependencies": ["motion", "react"],
+      "dependencies": ["cn", "motion", "react"],
       "files": [
         {
           "type": "registry:component",

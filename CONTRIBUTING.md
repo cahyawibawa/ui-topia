@@ -90,7 +90,7 @@ Follow `registry/ui/button.tsx` for the pattern.
 
 1. **Write the component** in `registry/ui/<name>.tsx`.
    - Wrap a Base UI primitive from `@base-ui/react/*`.
-   - Variants with `class-variance-authority` and a `defaultVariants` block. Merge classes with `cn` from `@/lib/utils`.
+   - Variants with `class-variance-authority` and a `defaultVariants` block. Merge classes with `cn` from the `cn` package (`import { cn } from "cn"`), never from `@/lib/utils`, so the item installs without a `lib/utils.ts`.
    - Style state with data attributes (`data-pressed`, `data-open`) rather than JS-driven conditional classes.
    - Use `useRender` and `mergeProps` when the component should be polymorphic.
    - Add the `pointer-coarse:after:*` padding so touch targets stay large.

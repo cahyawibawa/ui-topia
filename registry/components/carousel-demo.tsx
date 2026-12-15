@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {
   AnimatePresence,
@@ -9,7 +10,6 @@ import {
 } from "motion/react";
 import Image from "next/image";
 import React from "react";
-import { cn } from "@/lib/utils";
 
 const Context = React.createContext<{
   index: number;

@@ -5,9 +5,9 @@
 
 "use client";
 
+import { cn } from "cn";
 import { useReducedMotion } from "motion/react";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
 import type { StickerDef } from "./motifs";
 import {
   ARM,

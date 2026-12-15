@@ -3,11 +3,10 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "cn";
 import { PanelLeftIcon } from "lucide-react";
 import * as React from "react";
-
 import { useIsMobile } from "@/registry/hooks/use-mobile";
-import { cn } from "@/registry/lib/utils";
 import { Button } from "@/registry/ui/button";
 import { Input } from "@/registry/ui/input";
 import { Separator } from "@/registry/ui/separator";

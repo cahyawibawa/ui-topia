@@ -2,7 +2,7 @@
 
 // import { RiTranslateAi } from "@remixicon/react";
 
-// import { cn } from "@/registry/lib/utils";
+// import { cn } from "cn";
 
 // const StickerCard = ({
 //   icon: Icon,

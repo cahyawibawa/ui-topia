@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import {
   type HTMLMotionProps,
   motion,
@@ -7,7 +8,6 @@ import {
   useSpring,
 } from "motion/react";
 import * as React from "react";
-import { cn } from "@/lib/utils";
 
 const generateSpringPath = (
   x1: number,

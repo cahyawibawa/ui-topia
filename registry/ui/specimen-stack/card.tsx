@@ -3,8 +3,8 @@
  * (https://github.com/SanyamPunia/www), used with his permission.
  */
 
+import { cn } from "cn";
 import { memo } from "react";
-import { cn } from "@/lib/utils";
 import { type Formula, pad, type Specimen } from "./specimens";
 
 /*

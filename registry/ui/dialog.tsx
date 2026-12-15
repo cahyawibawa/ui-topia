@@ -1,9 +1,8 @@
 "use client";
 
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
+import { cn } from "cn";
 import { XIcon } from "lucide-react";
-
-import { cn } from "@/lib/utils";
 
 const Dialog = DialogPrimitive.Root;
 

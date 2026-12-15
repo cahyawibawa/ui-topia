@@ -5,6 +5,7 @@
 
 "use client";
 
+import { cn } from "cn";
 import {
   animate,
   type MotionValue,
@@ -13,7 +14,6 @@ import {
   useMotionValue,
 } from "motion/react";
 import { useId, useMemo } from "react";
-import { cn } from "@/lib/utils";
 import { FIELD, Motif, type MotifKind, PALETTE } from "./motifs";
 import {
   FRAME,

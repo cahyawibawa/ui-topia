@@ -17,7 +17,7 @@ Rules for building and polishing interfaces with UI/TOPIA. The Base components a
 ## Components
 
 - **Base UI for primitives.** Never Radix or another primitive library. Use `useRender` / `mergeProps` for polymorphic rendering (the `render` prop).
-- **`cva` + `cn`.** Variants in a `cva` map with `defaultVariants`; classes merged through `cn` from `@/lib/utils`. Model on `registry/ui/button.tsx`.
+- **`cva` + `cn`.** Variants in a `cva` map with `defaultVariants`; classes merged through `cn` from the `cn` package (`import { cn } from "cn"`). Model on `registry/ui/button.tsx`.
 - **State from data attributes**, not JS-driven classes: `data-pressed`, `data-open`, `data-starting-style`, `data-ending-style`.
 - **`data-slot`** on the root so consumers can target it.
 - **Tailwind classes sorted** the way Biome's `useSortedClasses` expects; run `biome check --fix`.

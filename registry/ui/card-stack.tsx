@@ -1,7 +1,7 @@
 "use client";
+import { cn } from "cn";
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/registry/lib/utils";
 
 export type CardStackProps = {
   /** One node per card, back to front. */

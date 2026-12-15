@@ -5,6 +5,7 @@
 
 "use client";
 
+import { cn } from "cn";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   AnimatePresence,
@@ -24,7 +25,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/lib/utils";
 import { DEFAULT_ASPECT, PHOTOS, type Photo } from "./photos";
 import {
   captionTop,

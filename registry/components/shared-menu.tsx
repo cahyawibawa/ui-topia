@@ -2,7 +2,7 @@
 // import { AnimatePresence, motion } from "framer-motion";
 // import { LayoutTemplate, List, Package } from "lucide-react";
 // import { useState } from "react";
-// import { cn } from "@/lib/utils";
+// import { cn } from "cn";
 
 // interface SharedProps {
 //   data: {

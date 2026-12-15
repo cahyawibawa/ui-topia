@@ -5,6 +5,7 @@
  * (https://github.com/SanyamPunia/www), used with his permission.
  */
 
+import { cn } from "cn";
 import { useReducedMotion } from "motion/react";
 import type React from "react";
 import {
@@ -16,7 +17,6 @@ import {
   useRef,
   useState,
 } from "react";
-import { cn } from "@/registry/lib/utils";
 import { roll } from "./digits";
 import {
   BatteryGlyph,

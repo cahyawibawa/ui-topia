@@ -1,6 +1,7 @@
 "use client";
 
 import { Toast } from "@base-ui/react/toast";
+import { cn } from "cn";
 import {
   CircleAlertIcon,
   CircleCheckIcon,
@@ -9,8 +10,6 @@ import {
   TriangleAlertIcon,
 } from "lucide-react";
 import * as React from "react";
-
-import { cn } from "@/lib/utils";
 import { buttonVariants } from "@/registry/ui/button";
 
 const toastManager = Toast.createToastManager();

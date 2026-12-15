@@ -1,5 +1,6 @@
 "use client";
 
+import { cn } from "cn";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import {
   forwardRef,
@@ -9,8 +10,6 @@ import {
   useImperativeHandle,
   useRef,
 } from "react";
-
-import { cn } from "@/lib/utils";
 
 interface FaceProps {
   transform: string;
