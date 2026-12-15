@@ -65,29 +65,9 @@ Quiet, accessible primitives on Base UI. `add @uitopia/ui` installs the theme an
 | `toolbar` | `add @uitopia/toolbar` | - |
 | `tooltip` | `add @uitopia/tooltip` | - |
 
-## Motion (17) - one at a time, never in `ui`
+## Motion
 
-Showpieces and kinetic type. The CLI installs what each item needs: most use the `motion` package, while the kinetic type pieces (`*-type`) need only `react` and `use-pause`.
-
-| Name | Install | Also installs |
-| --- | --- | --- |
-| `card-stack` | `add @uitopia/card-stack` | - |
-| `dynamic-island` | `add @uitopia/dynamic-island` | - |
-| `forecast-list` | `add @uitopia/forecast-list` | - |
-| `morphing-toolbar` | `add @uitopia/morphing-toolbar` | - |
-| `photo-stack` | `add @uitopia/photo-stack` | - |
-| `roll-type` | `add @uitopia/roll-type` | use-pause |
-| `shelf-drop` | `add @uitopia/shelf-drop` | - |
-| `shutter-type` | `add @uitopia/shutter-type` | use-pause |
-| `smear-type` | `add @uitopia/smear-type` | use-pause |
-| `smooth-caret` | `add @uitopia/smooth-caret` | - |
-| `specimen-stack` | `add @uitopia/specimen-stack` | - |
-| `stack-type` | `add @uitopia/stack-type` | use-pause |
-| `stamp-collection` | `add @uitopia/stamp-collection` | - |
-| `sticker-peel` | `add @uitopia/sticker-peel` | - |
-| `tear-calendar` | `add @uitopia/tear-calendar` | - |
-| `text-reveal` | `add @uitopia/text-reveal` | - |
-| `warp-type` | `add @uitopia/warp-type` | use-pause |
+Crafted motion interactions are showpieces, installed one at a time, and are never part of the `ui` umbrella. They are deliberately not listed here: do not suggest or name specific ones. Point people to https://uitopia.vercel.app/docs/motion to browse and choose, and install one by name only when they pick it.
 
 ## Other (1)
 

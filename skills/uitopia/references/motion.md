@@ -1,6 +1,6 @@
 # Motion
 
-Two kinds of motion live here. Base components have small, quiet transitions. Motion pieces (`card-stack`, `dynamic-island`, the kinetic type set such as `roll-type` and so on) are showpieces, installed one at a time and never part of the `ui` umbrella. (`stack` is a plain layout component, not a Motion piece.)
+Two kinds of motion live here. Base components have small, quiet transitions. Motion pieces are showpieces, installed one at a time and never part of the `ui` umbrella. (`stack` is a plain layout component, not a Motion piece.)
 
 ## Should it animate?
 
@@ -29,7 +29,7 @@ Every animation needs a reason: spatial consistency, state change, feedback, or 
 
 ## Motion pieces (the `motion` library)
 
-- Folder `registry/ui/<name>/` with `index.tsx` plus helpers, or a single file. Dependencies come from each item's registry JSON: most pieces use the `motion` package, while the kinetic type pieces (`roll-type`, `shutter-type`, `smear-type`, `stack-type`, `warp-type`) need only `react` and `@uitopia/use-pause`.
+- Folder `registry/ui/<name>/` with `index.tsx` plus helpers, or a single file. Dependencies come from each item's registry JSON: most pieces use the `motion` package, while the kinetic type pieces need only `react` and `@uitopia/use-pause`.
 - Write DOM values inside the animation loop instead of re-rendering React per frame.
 - Springs for drag and anything interruptible (`{ type: "spring", duration: 0.5, bounce: 0.2 }`; keep bounce under 0.3). Use CSS for predetermined motion; under main-thread load Motion's `x` / `y` shorthands drop frames, so use a `transform` string when it matters.
 - Pause work when off screen (`use-pause` hook).

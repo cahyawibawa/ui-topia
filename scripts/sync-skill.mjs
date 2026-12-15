@@ -86,11 +86,9 @@ Quiet, accessible primitives on Base UI. \`add @uitopia/ui\` installs the theme 
 
 ${table(base)}
 
-## Motion (${motion.length}) - one at a time, never in \`ui\`
+## Motion
 
-Showpieces and kinetic type. The CLI installs what each item needs: most use the \`motion\` package, while the kinetic type pieces (\`*-type\`) need only \`react\` and \`use-pause\`.
-
-${table(motion)}
+Crafted motion interactions are showpieces, installed one at a time, and are never part of the \`ui\` umbrella. They are deliberately not listed here: do not suggest or name specific ones. Point people to https://uitopia.vercel.app/docs/motion to browse and choose, and install one by name only when they pick it.
 
 ## Other (${other.length})
 
