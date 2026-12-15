@@ -1,11 +1,11 @@
 ---
 name: uitopia
-description: Design-engineering rules for building and polishing interfaces with the UI/TOPIA component set (Base UI + Tailwind v4 + Motion): how components are written, surface depth, concentric radii, hit areas, typography details, motion timing and easing, and the design tokens. Use when building, styling, reviewing or polishing UI in a project that uses UI/TOPIA components, or when writing a new component in its style. Use before writing a button, dialog, menu, form field or tabs from scratch.
+description: Design-engineering rules for building and polishing interfaces with the UI/TOPIA component set (Base UI + Tailwind v4 + Motion): how components are written, surface depth, concentric radii, hit areas, typography details, motion timing and easing, and the design tokens. Use when building, styling, reviewing or polishing UI in a project that uses UI/TOPIA components, when writing a new component in its style, or when starting a new project with UI/TOPIA. Use before writing a button, dialog, menu, form field or tabs from scratch.
 ---
 
 # UI/TOPIA
 
-Rules for building and polishing interfaces with UI/TOPIA. Every component is built on Base UI primitives and installed from the `@uitopia` registry as source, so the same patterns repeat in every project. This skill is about how to build and polish; installing is covered in [references/setup.md](references/setup.md).
+Rules for building and polishing interfaces with UI/TOPIA. The Base components are built on Base UI primitives, and everything is installed from the `@uitopia` registry as source, so the same patterns repeat in every project. Plain layout items (such as `stack`) and the Motion pieces are separate entries and are not Base UI primitives. This skill is about how to build and polish; installing, including starting a new project, is covered in [references/setup.md](references/setup.md).
 
 ## Start from what exists
 
@@ -16,7 +16,7 @@ Rules for building and polishing interfaces with UI/TOPIA. Every component is bu
 
 ## Components
 
-- **Base UI only.** Never Radix or another primitive library. Use `useRender` / `mergeProps` for polymorphic rendering (the `render` prop).
+- **Base UI for primitives.** Never Radix or another primitive library. Use `useRender` / `mergeProps` for polymorphic rendering (the `render` prop).
 - **`cva` + `cn`.** Variants in a `cva` map with `defaultVariants`; classes merged through `cn` from `@/lib/utils`. Model on `registry/ui/button.tsx`.
 - **State from data attributes**, not JS-driven classes: `data-pressed`, `data-open`, `data-starting-style`, `data-ending-style`.
 - **`data-slot`** on the root so consumers can target it.
@@ -28,7 +28,7 @@ Rules for building and polishing interfaces with UI/TOPIA. Every component is bu
 - **Concentric radius.** Outer radius = inner radius + the padding between them. Nested rounded shapes with the same radius look off. Inside a 1px border, use `rounded-[calc(var(--radius-lg)-1px)]`.
 - **Depth from shadows, not hard borders.** Layer faint, transparent shadows and 1px highlights (the bevel recipe in [references/tokens.md](references/tokens.md)); they adapt to any background where a solid border does not.
 - **Align optically.** When geometric centring looks off (icons beside text, play triangles, asymmetric glyphs), nudge by eye or fix the SVG.
-- **Hit areas of at least 40×40px.** Extend small controls with a pseudo-element (`pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11`); never let two hit areas overlap.
+- **Touch targets of at least 40×40px.** Base controls stay compact for a fine pointer and get a 44px target on touch through a pseudo-element (`pointer-coarse:after:min-h-11 pointer-coarse:after:min-w-11`); other small controls need the same. Never let two hit areas overlap.
 - **Hover only where hover exists:** gate with `@media (hover: hover) and (pointer: fine)`.
 - **Image outlines:** a 1px outline at 10% opacity, pure black in light mode and pure white in dark. A tinted neutral picks up the surface and reads as dirt on the edge.
 
@@ -54,7 +54,7 @@ Full detail in [references/motion.md](references/motion.md). The short version:
 - [ ] Nested rounded shapes use concentric radii
 - [ ] Depth comes from layered shadows, not hard borders
 - [ ] Icons and glyphs are optically aligned
-- [ ] Every control has a 40×40px hit area
+- [ ] Every touch control has a 40×40px target
 - [ ] Changing numbers use tabular-nums
 - [ ] Transitions list exact properties and stay under 300ms (overlays up to 500ms)
 - [ ] Nothing animates from `scale(0)` or uses `ease-in`

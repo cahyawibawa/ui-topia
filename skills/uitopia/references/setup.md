@@ -10,7 +10,7 @@ UI/TOPIA is a set of components on **Base UI** (`@base-ui/react`), styled with T
 
 ## Steps
 
-1. Next.js + Tailwind v4 (`create-next-app`, or an existing app). A fresh app has no `components.json`: run `bunx shadcn@latest init` to create it (this also creates `lib/utils.ts`, see step 4). An existing project that already has one can skip this.
+1. Next.js + Tailwind v4 (`create-next-app`, or an existing app). A fresh app has no `components.json`: run `bunx shadcn@latest init` to create it (this also creates `lib/utils.ts`, see step 4). An existing project that already has one can skip `init`, but it still needs `lib/utils.ts` exporting `cn`: the components import it from `@/lib/utils`, and `@uitopia/ui` does not install it. If the project has none, run `bunx shadcn@latest add @uitopia/utils` before adding components.
 2. In `components.json`, merge the `registries` key into the existing top-level object. Do not replace the file:
    ```jsonc
    {
@@ -26,7 +26,7 @@ UI/TOPIA is a set of components on **Base UI** (`@base-ui/react`), styled with T
    # Motion pieces are never in `ui`; add the ones you want on top:
    bunx shadcn@latest add @uitopia/card-stack
    ```
-4. If the project already has `lib/utils.ts` (it ran `shadcn init`), the CLI stops at an overwrite prompt that `--yes` does not answer. Compare it with the registry's `cn`, then pass `--overwrite`.
+4. A few items (for example `sidebar` and `card-stack`) list `@uitopia/utils` as a dependency. If the project already has `lib/utils.ts` (it ran `shadcn init`), the CLI stops at an overwrite prompt for those that `--yes` does not answer. Compare it with the registry's `cn`, then pass `--overwrite`.
 5. Fonts are app-level, not in the registry: load Inter and Geist Mono with `next/font` and expose `--font-inter` / `--font-geist-mono`, or point `--font-sans` / `--font-mono` at the project's own.
 6. Dark mode is the `.dark` class on `<html>` (for example `next-themes` with `attribute="class"`).
 7. Verify: `bunx tsc --noEmit` and the production build.

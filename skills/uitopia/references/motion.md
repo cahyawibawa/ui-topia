@@ -20,7 +20,7 @@ Every animation needs a reason: spatial consistency, state change, feedback, or 
 - Never `transition: all`. Name the properties.
 - Start from `scale(0.95)` with `opacity: 0`, never `scale(0)`.
 - Popovers, menus, tooltips: `transform-origin: var(--transform-origin)` so they grow from the trigger. Modals stay centred.
-- Press feedback: `scale(0.97)` on `:active`.
+- Press feedback: `scale(0.96)` to `scale(0.98)` on `:active`, nearer `0.98` on wide elements (at `0.96` a full-width box pulls each edge in by about 14px), never below `0.95`.
 - Prefer CSS transitions to keyframes for anything that can retrigger quickly (they retarget instead of restarting). Base UI exposes `data-starting-style` and `data-ending-style` for enter and exit.
 - Stagger lists 30-80ms apart, and never block interaction during it.
 - Tooltips: a delay first, then instant for neighbours (`data-instant`).
