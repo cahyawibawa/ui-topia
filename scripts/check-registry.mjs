@@ -216,6 +216,13 @@ if (FIX) {
   );
   writeFileSync("registry.json", `${JSON.stringify(registry, null, 2)}\n`);
   console.log("registry.json rewritten from imports");
+  // Re-exports can't be fixed from the lists, so don't claim success.
+  const manual = problems.filter((problem) => problem.includes("re-exports"));
+  if (manual.length) {
+    console.error("\nstill needs a manual fix:\n");
+    for (const problem of manual) console.error(`  ${problem}`);
+    process.exit(1);
+  }
   process.exit(0);
 }
 

@@ -22,16 +22,32 @@ const option = (name, fallback) => {
   return i === -1 ? fallback : args[i + 1];
 };
 
-const base = option("url", "https://uitopia.vercel.app").replace(/\/$/, "");
-const items = ["theme", "ui", "card-stack"];
-const tokens = ["--radius: 0.625rem", "--color-info", "--ease-drawer"];
+const url = option("url", "https://uitopia.vercel.app");
+if (!url || url.startsWith("--")) {
+  console.error("--url needs a value, e.g. --url http://localhost:3000");
+  process.exit(1);
+}
+const base = url.replace(/\/$/, "");
+// `theme` is not listed: the `ui` umbrella must pull it in on its own.
+const items = ["ui", "card-stack"];
+// A mapping alone doesn't prove its value landed, so check values, the dark
+// palette and the animate plugin too.
+const tokens = [
+  "--radius: 0.625rem",
+  "--color-info",
+  "--info: oklch",
+  "--ease-drawer",
+  ".dark",
+  "tailwindcss-animate",
+];
 
 const root = mkdtempSync(join(tmpdir(), "uitopia-smoke-"));
 const app = join(root, "app");
 
 function run(cmd, cmdArgs, cwd = root) {
   console.log(`\n$ ${cmd} ${cmdArgs.join(" ")}`);
-  const { status } = spawnSync(cmd, cmdArgs, { cwd, stdio: "inherit" });
+  const { status, error } = spawnSync(cmd, cmdArgs, { cwd, stdio: "inherit" });
+  if (error) throw new Error(`could not run ${cmd}: ${error.message}`);
   if (status !== 0)
     throw new Error(`${cmd} ${cmdArgs[0]} exited with ${status}`);
 }

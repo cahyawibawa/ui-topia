@@ -12,7 +12,6 @@
       "cssVars": {
         "theme": {
           "color-background": "var(--background)",
-          "color-background-subtle": "var(--background-subtle)",
           "color-foreground": "var(--foreground)",
           "color-card": "var(--card)",
           "color-card-foreground": "var(--card-foreground)",
@@ -148,6 +147,7 @@
       "name": "ui",
       "type": "registry:ui",
       "registryDependencies": [
+        "@uitopia/theme",
         "@uitopia/accordion",
         "@uitopia/alert",
         "@uitopia/alert-dialog",

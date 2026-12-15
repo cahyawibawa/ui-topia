@@ -9,7 +9,6 @@
   "cssVars": {
     "theme": {
       "color-background": "var(--background)",
-      "color-background-subtle": "var(--background-subtle)",
       "color-foreground": "var(--foreground)",
       "color-card": "var(--card)",
       "color-card-foreground": "var(--card-foreground)",
