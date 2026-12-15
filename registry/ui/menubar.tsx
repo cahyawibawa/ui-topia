@@ -4,11 +4,28 @@ import type { Menu as MenuPrimitive } from "@base-ui/react/menu";
 import { Menubar as MenubarPrimitive } from "@base-ui/react/menubar";
 
 import { cn } from "@/lib/utils";
-import { MenuPopup, MenuTrigger } from "@/registry/ui/menu";
+import {
+  Menu,
+  MenuCheckboxItem,
+  MenuGroup,
+  MenuGroupLabel,
+  MenuItem,
+  MenuPopup,
+  MenuRadioGroup,
+  MenuRadioItem,
+  MenuSeparator,
+  MenuShortcut,
+  MenuSub,
+  MenuSubPopup,
+  MenuSubTrigger,
+  MenuTrigger,
+} from "@/registry/ui/menu";
 
 // The menus inside a menubar are ordinary menus, so the root, items, checkboxes,
 // radios and submenus come from there. Only the bar, its triggers and the
-// popup alignment are specific to a menubar.
+// popup alignment are specific to a menubar. Imported then re-exported, not
+// `export ... from`: the shadcn CLI rewrites the `@/registry/ui/*` alias in
+// imports only.
 export {
   Menu as MenubarMenu,
   MenuCheckboxItem as MenubarCheckboxItem,
@@ -22,7 +39,7 @@ export {
   MenuSub as MenubarSub,
   MenuSubPopup as MenubarSubPopup,
   MenuSubTrigger as MenubarSubTrigger,
-} from "@/registry/ui/menu";
+};
 
 function Menubar({ className, ...props }: MenubarPrimitive.Props) {
   return (
