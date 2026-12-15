@@ -1,6 +1,6 @@
 ---
 name: uitopia
-description: Design-engineering rules for building and polishing interfaces with the UI/TOPIA component set (Base UI + Tailwind v4 + Motion): how components are written, surface depth, concentric radii, hit areas, typography details, motion timing and easing, and the design tokens. Use when building, styling, reviewing or polishing UI in a project that uses UI/TOPIA components, when writing a new component in its style, or when starting a new project with UI/TOPIA. Use before writing a button, dialog, menu, form field or tabs from scratch.
+description: Design-engineering rules for building and polishing interfaces with the UI/TOPIA component set (Base UI + Tailwind v4 + Motion): how components are written, surface depth, concentric radii, hit areas, typography details, motion timing and easing, and the design tokens. Use when building, styling, reviewing or polishing UI in a project that uses UI/TOPIA components, when writing a new component in its style, or when setting up or adopting UI/TOPIA in a new or existing project. Use before writing a button, dialog, menu, form field or tabs from scratch.
 ---
 
 # UI/TOPIA
