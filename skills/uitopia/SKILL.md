@@ -13,6 +13,7 @@ Rules for building and polishing interfaces with UI/TOPIA. The Base components a
 2. If it does not exist, build it in the style below, small enough to contribute back.
 3. Brand changes (colour, radius, font) go in the project's CSS variables. Never fork a component to restyle it.
 4. Starting a new project, or an install fails? Read [references/setup.md](references/setup.md). Only then.
+5. Install only the components the project needs, chosen with the user. Never the whole `ui` set unless they ask for it. For crafted motion interactions, point them to https://uitopia.vercel.app/docs/motion instead of installing motion pieces.
 
 ## Components
 

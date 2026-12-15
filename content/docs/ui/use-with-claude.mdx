@@ -33,25 +33,29 @@ This creates a symlink, `~/.claude/skills/uitopia`, so pulling the repository up
 
 Ask Claude for what you want, for example "set up a portfolio with the uitopia design system". Under the hood it:
 
-1. Creates `components.json` with `bunx shadcn@latest init` if the project has none, and adds the registry to it:
+1. Creates `components.json` by hand, or merges the registry into the one you already have. It skips `shadcn init`, which adds a stock shadcn button and CSS that UI/TOPIA does not use:
 
    ```jsonc
    {
-     // ...existing keys stay as they are
+     // ...the usual tailwind and aliases keys
      "registries": { "@uitopia": "https://uitopia.vercel.app/r/{name}.json" }
    }
    ```
 
-2. Installs the theme and the components it needs. `@uitopia/ui` already includes the theme and the Base set (except `sidebar`, which is added on its own); Motion pieces such as `card-stack` are added on top:
+2. Installs the theme once, then only the components the project needs, which you choose:
 
    ```bash
-   bunx shadcn@latest add @uitopia/ui
-   bunx shadcn@latest add @uitopia/card-stack
+   bunx shadcn@latest add @uitopia/theme
+   bunx shadcn@latest add @uitopia/button @uitopia/dialog
    ```
+
+   `@uitopia/ui` installs every Base component at once, except `sidebar`, which you add on its own. Ask for it only if you want the whole set. Note that `shadcn add --all` is not the same thing: it installs shadcn's own default components and ignores the UI/TOPIA registry.
 
 3. Loads fonts, turns on the `.dark` class for dark mode, then typechecks and builds.
 
 Components import `cn` from the `cn` package, which the CLI installs as a dependency, so they do not need a `lib/utils.ts` and installing them never overwrites yours. The package needs Node.js 22 or newer.
+
+For crafted motion interactions, browse the [Motion docs](/docs/motion) and add a piece when you want one.
 
 ## Brand it without forking
 
