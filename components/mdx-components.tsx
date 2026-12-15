@@ -4,6 +4,7 @@ import { CodeCollapsibleWrapper } from "@/components/code-collapsible-wrapper";
 import { CodeTabs } from "@/components/code-tabs";
 import { ComponentPreview } from "@/components/component-preview";
 import { ComponentSource } from "@/components/component-source";
+import { CopyCommand } from "@/components/docs/copy-command";
 import { CardStackTuner } from "@/components/docs/demos/card-stack-tuner";
 import { ComponentAnatomy } from "@/components/docs/demos/component-anatomy";
 import {
@@ -88,6 +89,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
     TabularTimerDemo,
     ComponentCli,
     CodeTabs,
+    CopyCommand,
     InstallCommand,
     ComponentPreview: ({
       name,
