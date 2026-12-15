@@ -13,7 +13,8 @@ export function useCopyToClipboard({
   const [isCopied, setIsCopied] = React.useState(false);
 
   const copyToClipboard = (value: string) => {
-    if (typeof window === "undefined" || !navigator.clipboard.writeText) {
+    // `navigator.clipboard` is undefined outside secure contexts (plain http).
+    if (typeof window === "undefined" || !navigator.clipboard?.writeText) {
       return;
     }
 

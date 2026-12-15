@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 
 // A one-line shell command that copies when you click anywhere on the box, for
 // pages that point at a single thing to install. Package-manager tabs live in
-// `InstallCommand`.
+// `InstallCommand`. `className` styles the wrapper (margins, width), not the box.
 export function CopyCommand({
   command,
   className,
