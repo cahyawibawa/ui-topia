@@ -23,7 +23,7 @@ jobs:
       NEXT_PUBLIC_APP_URL: https://uitopia.vercel.app
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       # The `cn` package every component imports needs Node 22 or newer; this
       # matches "engines" in package.json and .nvmrc.
