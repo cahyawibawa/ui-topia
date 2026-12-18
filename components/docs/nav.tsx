@@ -95,7 +95,7 @@ function measureLabel(link: HTMLElement): Rect | null {
 
 /**
  * One hand-drawn ring. It moves and resizes with transforms only; the stroke
- * stays 1.75px at any size because it is non-scaling.
+ * keeps its thickness at any size because it is non-scaling.
  */
 function InkRing({
   rect,
@@ -226,14 +226,22 @@ export function SidebarNav({
 
   const onFocus = (event: FocusEvent<HTMLElement>) => {
     const link = (event.target as HTMLElement).closest<HTMLElement>("a");
-    // Mouse clicks focus too; only the keyboard gets the ring.
-    if (!link?.matches(":focus-visible")) return;
+    // Mouse clicks focus too; only the keyboard gets the ring, and a click
+    // after keyboard use takes it away.
+    if (!link?.matches(":focus-visible")) {
+      focusedLink.current = null;
+      setFocusVisible(false);
+      return;
+    }
     const rect = measureLabel(link);
     if (!rect) return;
     focusedLink.current = link;
     setFocus((f) => ({ rect, draw: (f?.draw ?? 0) + (focusVisible ? 1 : 2) }));
     setFocusVisible(true);
   };
+
+  // Clicking the link that already has keyboard focus fires no new focus event.
+  const onPointerDown = () => setFocusVisible(false);
 
   const onBlur = (event: FocusEvent<HTMLElement>) => {
     if (event.currentTarget.contains(event.relatedTarget as Node | null))
@@ -261,6 +269,7 @@ export function SidebarNav({
       onBlur={onBlur}
       onFocus={onFocus}
       onKeyDown={onKeyDown}
+      onPointerDown={onPointerDown}
       ref={navRef}
     >
       {group.sections.map((section, i) => (
