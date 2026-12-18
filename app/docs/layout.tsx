@@ -71,7 +71,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       {/* From xl the content is the centre column and the sidebar/TOC sit in
           the equal 1fr gutters, so the article is centred in the viewport. */}
       <div className="grid px-4 pb-24 md:grid-cols-[14rem_minmax(0,1fr)] md:px-6 md:pb-0 xl:grid-cols-[minmax(0,1fr)_minmax(0,42rem)_minmax(0,1fr)]">
-        <aside className="sticky top-14 hidden h-[calc(100svh-3.5rem)] w-56 overflow-y-auto pb-10 md:col-start-1 md:row-start-1 md:block">
+        {/* The left padding and matching negative margin leave room for the ink
+            focus ring, which reaches past the labels and would be clipped by
+            the scroll container. */}
+        <aside className="-ml-3 sticky top-14 hidden h-[calc(100svh-3.5rem)] w-[calc(14rem+0.75rem)] overflow-y-auto pb-10 pl-3 md:col-start-1 md:row-start-1 md:block">
           <div className="mb-6">
             <GroupTabs groups={groups} />
           </div>
