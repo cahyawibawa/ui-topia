@@ -1,4 +1,5 @@
 import { bundledLanguages, codeToHast } from "shiki";
+import { codeTheme } from "@/lib/code-theme";
 
 type HastNode = {
   type: string;
@@ -8,8 +9,6 @@ type HastNode = {
   data?: { meta?: string };
   children?: HastNode[];
 };
-
-const THEMES = { light: "github-light", dark: "github-dark" } as const;
 
 function textContent(node: HastNode): string {
   if (node.type === "text") return node.value ?? "";
@@ -37,8 +36,7 @@ function titleFrom(meta?: string) {
 async function highlight(code: string, lang: string) {
   const hast = await codeToHast(code, {
     lang,
-    themes: THEMES,
-    defaultColor: false,
+    theme: codeTheme,
     transformers: [
       {
         line(node) {
@@ -51,8 +49,8 @@ async function highlight(code: string, lang: string) {
 }
 
 /**
- * Highlights fenced code blocks (dual light/dark themes through
- * `--shiki-light` / `--shiki-dark` vars) and carries the fence's
+ * Highlights fenced code blocks (one monochrome theme, light/dark through
+ * the `--shiki-*` vars in globals.css) and carries the fence's
  * `title="..."` meta through as `data-title` + `data-language` on `<pre>`.
  */
 export function rehypeSyntaxHighlight() {

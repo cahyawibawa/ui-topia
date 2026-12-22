@@ -164,7 +164,18 @@
   --primary-blue: oklch(0.623 0.214 259.815);
   --neutral-loud: #050505cc;
   --neutral-faint: #00000052;
-  --code-surface: var(--shiki-light-bg, #f8f8f8);
+  --code-surface: #fff;
+  --shiki-background: var(--code-surface);
+  --shiki-foreground: #171717;
+  --shiki-token-keyword: #171717;
+  --shiki-token-function: #404040;
+  --shiki-token-constant: #525252;
+  --shiki-token-parameter: #525252;
+  --shiki-token-string: #2158d6;
+  --shiki-token-string-expression: #2158d6;
+  --shiki-token-punctuation: #737373;
+  --shiki-token-link: #404040;
+  --shiki-token-comment: #8f8f8f;
 }
 
 .dark {
@@ -215,7 +226,17 @@
   --code-foreground: var(--foreground);
   --code-highlight: oklch(1 0 0 / 8%);
   --primary-blue: oklch(0.546 0.245 262.881);
-  --code-surface: var(--shiki-dark-bg, #121212);
+  --code-surface: #121212;
+  --shiki-foreground: #ededed;
+  --shiki-token-keyword: #ededed;
+  --shiki-token-function: #d4d4d4;
+  --shiki-token-constant: #b8b8b8;
+  --shiki-token-parameter: #b8b8b8;
+  --shiki-token-string: #7aa7ff;
+  --shiki-token-string-expression: #7aa7ff;
+  --shiki-token-punctuation: #8f8f8f;
+  --shiki-token-link: #d4d4d4;
+  --shiki-token-comment: #6e6e6e;
 }
 
 /* Docs ground (light only): an off-white page with white surfaces lifted on it,
@@ -375,7 +396,7 @@ html:not(.dark) body:has(.docs-ground) {
 
   figure.shiki {
     background-color: var(--code-surface) !important;
-    border-color: color-mix(in srgb, var(--code-surface) 80%, transparent 20%);
+    border-color: var(--border);
   }
 
   figure.shiki pre {
@@ -389,7 +410,8 @@ html:not(.dark) body:has(.docs-ground) {
   border-radius: var(--radius-xl);
   border-width: 1px;
   border-style: solid;
-  border-color: color-mix(in srgb, var(--code-surface) 80%, transparent 20%);
+  border-color: var(--border);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 4%);
   margin-top: calc(var(--spacing) * 6);
   overflow: hidden;
   font-size: var(--text-sm);
@@ -465,15 +487,6 @@ html:not(.dark) body:has(.docs-ground) {
   min-height: calc(var(--spacing) * 1);
   width: 100%;
   display: inline-block;
-}
-
-[data-line] span {
-  color: var(--shiki-light);
-
-  @variant dark {
-    /* biome-ignore lint/suspicious/noDuplicateProperties: a nested Tailwind variant, a separate rule rather than a duplicate */
-    color: var(--shiki-dark) !important;
-  }
 }
 
 [data-highlighted-line],
