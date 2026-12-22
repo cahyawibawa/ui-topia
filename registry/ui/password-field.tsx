@@ -5,7 +5,7 @@ import { cn } from "cn";
 import { EyeIcon, EyeOffIcon } from "lucide-react";
 
 function PasswordField(props: PasswordFieldPrimitive.Root.Props) {
-  return <PasswordFieldPrimitive.Root {...props} />;
+  return <PasswordFieldPrimitive.Root data-slot="password-field" {...props} />;
 }
 
 function PasswordFieldGroup({
