@@ -99,7 +99,10 @@ function MenuCheckboxItem({
   );
 }
 
-function MenuRadioGroup(props: MenuPrimitive.RadioGroup.Props) {
+// biome-ignore lint/suspicious/noExplicitAny: same default as Base UI, so untyped usage keeps compiling
+function MenuRadioGroup<Value = any>(
+  props: MenuPrimitive.RadioGroup.Props<Value>,
+) {
   return <MenuPrimitive.RadioGroup data-slot="menu-radio-group" {...props} />;
 }
 
