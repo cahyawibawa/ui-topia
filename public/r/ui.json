@@ -32,6 +32,7 @@
     "@uitopia/navigation-menu",
     "@uitopia/meter",
     "@uitopia/number-field",
+    "@uitopia/password-field",
     "@uitopia/pagination",
     "@uitopia/popover",
     "@uitopia/preview-card",

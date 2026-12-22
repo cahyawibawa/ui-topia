@@ -177,6 +177,7 @@
         "@uitopia/navigation-menu",
         "@uitopia/meter",
         "@uitopia/number-field",
+        "@uitopia/password-field",
         "@uitopia/pagination",
         "@uitopia/popover",
         "@uitopia/preview-card",
@@ -1887,6 +1888,19 @@
       "categories": ["field", "input", "label", "number", "helper", "hint"]
     },
     {
+      "name": "field-password-field",
+      "description": "Field with password field",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/field", "@uitopia/password-field"],
+      "files": [
+        {
+          "path": "registry/components/field-password-field.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["field", "input", "label", "password", "helper", "hint"]
+    },
+    {
       "name": "field-radio",
       "description": "Field with radio group",
       "type": "registry:example",
@@ -2634,6 +2648,43 @@
         }
       ],
       "categories": ["number field"]
+    },
+    {
+      "name": "password-field",
+      "type": "registry:ui",
+      "dependencies": ["@base-ui/react", "cn", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/ui/password-field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "password-field-demo",
+      "description": "A password field with a show/hide toggle",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/password-field"],
+      "files": [
+        {
+          "path": "registry/components/password-field-demo.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["password field"]
+    },
+    {
+      "name": "password-field-disabled",
+      "description": "A disabled password field",
+      "type": "registry:example",
+      "registryDependencies": ["@uitopia/password-field"],
+      "files": [
+        {
+          "path": "registry/components/password-field-disabled.tsx",
+          "type": "registry:example"
+        }
+      ],
+      "categories": ["password field"]
     },
     {
       "name": "pagination",
