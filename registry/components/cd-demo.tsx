@@ -123,7 +123,7 @@ export default function CDPlayer() {
                     repeat: Number.POSITIVE_INFINITY,
                     repeatType: "reverse",
                     duration: 1,
-                    type: "linear",
+                    ease: "linear",
                   },
                 }}
                 className="h-4 w-0.5 rounded-full bg-[#999592]"
@@ -136,7 +136,7 @@ export default function CDPlayer() {
                     repeat: Number.POSITIVE_INFINITY,
                     repeatType: "reverse",
                     duration: 1.5,
-                    type: "linear",
+                    ease: "linear",
                   },
                 }}
                 className="h-4 w-0.5 rounded-full bg-[#999592]"
@@ -149,7 +149,7 @@ export default function CDPlayer() {
                     repeat: Number.POSITIVE_INFINITY,
                     repeatType: "reverse",
                     duration: 0.8,
-                    type: "linear",
+                    ease: "linear",
                   },
                 }}
                 className="h-2 w-0.5 rounded-full bg-[#999592]"
@@ -162,7 +162,7 @@ export default function CDPlayer() {
                     repeat: Number.POSITIVE_INFINITY,
                     repeatType: "reverse",
                     duration: 1.8,
-                    type: "linear",
+                    ease: "linear",
                   },
                 }}
                 className="h-3 w-0.5 rounded-full bg-[#999592]"
@@ -175,7 +175,7 @@ export default function CDPlayer() {
                     repeat: Number.POSITIVE_INFINITY,
                     repeatType: "reverse",
                     duration: 0.6,
-                    type: "linear",
+                    ease: "linear",
                   },
                 }}
                 className="h-1 w-0.5 rounded-full bg-[#999592]"
