@@ -22,7 +22,7 @@ export function CodeCollapsibleWrapper({
     <Collapsible
       open={isOpened}
       onOpenChange={setIsOpened}
-      className={cn("group/collapsible md:-mx-1 relative", className)}
+      className={cn("group/collapsible relative", className)}
       {...props}
     >
       <CollapsiblePanel
@@ -34,7 +34,7 @@ export function CodeCollapsibleWrapper({
       </CollapsiblePanel>
       {/* Bottom gradient trigger - shows when collapsed. z-10 keeps the fade above
           the code gutter's sticky line numbers (z-index 2). */}
-      <CollapsibleTrigger className="-bottom-2 absolute inset-x-0 z-10 flex h-20 cursor-pointer items-center justify-center rounded-b-lg bg-gradient-to-b from-transparent via-50% via-background to-background font-medium text-muted-foreground text-sm transition-colors hover:text-foreground group-data-open/collapsible:hidden">
+      <CollapsibleTrigger className="absolute inset-x-0 bottom-0 z-10 flex h-20 cursor-pointer items-center justify-center rounded-b-xl border-border border-b bg-gradient-to-b from-transparent via-50% via-code-surface to-code-surface font-medium text-muted-foreground text-sm transition-colors hover:text-foreground group-data-open/collapsible:hidden">
         Expand
       </CollapsibleTrigger>
       {/* Collapse button - shows when expanded */}

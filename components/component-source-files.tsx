@@ -35,9 +35,9 @@ export function ComponentSourceFiles({ files }: { files: SourceFile[] }) {
   if (files.length === 1) {
     const [file] = files as [SourceFile];
     return (
-      <div className="relative rounded-xl border border-muted-foreground/10 bg-code-surface">
+      <div className="relative rounded-xl border border-border bg-code-surface shadow-[0_1px_2px_oklch(0_0_0/4%)]">
         <figure
-          className="!m-0 !mt-0 !border-0 relative"
+          className="!m-0 !mt-0 !border-0 !shadow-none relative"
           data-rehype-pretty-code-figure=""
         >
           <figcaption
@@ -61,7 +61,7 @@ export function ComponentSourceFiles({ files }: { files: SourceFile[] }) {
   const current = files.find((file) => file.name === active) ?? files[0];
 
   return (
-    <div className="not-prose relative overflow-hidden rounded-[17px] border border-muted-foreground/10 bg-code-surface">
+    <div className="not-prose relative overflow-hidden rounded-[17px] border border-border bg-code-surface shadow-[0_1px_2px_oklch(0_0_0/4%)]">
       <Tabs
         className="gap-0"
         onValueChange={(value) => {

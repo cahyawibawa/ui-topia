@@ -1,6 +1,7 @@
 import { transformerNotationWordHighlight } from "@shikijs/transformers";
 import type { ShikiTransformer } from "shiki";
 import { codeToHtml } from "shiki";
+import { codeTheme } from "@/lib/code-theme";
 
 export const transformers = [
   {
@@ -67,10 +68,7 @@ export async function highlightCode(
   const { showLineNumbers = false } = options ?? {};
   const html = await codeToHtml(code, {
     lang: language,
-    themes: {
-      dark: "github-dark",
-      light: "github-light",
-    },
+    theme: codeTheme,
     transformers: [
       {
         pre(node) {

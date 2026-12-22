@@ -31,7 +31,7 @@ export function CodeBlockCommand({
   }, [__npm__, __pnpm__, __yarn__, __bun__]);
 
   return (
-    <div className="not-prose relative overflow-hidden rounded-[17px] border border-muted-foreground/10 bg-code-surface">
+    <div className="not-prose relative overflow-hidden rounded-[17px] border border-border bg-code-surface shadow-[0_1px_2px_oklch(0_0_0/4%)]">
       <Tabs
         value={packageManager}
         onValueChange={(value) => {
