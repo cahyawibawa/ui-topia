@@ -238,7 +238,7 @@ function PanelHints({
 const RADIUS = 24;
 
 /** a few frames in, once the card is under way, the stage and panel are drawn */
-const PANEL_MS = 60;
+const PANEL_MS = 40;
 
 /**
  * The demo as it always was, with a Tune button in its corner. Press it and the
@@ -328,14 +328,19 @@ export function TunableDemo({
     };
   }, [open, hide]);
 
-  /* ease-in-out, because this is a layout crossing the screen, not a thing
-     appearing. The start is mild, so the card answers the press at once, and
-     the end is firm, so it settles without the long tail a spring has */
-  const travel = reduce
+  /* ease-out with no ease-in at all: the card is already moving on the first
+     frame, which is the one the eye is on, and it spends the rest of the time
+     settling. Going back is shorter than going out, since there the system is
+     answering rather than the reader deciding. */
+  const DRAWER = [0.32, 0.72, 0, 1] as const;
+  const into = reduce
     ? { duration: 0 }
-    : ({ duration: 0.28, ease: [0.55, 0, 0.1, 1] } as const);
+    : ({ duration: 0.24, ease: DRAWER } as const);
+  const back = reduce
+    ? { duration: 0 }
+    : ({ duration: 0.2, ease: DRAWER } as const);
   const fade = (delay: number) =>
-    reduce ? { duration: 0 } : { duration: 0.15, delay };
+    reduce ? { duration: 0 } : { duration: 0.12, delay };
 
   return (
     <LayoutGroup id={id}>
@@ -349,7 +354,7 @@ export function TunableDemo({
             className="relative"
             layoutId={id}
             style={{ borderRadius: RADIUS, minHeight: home ? undefined : held }}
-            transition={travel}
+            transition={back}
           >
             <motion.div
               animate={{ opacity: 1 }}
@@ -386,7 +391,7 @@ export function TunableDemo({
                   exit={{ opacity: 0 }}
                   initial={{ opacity: 0 }}
                   onClick={hide}
-                  transition={{ duration: reduce ? 0 : 0.2 }}
+                  transition={{ duration: reduce ? 0 : 0.16 }}
                 />
                 <motion.div
                   aria-label={`${title}, tuning`}
@@ -395,7 +400,7 @@ export function TunableDemo({
                   layoutId={id}
                   role="dialog"
                   style={{ borderRadius: RADIUS }}
-                  transition={travel}
+                  transition={into}
                 >
                   <motion.div
                     animate={{ opacity: 1 }}
@@ -431,7 +436,7 @@ export function TunableDemo({
                     className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
                     exit={{ opacity: 0, transition: { duration: 0.08 } }}
                     initial={{ opacity: 0 }}
-                    transition={fade(0)}
+                    transition={fade(0.03)}
                   >
                     {panel && (
                       <PanelHints hints={hints}>
