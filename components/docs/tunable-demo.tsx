@@ -52,9 +52,39 @@ export function hintsOf(knobs: Record<string, Knob>) {
 }
 
 /**
+ * How the surface opens and closes, in seconds. These are tuned from the panel
+ * the surface opens, in its Animation folder: change one, close it, and the way
+ * back is already the new one.
+ */
+export interface Morph {
+  /** the way out, and the curve both ways share */
+  into: number;
+  ease: [number, number, number, number];
+  /** the way back */
+  back: number;
+  /** how long the panel waits for the card before it fades in */
+  panelDelay: number;
+}
+
+export const MORPH_DEFAULTS: Morph = {
+  into: 0.38,
+  ease: [0.38, 0.35, 0.12, 1],
+  back: 0.3,
+  panelDelay: 0.16,
+};
+
+/** keyed by the label DialKit draws for the Animation folder's sliders */
+const MORPH_HINTS = {
+  Close: "How long the surface takes to go back, in milliseconds.",
+  "Panel Delay":
+    "How long the panel waits for the card before it fades in, in milliseconds.",
+};
+
+/**
  * A DialKit panel for a component's tuning: one slider per knob, grouped into
- * folders, plus Randomize and Reset. The values come back in the same flat
- * shape as `defaults`, ready to pass to the component as its `tuning` prop.
+ * folders, plus Randomize and Reset, and an Animation folder for how the surface
+ * itself opens. `values` come back in the same flat shape as `defaults`, ready
+ * to pass to the component as its `tuning` prop; `morph` goes to `TunableDemo`.
  *
  * Docs only. The component never imports DialKit, so installing it does not
  * pull a dev tool into someone's project.
@@ -64,7 +94,7 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   id: string,
   defaults: T,
   knobs: { [K in keyof T]: Knob },
-): T {
+): { values: T; morph: Morph } {
   const keys = Object.keys(knobs) as (keyof T & string)[];
 
   /* built once: DialKit registers a panel by its config, and a new object on
@@ -81,6 +111,17 @@ export function useTuning<T extends { [K in keyof T]: number }>(
     }
     return {
       ...folders,
+      /* not in Randomize: that is for the component's own feel, and shuffling
+         how the surface opens would make it hard to judge */
+      animation: {
+        open: {
+          type: "easing",
+          duration: MORPH_DEFAULTS.into,
+          ease: MORPH_DEFAULTS.ease,
+        },
+        close: [MORPH_DEFAULTS.back * 1000, 100, 800, 10],
+        panelDelay: [MORPH_DEFAULTS.panelDelay * 1000, 0, 400, 10],
+      },
       randomize: { type: "action", label: "Randomize" },
       reset: { type: "action", label: "Reset" },
     };
@@ -111,7 +152,33 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   for (const key of keys) {
     out[key] = values[knobs[key].group]?.[key] ?? defaults[key];
   }
-  return out as T;
+
+  const animation = (
+    dial.values as unknown as {
+      animation?: {
+        open?: { duration?: number; ease?: number[] };
+        close?: number;
+        panelDelay?: number;
+      };
+    }
+  ).animation;
+  const open = animation?.open;
+  const morph: Morph = {
+    into: open?.duration ?? MORPH_DEFAULTS.into,
+    ease:
+      open?.ease && open.ease.length === 4
+        ? (open.ease as Morph["ease"])
+        : MORPH_DEFAULTS.ease,
+    back:
+      animation?.close !== undefined
+        ? animation.close / 1000
+        : MORPH_DEFAULTS.back,
+    panelDelay:
+      animation?.panelDelay !== undefined
+        ? animation.panelDelay / 1000
+        : MORPH_DEFAULTS.panelDelay,
+  };
+  return { values: out as T, morph };
 }
 
 /**
@@ -258,11 +325,14 @@ const PANEL_MS = 40;
 export function TunableDemo({
   title,
   hints = {},
+  morph = MORPH_DEFAULTS,
   children,
 }: {
   title: string;
   /** a line per control, by the label DialKit draws. See `hintsOf`. */
   hints?: Record<string, string>;
+  /** how it opens and closes. `useTuning` returns it, tuned from the panel. */
+  morph?: Morph;
   children: ReactNode;
 }) {
   const id = useId();
@@ -321,17 +391,17 @@ export function TunableDemo({
      loads that hard reads as a jump followed by a wait, which is rushed, not
      quick. Going back is shorter than going out, since there the system is
      answering rather than the reader deciding. */
-  const SETTLE = [0.38, 0.35, 0.12, 1] as const;
   const into = reduce
     ? { duration: 0 }
-    : ({ duration: 0.38, ease: SETTLE } as const);
+    : { duration: morph.into, ease: morph.ease };
   const back = reduce
     ? { duration: 0 }
-    : ({ duration: 0.3, ease: SETTLE } as const);
+    : { duration: morph.back, ease: morph.ease };
   /* the card first, then what is on it: the panel waits for the card to be
      most of the way there, so things arrive in order rather than all at once */
   const fade = (delay: number) =>
     reduce ? { duration: 0 } : { duration: 0.2, delay };
+  const allHints = { ...MORPH_HINTS, ...hints };
 
   return (
     <LayoutGroup id={id}>
@@ -414,10 +484,10 @@ export function TunableDemo({
                       aria-label="Tuning"
                       className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
                       initial={{ opacity: 0 }}
-                      transition={fade(0.16)}
+                      transition={fade(morph.panelDelay)}
                     >
                       {panel && (
-                        <PanelHints hints={hints}>
+                        <PanelHints hints={allHints}>
                           <DialRoot
                             defaultOpen
                             mode="inline"

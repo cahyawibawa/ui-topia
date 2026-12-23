@@ -15,7 +15,9 @@
   -webkit-font-smoothing: antialiased;
 
   --dial-radius: 10px;
-  --dial-glass-bg: transparent;
+  /* the page's own colour, not transparent: the sticky header takes its fill
+     from this, and with none the sliders scroll up through it */
+  --dial-glass-bg: var(--background);
   --dial-dropdown-bg: var(--popover);
   --dial-shadow: none;
   --dial-shadow-collapsed: none;
