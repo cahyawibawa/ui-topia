@@ -74,8 +74,9 @@
     scale 0.15s;
 }
 
+/* DialKit's join pulls the next button up by the gap; zero it so the container's gap is the spacing */
 .tuning-panel .dialkit-folder-inner > .dialkit-button + .dialkit-button {
-  margin-top: 6px !important;
+  margin-top: 0 !important;
 }
 
 .tuning-panel .dialkit-folder-inner > .dialkit-button::after {
