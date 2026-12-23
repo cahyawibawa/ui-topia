@@ -33,7 +33,7 @@ export function PhotoStackDemo() {
     KNOBS,
   );
   return (
-    <TunableDemo>
+    <TunableDemo title="Photo stack">
       <DemoPlayer className="my-0" script={photoStackScript} slug="photo-stack">
         <PhotoStack photos={photosAt("/images/photo-stack")} tuning={tuning} />
       </DemoPlayer>
