@@ -5,7 +5,7 @@ import { CodeTabs } from "@/components/code-tabs";
 import { ComponentPreview } from "@/components/component-preview";
 import { ComponentSource } from "@/components/component-source";
 import { CopyCommand } from "@/components/docs/copy-command";
-import { CardStackTuner } from "@/components/docs/demos/card-stack-tuner";
+import { CardStackDemo } from "@/components/docs/demos/card-stack";
 import { ComponentAnatomy } from "@/components/docs/demos/component-anatomy";
 import {
   ConcentricCardDemo,
@@ -61,7 +61,7 @@ export function getMDXComponents(components?: MDXComponents): MDXComponents {
       </div>
     ),
     ResourceGroup,
-    CardStackTuner,
+    CardStackDemo,
     ComponentAnatomy,
     ConcentricCardDemo,
     DynamicIslandDemo,

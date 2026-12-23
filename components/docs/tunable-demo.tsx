@@ -34,6 +34,8 @@ export interface Knob {
   step: number;
   /** a line on what it does, shown when the row is hovered */
   hint?: string;
+  /** a control for the demo itself, not a prop of the component, so Copy props leaves it out */
+  omit?: boolean;
 }
 
 const round = (value: number, step: number) => Math.round(value / step) * step;
@@ -65,8 +67,10 @@ const PANEL_DELAY_S = 0.16;
 /**
  * A DialKit panel for a component's tuning: one slider per knob, grouped into
  * folders, plus Randomize and Reset. `values` come back in the same flat shape
- * as `defaults`, ready to pass to the component as its `tuning` prop, and
- * `snippet` is the props moved off their defaults, ready to paste.
+ * as `defaults`, ready to pass to the component, and `snippet` is the props
+ * moved off their defaults, ready to paste: as one `tuning={{ … }}` object by
+ * default, or with `format: "props"` as separate props for a component that
+ * takes them directly.
  *
  * Docs only. The component never imports DialKit, so installing it does not
  * pull a dev tool into someone's project.
@@ -76,6 +80,7 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   id: string,
   defaults: T,
   knobs: { [K in keyof T]: Knob },
+  format: "object" | "props" = "object",
 ): { values: T; snippet: string } {
   const keys = Object.keys(knobs) as (keyof T & string)[];
 
@@ -127,12 +132,17 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   /* only what was moved, as the prop to paste: the defaults are already what
      the component does, so listing them would bury the three that matter */
   const now = (key: keyof T & string) => out[key] ?? defaults[key];
-  const moved = keys.filter((key) => Math.abs(now(key) - defaults[key]) > 1e-9);
-  const snippet = moved.length
-    ? `tuning={{ ${moved
-        .map((key) => `${key}: ${Number(now(key).toFixed(4))}`)
-        .join(", ")} }}`
-    : "";
+  const moved = keys.filter(
+    (key) => !knobs[key].omit && Math.abs(now(key) - defaults[key]) > 1e-9,
+  );
+  const shown = (key: keyof T & string) => Number(now(key).toFixed(4));
+  let snippet = "";
+  if (moved.length) {
+    snippet =
+      format === "props"
+        ? moved.map((key) => `${key}={${shown(key)}}`).join(" ")
+        : `tuning={{ ${moved.map((key) => `${key}: ${shown(key)}`).join(", ")} }}`;
+  }
 
   return { values: out as T, snippet };
 }
