@@ -3,8 +3,7 @@
     "reviewed": "1.10.0"
   },
   "planned": {
-    "listbox": "preview in 1.10; wrap once the API settles, a visible always-open select list",
-    "password-field": "preview in 1.10; a wrapper over Input with a show/hide toggle"
+    "listbox": "preview in 1.10; wrap once the API settles, a visible always-open select list"
   },
   "skipped": {
     "button": "our button is a cva variant map on useRender, which covers what we need",

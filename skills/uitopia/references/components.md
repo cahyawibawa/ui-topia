@@ -8,7 +8,7 @@ Run `bunx shadcn@latest add @uitopia/<name>` for any name below. Check here befo
 
 `@uitopia/theme` installs the design tokens (colour, radius, easing, dark variant). `@uitopia/ui` includes it.
 
-## Base (50)
+## Base (51)
 
 Quiet, accessible primitives on Base UI. `add @uitopia/ui` installs the theme and the Base set. Not in `ui`: `sidebar`.
 
@@ -44,6 +44,7 @@ Quiet, accessible primitives on Base UI. `add @uitopia/ui` installs the theme an
 | `navigation-menu` | `add @uitopia/navigation-menu` | - |
 | `number-field` | `add @uitopia/number-field` | label |
 | `pagination` | `add @uitopia/pagination` | button |
+| `password-field` | `add @uitopia/password-field` | - |
 | `popover` | `add @uitopia/popover` | - |
 | `preview-card` | `add @uitopia/preview-card` | - |
 | `progress` | `add @uitopia/progress` | - |
@@ -97,4 +98,4 @@ Installable items that are not part of the Base set or the Motion set.
 
 ## Examples
 
-222 `registry:example` items named `<component>-<variant>` (for example `button-demo`) show each component in use. Install one to see real usage, or read it in `registry/components/` in the UI/TOPIA repo.
+225 `registry:example` items named `<component>-<variant>` (for example `button-demo`) show each component in use. Install one to see real usage, or read it in `registry/components/` in the UI/TOPIA repo.
