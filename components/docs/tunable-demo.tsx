@@ -7,6 +7,7 @@ import {
   useDialKitController,
 } from "dialkit";
 import "dialkit/styles.css";
+import "@/styles/tuning-panel.css";
 import { SlidersHorizontal, X } from "lucide-react";
 import {
   AnimatePresence,
@@ -31,9 +32,24 @@ export interface Knob {
   min: number;
   max: number;
   step: number;
+  /** a line on what it does, shown when the row is hovered */
+  hint?: string;
 }
 
 const round = (value: number, step: number) => Math.round(value / step) * step;
+
+/** DialKit labels a control by its key, split on capitals: `throwMs` is "Throw Ms" */
+const labelOf = (key: string) =>
+  key.replace(/([A-Z])/g, " $1").replace(/^./, (c) => c.toUpperCase());
+
+/** the hints keyed by the label DialKit draws, which is what the panel can be asked by */
+export function hintsOf(knobs: Record<string, Knob>) {
+  const hints: Record<string, string> = {};
+  for (const [key, { hint }] of Object.entries(knobs)) {
+    if (hint) hints[labelOf(key)] = hint;
+  }
+  return hints;
+}
 
 /**
  * A DialKit panel for a component's tuning: one slider per knob, grouped into
@@ -98,6 +114,126 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   return out as T;
 }
 
+/**
+ * Says what a row does when it is hovered. DialKit has no field for this, so it
+ * is read off the row: the label is what it is looked up by, and the pill is
+ * drawn here, above the row, in the panel's own scroll space.
+ *
+ * It waits a beat before the first, so crossing the panel does not flash one
+ * on every row, and once one is up the next is instant. It stays out of a drag,
+ * and out of touch, which has no hover to answer.
+ */
+function PanelHints({
+  hints,
+  children,
+}: {
+  hints: Record<string, string>;
+  children: ReactNode;
+}) {
+  const reduce = useReducedMotion() ?? false;
+  const wrap = useRef<HTMLDivElement>(null);
+  const row = useRef<Element | null>(null);
+  const timer = useRef(0);
+  const warm = useRef(false);
+  const pressed = useRef(false);
+  const [tip, setTip] = useState<{
+    text: string;
+    left: number;
+    top: number;
+    instant: boolean;
+  } | null>(null);
+
+  const hide = useCallback(() => {
+    window.clearTimeout(timer.current);
+    row.current = null;
+    setTip(null);
+  }, []);
+
+  useEffect(() => {
+    const release = () => {
+      pressed.current = false;
+    };
+    window.addEventListener("pointerup", release);
+    return () => {
+      window.removeEventListener("pointerup", release);
+      window.clearTimeout(timer.current);
+    };
+  }, []);
+
+  const over = (event: React.PointerEvent) => {
+    if (event.pointerType === "touch" || pressed.current) return;
+    const next = (event.target as Element).closest(".dialkit-slider");
+    if (next === row.current) return;
+    const label = next
+      ?.querySelector(".dialkit-slider-label-text")
+      ?.textContent?.trim();
+    const text = label ? hints[label] : undefined;
+    if (!next || !text) {
+      hide();
+      return;
+    }
+
+    window.clearTimeout(timer.current);
+    row.current = next;
+    const show = () => {
+      const at = next.getBoundingClientRect();
+      const box = wrap.current?.getBoundingClientRect();
+      if (!box) return;
+      setTip({
+        text,
+        left: at.left - box.left,
+        top: at.top - box.top,
+        instant: warm.current,
+      });
+      warm.current = true;
+    };
+    if (warm.current) show();
+    else timer.current = window.setTimeout(show, 350);
+  };
+
+  return (
+    <div
+      className="tuning-panel relative"
+      onPointerDown={() => {
+        pressed.current = true;
+        hide();
+      }}
+      onPointerLeave={() => {
+        hide();
+        warm.current = false;
+      }}
+      onPointerOver={over}
+      ref={wrap}
+    >
+      {children}
+      <AnimatePresence>
+        {tip && (
+          <div
+            className="-translate-y-[calc(100%+6px)] pointer-events-none absolute z-50 w-max max-w-[calc(100%-1rem)]"
+            key="tip"
+            style={{ left: tip.left, top: tip.top }}
+          >
+            <motion.div
+              animate={{ opacity: 1, scale: 1 }}
+              className="origin-bottom-left rounded-lg bg-foreground px-3 py-1.5 text-background text-xs leading-snug shadow-[0_4px_16px_rgb(0_0_0/0.18)]"
+              exit={{ opacity: 0, transition: { duration: 0.08 } }}
+              initial={{ opacity: 0, scale: 0.97 }}
+              key={tip.text}
+              role="tooltip"
+              transition={{
+                duration: reduce || tip.instant ? 0 : 0.125,
+                ease: [0.23, 1, 0.32, 1],
+              }}
+            >
+              {tip.text}
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+}
+
 /** the corner radius the card keeps through the morph, so it is corrected, not stretched */
 const RADIUS = 24;
 
@@ -119,9 +255,12 @@ const LAND_MS = 520;
  */
 export function TunableDemo({
   title,
+  hints = {},
   children,
 }: {
   title: string;
+  /** a line per control, by the label DialKit draws. See `hintsOf`. */
+  hints?: Record<string, string>;
   children: ReactNode;
 }) {
   const id = useId();
@@ -286,17 +425,19 @@ export function TunableDemo({
                   <motion.aside
                     animate={{ opacity: 1 }}
                     aria-label="Tuning"
-                    className="max-h-[38dvh] min-h-0 overflow-y-auto border-t bg-muted/40 p-2 lg:max-h-none lg:border-t-0 lg:border-l"
+                    className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
                     exit={{ opacity: 0, transition: { duration: 0.08 } }}
                     initial={{ opacity: 0 }}
                     transition={fade(0.34)}
                   >
-                    <DialRoot
-                      defaultOpen
-                      mode="inline"
-                      productionEnabled
-                      theme={resolvedTheme === "dark" ? "dark" : "light"}
-                    />
+                    <PanelHints hints={hints}>
+                      <DialRoot
+                        defaultOpen
+                        mode="inline"
+                        productionEnabled
+                        theme={resolvedTheme === "dark" ? "dark" : "light"}
+                      />
+                    </PanelHints>
                   </motion.aside>
                 </motion.div>
               </div>
