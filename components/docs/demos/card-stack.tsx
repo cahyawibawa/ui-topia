@@ -94,9 +94,12 @@ export function CardStackDemo() {
   return (
     <TunableDemo hints={HINTS} snippet={snippet} title="Card stack">
       <div className="grid h-full min-h-80 place-items-center overflow-hidden rounded-2xl border bg-muted/40">
+        {/* keyed by the count: a clicked card is remembered by its index, and
+            removing the card at that index would leave every other one dimmed */}
         <CardStack
           bounce={v.bounce}
           corner={v.corner}
+          key={v.cards}
           scatter={v.scatter}
           spread={v.spread}
         >
