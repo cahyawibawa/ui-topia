@@ -74,8 +74,9 @@
     scale 0.15s;
 }
 
+/* DialKit's join pulls the next button up by the gap; zero it so the container's gap is the spacing */
 .tuning-panel .dialkit-folder-inner > .dialkit-button + .dialkit-button {
-  margin-top: 6px !important;
+  margin-top: 0 !important;
 }
 
 .tuning-panel .dialkit-folder-inner > .dialkit-button::after {
@@ -106,6 +107,35 @@
 .tuning-panel .dialkit-folder-inner > .dialkit-button:last-child:hover {
   background: var(--dial-surface);
   color: var(--foreground);
+}
+
+/*
+ * Sliders, each as a shape of its own. DialKit joins consecutive rows into one
+ * block with a hairline between them, which is the same slab the buttons
+ * were, so every row is set apart again with its own corners and a gap of its
+ * own between rows (the join was a negative margin against a gap that is zero). The fill is
+ * rounded too, so it reads as a bar inside the pill, and the tick marks show
+ * at rest rather than only under a drag, so the steps of a slider can be seen.
+ */
+.tuning-panel .dialkit-folder-inner {
+  gap: 6px !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-lock-row.dialkit-lock-row {
+  border-radius: var(--dial-radius) !important;
+  margin-top: 0 !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-lock-row::after {
+  display: none !important;
+}
+
+.tuning-panel .dialkit-slider-fill {
+  border-radius: var(--dial-radius);
+}
+
+.tuning-panel .dialkit-slider-hashmark {
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
 }
 
 /*
