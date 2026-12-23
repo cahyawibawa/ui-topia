@@ -109,6 +109,8 @@
 .tuning-panel .dialkit-panel-actions .dialkit-speed,
 .tuning-panel .dialkit-panel-actions .dialkit-versions,
 .tuning-panel .dialkit-pin,
+/* shuffling how the surface opens would make it hard to judge, which is why the main Randomize skips it */
+.tuning-panel .dialkit-tool[aria-label="Randomize Animation"],
 .tuning-panel .dialkit-panel-header > .dialkit-tools {
   display: none;
 }

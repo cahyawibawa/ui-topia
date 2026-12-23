@@ -75,9 +75,8 @@ export const MORPH_DEFAULTS: Morph = {
 
 /** keyed by the label DialKit draws for the Animation folder's sliders */
 const MORPH_HINTS = {
-  Close: "How long the surface takes to go back, in milliseconds.",
-  "Panel Delay":
-    "How long the panel waits for the card before it fades in, in milliseconds.",
+  "Close Ms": "How long the surface takes to go back.",
+  "Panel Delay Ms": "How long the panel waits for the card before it fades in.",
 };
 
 /**
@@ -114,13 +113,18 @@ export function useTuning<T extends { [K in keyof T]: number }>(
       /* not in Randomize: that is for the component's own feel, and shuffling
          how the surface opens would make it hard to judge */
       animation: {
-        open: {
+        /* starts shut: the defaults are already set, so it is there to adjust,
+           not to be looked at every time the panel opens */
+        _collapsed: true,
+        /* named for what it is: DialKit titles the curve's own folder from the
+           key, and a bare "Open" next to a chevron reads as a state */
+        openCurve: {
           type: "easing",
           duration: MORPH_DEFAULTS.into,
           ease: MORPH_DEFAULTS.ease,
         },
-        close: [MORPH_DEFAULTS.back * 1000, 100, 800, 10],
-        panelDelay: [MORPH_DEFAULTS.panelDelay * 1000, 0, 400, 10],
+        closeMs: [MORPH_DEFAULTS.back * 1000, 100, 800, 10],
+        panelDelayMs: [MORPH_DEFAULTS.panelDelay * 1000, 0, 400, 10],
       },
       randomize: { type: "action", label: "Randomize" },
       reset: { type: "action", label: "Reset" },
@@ -156,26 +160,26 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   const animation = (
     dial.values as unknown as {
       animation?: {
-        open?: { duration?: number; ease?: number[] };
-        close?: number;
-        panelDelay?: number;
+        openCurve?: { duration?: number; ease?: number[] };
+        closeMs?: number;
+        panelDelayMs?: number;
       };
     }
   ).animation;
-  const open = animation?.open;
+  const curve = animation?.openCurve;
   const morph: Morph = {
-    into: open?.duration ?? MORPH_DEFAULTS.into,
+    into: curve?.duration ?? MORPH_DEFAULTS.into,
     ease:
-      open?.ease && open.ease.length === 4
-        ? (open.ease as Morph["ease"])
+      curve?.ease && curve.ease.length === 4
+        ? (curve.ease as Morph["ease"])
         : MORPH_DEFAULTS.ease,
     back:
-      animation?.close !== undefined
-        ? animation.close / 1000
+      animation?.closeMs !== undefined
+        ? animation.closeMs / 1000
         : MORPH_DEFAULTS.back,
     panelDelay:
-      animation?.panelDelay !== undefined
-        ? animation.panelDelay / 1000
+      animation?.panelDelayMs !== undefined
+        ? animation.panelDelayMs / 1000
         : MORPH_DEFAULTS.panelDelay,
   };
 
