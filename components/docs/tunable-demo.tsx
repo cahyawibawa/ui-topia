@@ -237,10 +237,7 @@ function PanelHints({
 /** the corner radius the card keeps through the morph, so it is corrected, not stretched */
 const RADIUS = 24;
 
-/** the card's travel plus a frame or two, so it has stopped before the stage is drawn */
-const LAND_MS = 300;
-
-/** a few frames in, once the card is under way, the panel is drawn */
+/** a few frames in, once the card is under way, the stage and panel are drawn */
 const PANEL_MS = 60;
 
 /**
@@ -250,8 +247,9 @@ const PANEL_MS = 60;
  * the close button or the backdrop and it shrinks back to where it was.
  *
  * The card is one shared layout between the two places, so the morph is the
- * card itself travelling. Its contents are a separate copy, faded in once it
- * has landed, since scaling a live stage mid-flight would stretch it.
+ * card itself travelling. Its contents are a separate copy, faded in a few
+ * frames after it sets off, so the card is never empty for long and the stretch
+ * of a live stage under the card's scale is hidden by the fade.
  *
  * `children` is rendered twice, never at once: the inline copy leaves while the
  * open one is there.
@@ -279,39 +277,29 @@ export function TunableDemo({
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
 
-  /*
-   * The stage is drawn only once the card has landed, in either place. It
-   * measures itself when it mounts, and mid-morph the card is under a scale, so
-   * it would measure the wrong size and keep it. This is a timer rather than a
-   * layout callback because a morph that has nowhere to go never calls back.
-   */
-  const [landed, setLanded] = useState(false);
-  const [home, setHome] = useState(true);
-
   useEffect(() => setMounted(true), []);
 
-  /* the panel is the heaviest thing to mount, so it comes in a step after the
-     card starts to move: the first commit is light and the morph answers the
-     press, instead of waiting on DialKit to draw */
+  /*
+   * The stage and panel are the heavy things to mount, so in either direction
+   * they come in a step after the card sets off: the first commit is light and
+   * the morph answers the press instead of waiting on them to draw. `panel` is
+   * that step for the open surface, `home` for the inline demo coming back.
+   */
   const [panel, setPanel] = useState(false);
+  const [home, setHome] = useState(true);
 
   useEffect(() => {
     if (!open) {
-      setLanded(false);
       setPanel(false);
       return;
     }
-    const early = setTimeout(() => setPanel(true), reduce ? 0 : PANEL_MS);
-    const late = setTimeout(() => setLanded(true), reduce ? 0 : LAND_MS);
-    return () => {
-      clearTimeout(early);
-      clearTimeout(late);
-    };
+    const timer = setTimeout(() => setPanel(true), reduce ? 0 : PANEL_MS);
+    return () => clearTimeout(timer);
   }, [open, reduce]);
 
   useEffect(() => {
     if (open || home) return;
-    const timer = setTimeout(() => setHome(true), reduce ? 0 : LAND_MS);
+    const timer = setTimeout(() => setHome(true), reduce ? 0 : PANEL_MS);
     return () => clearTimeout(timer);
   }, [open, home, reduce]);
 
@@ -425,7 +413,7 @@ export function TunableDemo({
                     >
                       <X className="size-4" />
                     </button>
-                    {landed && (
+                    {panel && (
                       <motion.div
                         animate={{ opacity: 1 }}
                         className="m-auto w-full max-w-2xl"

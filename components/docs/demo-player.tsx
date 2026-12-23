@@ -127,18 +127,24 @@ export function DemoPlayer({
     const node = root.current;
     if (!node) return null;
     const rect = node.getBoundingClientRect();
+    /* a demo can be inside a card that is mid-morph, under a scale. Bounding
+       boxes include it and the layout sizes do not, so their ratio is the
+       scale, and dividing it out gives the sizes the stage really has. It is
+       exactly 1 anywhere nothing is scaled. */
+    const sx = node.offsetWidth ? rect.width / node.offsetWidth : 1;
+    const sy = node.offsetHeight ? rect.height / node.offsetHeight : 1;
     const found = Array.from(node.querySelectorAll("div")).find(
       (el) =>
         !overlay.current?.contains(el) &&
-        el.offsetWidth >= rect.width * 0.95 &&
+        el.offsetWidth >= node.offsetWidth * 0.95 &&
         getComputedStyle(el).overflow === "hidden",
     );
     const box = (found ?? node).getBoundingClientRect();
     return {
-      top: box.top - rect.top,
-      left: box.left - rect.left,
-      width: box.width,
-      height: box.height,
+      top: (box.top - rect.top) / sy,
+      left: (box.left - rect.left) / sx,
+      width: box.width / sx,
+      height: box.height / sy,
     };
   }, []);
 
