@@ -7,9 +7,9 @@ maker: cahya
 status: draft
 ---
 
-<CardStackTuner />
+<CardStackDemo />
 
-Drag the bars on the right. Every control maps to a prop, so what you settle on is what you paste into your code.
+Press **Tune**, the sliders icon in the corner, and drag the bars. Every control but **Cards** is a prop, so **Copy props** gives you what to paste into your code.
 
 ## How it works
 
@@ -21,7 +21,7 @@ Three states drive everything:
 - **Hovered:** the card under the pointer lifts a little and takes the top of the stack.
 - **Active:** a clicked card scales up into the middle while the others step aside and dim. Clicking away or pressing `Escape` sends it back.
 
-Motion animates `x`, `y`, `rotate`, `scale` and `opacity` with one spring. **Bounce** is the only physics knob: at 0 the cards settle, and past about 5 they wobble. Under `prefers-reduced-motion` the transition is instant.
+Motion animates `x`, `y`, `rotate`, `scale` and `opacity` with one spring. **Bounce** is the only physics knob: at 0 the cards settle, and past about 0.5 they wobble. Under `prefers-reduced-motion` the transition is instant.
 
 **Scatter** adds a fixed pseudo-random offset per card, derived from its index. It looks hand-dealt, but it never changes between renders, so there is no flicker.
 
