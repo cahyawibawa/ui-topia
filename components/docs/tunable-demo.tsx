@@ -112,20 +112,28 @@ export function useTuning<T extends { [K in keyof T]: number }>(
       ...folders,
       /* not in Randomize: that is for the component's own feel, and shuffling
          how the surface opens would make it hard to judge */
-      animation: {
-        /* starts shut: the defaults are already set, so it is there to adjust,
-           not to be looked at every time the panel opens */
-        _collapsed: true,
-        /* named for what it is: DialKit titles the curve's own folder from the
-           key, and a bare "Open" next to a chevron reads as a state */
-        openCurve: {
-          type: "easing",
-          duration: MORPH_DEFAULTS.into,
-          ease: MORPH_DEFAULTS.ease,
-        },
-        closeMs: [MORPH_DEFAULTS.back * 1000, 100, 800, 10],
-        panelDelayMs: [MORPH_DEFAULTS.panelDelay * 1000, 0, 400, 10],
-      },
+      /* for whoever is building this, not for a reader of the docs: it is only
+         in the panel in development, and the morph runs on MORPH_DEFAULTS
+         everywhere else */
+      ...(process.env.NODE_ENV === "development"
+        ? {
+            animation: {
+              /* starts shut: the defaults are already set, so it is there to
+                 adjust, not to be looked at every time the panel opens */
+              _collapsed: true,
+              /* named for what it is: DialKit titles the curve's own folder
+                 from the key, and a bare "Open" next to a chevron reads as a
+                 state */
+              openCurve: {
+                type: "easing",
+                duration: MORPH_DEFAULTS.into,
+                ease: MORPH_DEFAULTS.ease,
+              },
+              closeMs: [MORPH_DEFAULTS.back * 1000, 100, 800, 10],
+              panelDelayMs: [MORPH_DEFAULTS.panelDelay * 1000, 0, 400, 10],
+            },
+          }
+        : {}),
       randomize: { type: "action", label: "Randomize" },
       reset: { type: "action", label: "Reset" },
     };
