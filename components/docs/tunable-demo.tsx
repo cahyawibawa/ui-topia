@@ -8,7 +8,7 @@ import {
 } from "dialkit";
 import "dialkit/styles.css";
 import "@/styles/tuning-panel.css";
-import { SlidersHorizontal, X } from "lucide-react";
+import { Check, Copy, SlidersHorizontal, X } from "lucide-react";
 import {
   AnimatePresence,
   LayoutGroup,
@@ -94,7 +94,7 @@ export function useTuning<T extends { [K in keyof T]: number }>(
   id: string,
   defaults: T,
   knobs: { [K in keyof T]: Knob },
-): { values: T; morph: Morph } {
+): { values: T; morph: Morph; snippet: string } {
   const keys = Object.keys(knobs) as (keyof T & string)[];
 
   /* built once: DialKit registers a panel by its config, and a new object on
@@ -178,7 +178,78 @@ export function useTuning<T extends { [K in keyof T]: number }>(
         ? animation.panelDelay / 1000
         : MORPH_DEFAULTS.panelDelay,
   };
-  return { values: out as T, morph };
+
+  /* only what was moved, as the prop to paste: the defaults are already what
+     the component does, so listing them would bury the three that matter */
+  const now = (key: keyof T & string) => out[key] ?? defaults[key];
+  const moved = keys.filter((key) => Math.abs(now(key) - defaults[key]) > 1e-9);
+  const snippet = moved.length
+    ? `tuning={{ ${moved
+        .map((key) => `${key}: ${Number(now(key).toFixed(4))}`)
+        .join(", ")} }}`
+    : "";
+
+  return { values: out as T, morph, snippet };
+}
+
+/**
+ * Copies `snippet`, the props that were moved off their defaults, ready to
+ * paste. It is the one thing to take away from the panel, so it is the solid
+ * button, and it says so when there is nothing to take.
+ */
+function CopyProps({ snippet }: { snippet: string }) {
+  const reduce = useReducedMotion() ?? false;
+  const [copied, setCopied] = useState(false);
+  const timer = useRef(0);
+  const empty = snippet === "";
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(snippet);
+    } catch {
+      return;
+    }
+    setCopied(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <button
+      className="flex h-9 w-full items-center justify-center gap-2 rounded-[10px] bg-foreground font-medium text-[13px] text-background outline-none transition-[scale,opacity] duration-150 focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.96] disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100"
+      disabled={empty}
+      onClick={copy}
+      type="button"
+    >
+      <span className="relative grid size-4 place-items-center">
+        <AnimatePresence initial={false} mode="popLayout">
+          <motion.span
+            animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
+            className="grid place-items-center"
+            exit={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+            initial={{ opacity: 0, scale: 0.25, filter: "blur(4px)" }}
+            key={copied ? "done" : "copy"}
+            transition={
+              reduce
+                ? { duration: 0 }
+                : { type: "spring", duration: 0.3, bounce: 0 }
+            }
+          >
+            {copied ? (
+              <Check className="size-4" />
+            ) : (
+              <Copy className="size-4" />
+            )}
+          </motion.span>
+        </AnimatePresence>
+      </span>
+      <span aria-live="polite">
+        {copied ? "Copied" : empty ? "Nothing changed" : "Copy props"}
+      </span>
+    </button>
+  );
 }
 
 /**
@@ -326,6 +397,7 @@ export function TunableDemo({
   title,
   hints = {},
   morph = MORPH_DEFAULTS,
+  snippet = "",
   children,
 }: {
   title: string;
@@ -333,6 +405,8 @@ export function TunableDemo({
   hints?: Record<string, string>;
   /** how it opens and closes. `useTuning` returns it, tuned from the panel. */
   morph?: Morph;
+  /** the props moved off their defaults, for Copy props. `useTuning` returns it. */
+  snippet?: string;
   children: ReactNode;
 }) {
   const id = useId();
@@ -487,14 +561,21 @@ export function TunableDemo({
                       transition={fade(morph.panelDelay)}
                     >
                       {panel && (
-                        <PanelHints hints={allHints}>
-                          <DialRoot
-                            defaultOpen
-                            mode="inline"
-                            productionEnabled
-                            theme={resolvedTheme === "dark" ? "dark" : "light"}
-                          />
-                        </PanelHints>
+                        <>
+                          <PanelHints hints={allHints}>
+                            <DialRoot
+                              defaultOpen
+                              mode="inline"
+                              productionEnabled
+                              theme={
+                                resolvedTheme === "dark" ? "dark" : "light"
+                              }
+                            />
+                          </PanelHints>
+                          <div className="-mx-3 -mb-3 sticky bottom-0 bg-background px-[23px] pt-2 pb-3">
+                            <CopyProps snippet={snippet} />
+                          </div>
+                        </>
                       )}
                     </motion.aside>
                   </motion.div>

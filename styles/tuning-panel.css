@@ -58,16 +58,6 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Copy is useful but secondary, so it matches Randomize and Reset instead of being the loudest thing */
-.tuning-panel .dialkit-action {
-  background: var(--dial-surface);
-  color: var(--foreground);
-}
-
-.tuning-panel .dialkit-action:hover {
-  background: var(--dial-surface-hover);
-}
-
 /*
  * Randomize and Reset. DialKit joins neighbouring buttons into one block with a
  * hairline between them, which on grey rows reads as a single muddy slab, so
@@ -111,8 +101,11 @@
  * What is left out, because it is for timelines, versions and pinning values,
  * none of which a spring demo has: the playback-speed dial, the version
  * gallery, each slider's lock, and the panel-level reset, which Reset below
- * the sliders already is. Folder resets and randomisers stay, muted.
+ * the sliders already is. Its Copy prompt goes too, since it copies a prompt
+ * for an AI tool and Copy props at the foot of the panel copies the code.
+ * Folder resets and randomisers stay, muted.
  */
+.tuning-panel .dialkit-panel-actions .dialkit-actions-host,
 .tuning-panel .dialkit-panel-actions .dialkit-speed,
 .tuning-panel .dialkit-panel-actions .dialkit-versions,
 .tuning-panel .dialkit-pin,
