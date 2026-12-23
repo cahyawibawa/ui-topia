@@ -237,8 +237,11 @@ function PanelHints({
 /** the corner radius the card keeps through the morph, so it is corrected, not stretched */
 const RADIUS = 24;
 
-/** a little over the spring's 0.5s, so the card has stopped before the stage is drawn */
-const LAND_MS = 520;
+/** the card's travel plus a frame or two, so it has stopped before the stage is drawn */
+const LAND_MS = 300;
+
+/** a few frames in, once the card is under way, the panel is drawn */
+const PANEL_MS = 60;
 
 /**
  * The demo as it always was, with a Tune button in its corner. Press it and the
@@ -287,13 +290,23 @@ export function TunableDemo({
 
   useEffect(() => setMounted(true), []);
 
+  /* the panel is the heaviest thing to mount, so it comes in a step after the
+     card starts to move: the first commit is light and the morph answers the
+     press, instead of waiting on DialKit to draw */
+  const [panel, setPanel] = useState(false);
+
   useEffect(() => {
     if (!open) {
       setLanded(false);
+      setPanel(false);
       return;
     }
-    const timer = setTimeout(() => setLanded(true), reduce ? 0 : LAND_MS);
-    return () => clearTimeout(timer);
+    const early = setTimeout(() => setPanel(true), reduce ? 0 : PANEL_MS);
+    const late = setTimeout(() => setLanded(true), reduce ? 0 : LAND_MS);
+    return () => {
+      clearTimeout(early);
+      clearTimeout(late);
+    };
   }, [open, reduce]);
 
   useEffect(() => {
@@ -327,12 +340,14 @@ export function TunableDemo({
     };
   }, [open, hide]);
 
-  /* ease-out, no bounce: this is a layout moving, not a thing landing */
+  /* ease-in-out, because this is a layout crossing the screen, not a thing
+     appearing. The start is mild, so the card answers the press at once, and
+     the end is firm, so it settles without the long tail a spring has */
   const travel = reduce
     ? { duration: 0 }
-    : ({ type: "spring", duration: 0.5, bounce: 0 } as const);
+    : ({ duration: 0.28, ease: [0.55, 0, 0.1, 1] } as const);
   const fade = (delay: number) =>
-    reduce ? { duration: 0 } : { duration: 0.18, delay };
+    reduce ? { duration: 0 } : { duration: 0.15, delay };
 
   return (
     <LayoutGroup id={id}>
@@ -428,16 +443,18 @@ export function TunableDemo({
                     className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
                     exit={{ opacity: 0, transition: { duration: 0.08 } }}
                     initial={{ opacity: 0 }}
-                    transition={fade(0.34)}
+                    transition={fade(0)}
                   >
-                    <PanelHints hints={hints}>
-                      <DialRoot
-                        defaultOpen
-                        mode="inline"
-                        productionEnabled
-                        theme={resolvedTheme === "dark" ? "dark" : "light"}
-                      />
-                    </PanelHints>
+                    {panel && (
+                      <PanelHints hints={hints}>
+                        <DialRoot
+                          defaultOpen
+                          mode="inline"
+                          productionEnabled
+                          theme={resolvedTheme === "dark" ? "dark" : "light"}
+                        />
+                      </PanelHints>
+                    )}
                   </motion.aside>
                 </motion.div>
               </div>

@@ -67,6 +67,45 @@
 }
 
 /*
+ * Randomize and Reset. DialKit joins neighbouring buttons into one block with a
+ * hairline between them, which on grey rows reads as a single muddy slab, so
+ * they are set apart again: Randomize solid, Reset an outline. The joins are
+ * nested rules of high specificity, hence the !important.
+ */
+.tuning-panel .dialkit-folder-inner > .dialkit-button.dialkit-button {
+  border-radius: var(--dial-radius) !important;
+  font-weight: 500;
+  color: var(--foreground);
+  transition:
+    background 0.15s,
+    color 0.15s,
+    scale 0.15s;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button + .dialkit-button {
+  margin-top: 6px !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button::after {
+  display: none !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button:active {
+  scale: 0.96;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button:last-child {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--muted-foreground);
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button:last-child:hover {
+  background: var(--dial-surface);
+  color: var(--foreground);
+}
+
+/*
  * What is left out, because it is for timelines, versions and pinning values,
  * none of which a spring demo has: the playback-speed dial, the version
  * gallery, each slider's lock, and the panel-level reset, which Reset below
