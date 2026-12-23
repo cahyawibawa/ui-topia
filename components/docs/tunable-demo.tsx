@@ -315,19 +315,23 @@ export function TunableDemo({
     };
   }, [open, hide]);
 
-  /* ease-out with no ease-in at all: the card is already moving on the first
-     frame, which is the one the eye is on, and it spends the rest of the time
-     settling. Going back is shorter than going out, since there the system is
+  /* The card crosses most of the screen, so it needs more time than a small
+     move would, and a curve that spends it: moving on the first frame, but
+     not having covered nearly all of it by the tenth. An ease-out that front
+     loads that hard reads as a jump followed by a wait, which is rushed, not
+     quick. Going back is shorter than going out, since there the system is
      answering rather than the reader deciding. */
-  const DRAWER = [0.32, 0.72, 0, 1] as const;
+  const SETTLE = [0.38, 0.35, 0.12, 1] as const;
   const into = reduce
     ? { duration: 0 }
-    : ({ duration: 0.24, ease: DRAWER } as const);
+    : ({ duration: 0.38, ease: SETTLE } as const);
   const back = reduce
     ? { duration: 0 }
-    : ({ duration: 0.2, ease: DRAWER } as const);
+    : ({ duration: 0.3, ease: SETTLE } as const);
+  /* the card first, then what is on it: the panel waits for the card to be
+     most of the way there, so things arrive in order rather than all at once */
   const fade = (delay: number) =>
-    reduce ? { duration: 0 } : { duration: 0.12, delay };
+    reduce ? { duration: 0 } : { duration: 0.2, delay };
 
   return (
     <LayoutGroup id={id}>
@@ -366,7 +370,7 @@ export function TunableDemo({
                   initial={{ opacity: 0 }}
                   key="backdrop"
                   onClick={hide}
-                  transition={{ duration: reduce ? 0 : 0.16 }}
+                  transition={{ duration: reduce ? 0 : 0.24 }}
                 />
               )}
             </AnimatePresence>
@@ -410,7 +414,7 @@ export function TunableDemo({
                       aria-label="Tuning"
                       className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
                       initial={{ opacity: 0 }}
-                      transition={fade(0.03)}
+                      transition={fade(0.16)}
                     >
                       {panel && (
                         <PanelHints hints={hints}>
