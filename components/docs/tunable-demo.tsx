@@ -237,22 +237,23 @@ function PanelHints({
 /** the corner radius the card keeps through the morph, so it is corrected, not stretched */
 const RADIUS = 24;
 
-/** a few frames in, once the card is under way, the stage and panel are drawn */
+/** a few frames in, once the card is under way, the panel is drawn */
 const PANEL_MS = 40;
 
 /**
  * The demo as it always was, with a Tune button in its corner. Press it and the
- * demo grows into a large surface, the stage on the left and the tuning panel
- * on the right, because the docs column is too narrow to hold both. Press `Escape`,
- * the close button or the backdrop and it shrinks back to where it was.
+ * card around the demo grows into a large surface while the demo itself slides
+ * across to its left side, at the same size, and the tuning panel arrives
+ * beside it. The docs column is too narrow to hold both, so there is no
+ * "beside it" in place. `Escape`, the close button or the backdrop sends it all
+ * back.
  *
- * The card is one shared layout between the two places, so the morph is the
- * card itself travelling. Its contents are a separate copy, faded in a few
- * frames after it sets off, so the card is never empty for long and the stretch
- * of a live stage under the card's scale is hidden by the fade.
+ * Two shared layouts, not one: the card, which grows, and the stage, which only
+ * moves. The inline demo is never unmounted, so going back lands on a stage
+ * that is already there, and nothing is empty at any point of the trip.
  *
- * `children` is rendered twice, never at once: the inline copy leaves while the
- * open one is there.
+ * `children` is rendered twice, the inline copy staying put and the open copy
+ * taking over while the surface is up.
  */
 export function TunableDemo({
   title,
@@ -265,28 +266,23 @@ export function TunableDemo({
   children: ReactNode;
 }) {
   const id = useId();
+  const stageId = `${id}-stage`;
   const reduce = useReducedMotion() ?? false;
   const { resolvedTheme } = useTheme();
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
-  /** whether the demo has been open yet, so the first paint is not a fade */
-  const [opened, setOpened] = useState(false);
-  /** the inline demo's height, held while it is away so the page does not jump */
-  const [held, setHeld] = useState<number>();
-  const slot = useRef<HTMLDivElement>(null);
+  /** the inline stage's size, so the open one is that size from its first frame */
+  const [size, setSize] = useState<{ w: number; h: number }>();
+  const stage = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const close = useRef<HTMLButtonElement>(null);
 
   useEffect(() => setMounted(true), []);
 
-  /*
-   * The stage and panel are the heavy things to mount, so in either direction
-   * they come in a step after the card sets off: the first commit is light and
-   * the morph answers the press instead of waiting on them to draw. `panel` is
-   * that step for the open surface, `home` for the inline demo coming back.
-   */
+  /* the panel is the heaviest thing to mount, so it comes in a step after the
+     card sets off: the first commit is light and the morph answers the press
+     instead of waiting on DialKit to draw */
   const [panel, setPanel] = useState(false);
-  const [home, setHome] = useState(true);
 
   useEffect(() => {
     if (!open) {
@@ -297,21 +293,12 @@ export function TunableDemo({
     return () => clearTimeout(timer);
   }, [open, reduce]);
 
-  useEffect(() => {
-    if (open || home) return;
-    const timer = setTimeout(() => setHome(true), reduce ? 0 : PANEL_MS);
-    return () => clearTimeout(timer);
-  }, [open, home, reduce]);
-
   const show = () => {
-    setHeld(slot.current?.offsetHeight);
-    setOpened(true);
+    const el = stage.current;
+    if (el) setSize({ w: el.offsetWidth, h: el.offsetHeight });
     setOpen(true);
   };
-  const hide = useCallback(() => {
-    setHome(false);
-    setOpen(false);
-  }, []);
+  const hide = useCallback(() => setOpen(false), []);
 
   useEffect(() => {
     if (!open) return;
@@ -344,115 +331,103 @@ export function TunableDemo({
 
   return (
     <LayoutGroup id={id}>
-      <div
-        className="not-prose my-8"
-        ref={slot}
-        style={open ? { height: held } : undefined}
-      >
-        {!open && (
-          <motion.div
-            className="relative"
-            layoutId={id}
-            style={{ borderRadius: RADIUS, minHeight: home ? undefined : held }}
-            transition={back}
-          >
-            <motion.div
-              animate={{ opacity: 1 }}
-              initial={opened ? { opacity: 0 } : false}
-              key={String(home)}
-              transition={fade(0)}
-            >
-              {home && children}
-            </motion.div>
-            <button
-              aria-label={`Tune ${title}`}
-              className="after:-inset-1 absolute top-3 right-3 z-50 grid size-8 place-items-center rounded-full bg-background/50 text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.08)] outline-none backdrop-blur-sm transition-[background-color,scale] duration-150 after:absolute hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]"
-              onClick={show}
-              ref={trigger}
-              type="button"
-            >
-              <SlidersHorizontal className="size-3.5" />
-            </button>
+      <div className="not-prose my-8">
+        <motion.div
+          className="relative"
+          layoutId={id}
+          style={{ borderRadius: RADIUS }}
+          transition={back}
+        >
+          <motion.div layoutId={stageId} ref={stage} transition={back}>
+            {children}
           </motion.div>
-        )}
+          <button
+            aria-label={`Tune ${title}`}
+            className="after:-inset-1 absolute top-3 right-3 z-50 grid size-8 place-items-center rounded-full bg-background/50 text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.08)] outline-none backdrop-blur-sm transition-[background-color,scale] duration-150 after:absolute hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]"
+            onClick={show}
+            ref={trigger}
+            type="button"
+          >
+            <SlidersHorizontal className="size-3.5" />
+          </button>
+        </motion.div>
       </div>
 
       {mounted &&
         createPortal(
-          <AnimatePresence onExitComplete={() => trigger.current?.focus()}>
-            {open && (
-              <div
-                className="fixed inset-0 z-[100] grid place-items-center p-2 sm:p-4"
-                key="layer"
-              >
+          <>
+            {/* its own presence, so fading the backdrop out never holds the card back */}
+            <AnimatePresence>
+              {open && (
                 <motion.div
                   animate={{ opacity: 1 }}
-                  className="absolute inset-0 bg-black/40"
+                  className="fixed inset-0 z-[100] bg-black/40"
                   exit={{ opacity: 0 }}
                   initial={{ opacity: 0 }}
+                  key="backdrop"
                   onClick={hide}
                   transition={{ duration: reduce ? 0 : 0.16 }}
                 />
-                <motion.div
-                  aria-label={`${title}, tuning`}
-                  aria-modal="true"
-                  className="relative grid h-[min(780px,calc(100dvh-1rem))] w-[min(1200px,100%)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-background shadow-[0_0_0_1px_var(--border),0_24px_64px_-12px_rgb(0_0_0/0.35)] sm:h-[min(780px,calc(100dvh-2rem))] lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-1"
-                  layoutId={id}
-                  role="dialog"
-                  style={{ borderRadius: RADIUS }}
-                  transition={into}
+              )}
+            </AnimatePresence>
+            <AnimatePresence onExitComplete={() => trigger.current?.focus()}>
+              {open && (
+                <div
+                  className="pointer-events-none fixed inset-0 z-[100] grid place-items-center p-2 sm:p-4"
+                  key="layer"
                 >
                   <motion.div
-                    animate={{ opacity: 1 }}
-                    className="relative flex min-h-0 overflow-y-auto p-4 pt-16 lg:p-8"
-                    exit={{ opacity: 0, transition: { duration: 0.08 } }}
-                    initial={{ opacity: 0 }}
-                    transition={fade(0)}
+                    aria-label={`${title}, tuning`}
+                    aria-modal="true"
+                    className="pointer-events-auto relative grid h-[min(780px,calc(100dvh-1rem))] w-[min(1200px,100%)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-background shadow-[0_0_0_1px_var(--border),0_24px_64px_-12px_rgb(0_0_0/0.35)] sm:h-[min(780px,calc(100dvh-2rem))] lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-1"
+                    layoutId={id}
+                    role="dialog"
+                    style={{ borderRadius: RADIUS }}
+                    transition={into}
                   >
-                    <button
-                      aria-label="Close"
-                      className="absolute top-3 left-3 z-10 grid size-10 place-items-center rounded-full bg-background text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.08)] outline-none transition-[background-color,scale] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]"
-                      onClick={hide}
-                      ref={close}
-                      type="button"
-                    >
-                      <X className="size-4" />
-                    </button>
-                    {panel && (
+                    <div className="relative flex min-h-0 overflow-y-auto p-4 pt-16 lg:p-8">
+                      <button
+                        aria-label="Close"
+                        className="absolute top-3 left-3 z-10 grid size-10 place-items-center rounded-full bg-background text-foreground shadow-[0_0_0_1px_var(--border),0_1px_2px_rgb(0_0_0/0.08)] outline-none transition-[background-color,scale] duration-150 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.96]"
+                        onClick={hide}
+                        ref={close}
+                        type="button"
+                      >
+                        <X className="size-4" />
+                      </button>
                       <motion.div
-                        animate={{ opacity: 1 }}
-                        className="m-auto w-full max-w-2xl"
-                        initial={{ opacity: 0 }}
-                        transition={fade(0)}
+                        className="m-auto w-full"
+                        layoutId={stageId}
+                        style={{ maxWidth: size?.w, height: size?.h }}
+                        transition={into}
                       >
                         {children}
                       </motion.div>
-                    )}
-                  </motion.div>
+                    </div>
 
-                  <motion.aside
-                    animate={{ opacity: 1 }}
-                    aria-label="Tuning"
-                    className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
-                    exit={{ opacity: 0, transition: { duration: 0.08 } }}
-                    initial={{ opacity: 0 }}
-                    transition={fade(0.03)}
-                  >
-                    {panel && (
-                      <PanelHints hints={hints}>
-                        <DialRoot
-                          defaultOpen
-                          mode="inline"
-                          productionEnabled
-                          theme={resolvedTheme === "dark" ? "dark" : "light"}
-                        />
-                      </PanelHints>
-                    )}
-                  </motion.aside>
-                </motion.div>
-              </div>
-            )}
-          </AnimatePresence>,
+                    <motion.aside
+                      animate={{ opacity: 1 }}
+                      aria-label="Tuning"
+                      className="max-h-[38dvh] min-h-0 overflow-y-auto border-t p-3 lg:max-h-none lg:border-t-0 lg:border-l"
+                      initial={{ opacity: 0 }}
+                      transition={fade(0.03)}
+                    >
+                      {panel && (
+                        <PanelHints hints={hints}>
+                          <DialRoot
+                            defaultOpen
+                            mode="inline"
+                            productionEnabled
+                            theme={resolvedTheme === "dark" ? "dark" : "light"}
+                          />
+                        </PanelHints>
+                      )}
+                    </motion.aside>
+                  </motion.div>
+                </div>
+              )}
+            </AnimatePresence>
+          </>,
           document.body,
         )}
     </LayoutGroup>
