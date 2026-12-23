@@ -92,18 +92,14 @@ const HINTS = hintsOf(KNOBS);
  * and the reader's own hands run through.
  */
 export function PhotoStackDemo() {
-  const {
-    values: tuning,
-    morph,
-    snippet,
-  } = useTuning("Photo stack", "photo-stack", TUNING_DEFAULTS, KNOBS);
+  const { values: tuning, snippet } = useTuning(
+    "Photo stack",
+    "photo-stack",
+    TUNING_DEFAULTS,
+    KNOBS,
+  );
   return (
-    <TunableDemo
-      hints={HINTS}
-      morph={morph}
-      snippet={snippet}
-      title="Photo stack"
-    >
+    <TunableDemo hints={HINTS} snippet={snippet} title="Photo stack">
       <DemoPlayer className="my-0" script={photoStackScript} slug="photo-stack">
         <PhotoStack photos={photosAt("/images/photo-stack")} tuning={tuning} />
       </DemoPlayer>
