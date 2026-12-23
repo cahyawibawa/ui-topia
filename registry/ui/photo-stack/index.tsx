@@ -29,12 +29,16 @@ import { DEFAULT_ASPECT, PHOTOS, type Photo } from "./photos";
 import {
   captionTop,
   carouselPose,
+  type PhotoStackTuning,
   type Pose,
   resist,
   type Size,
   sizes,
   stackPose,
+  TUNING_DEFAULTS,
 } from "./stack";
+
+export { type PhotoStackTuning, TUNING_DEFAULTS };
 
 /*
  * A pile of photos. Drag the front one off either side and it goes to the back
@@ -49,10 +53,12 @@ import {
  * renders per frame.
  */
 
-/** the pile answers the hand, so it is quick and barely overshoots */
-const SETTLE: Transition = { type: "spring", stiffness: 480, damping: 40 };
-/** opening and closing carry a card across the stage and grow it, so softer */
-const TRAVEL: Transition = { type: "spring", stiffness: 340, damping: 34 };
+/*
+ * The springs, the throw's length, the fan and the drag thresholds are
+ * `PhotoStackTuning`, with their defaults in `stack.ts`. Reading them through a
+ * ref means a change lands on the next move rather than restarting this one.
+ */
+
 /** reduced motion: the same moves, but short, damped and without a spring */
 const GENTLE: Transition = { duration: 0.18, ease: [0.23, 1, 0.32, 1] };
 
@@ -61,18 +67,14 @@ const GENTLE: Transition = { duration: 0.18, ease: [0.23, 1, 0.32, 1] };
  * already moving, and what it has to do is get clear of the pile before it
  * gives up its place in front.
  */
-const THROW_MS = 200;
-const THROW: Transition = {
-  duration: THROW_MS / 1000,
-  ease: [0.23, 1, 0.32, 1],
-};
+const THROW_EASE = [0.23, 1, 0.32, 1] as const;
 
 /**
- * The swap comes before the throw ends. The ease-out has covered nearly all of
- * its distance by then, and waiting for the tail left the card sitting still
- * at the side for about 100ms before it went behind.
+ * The swap comes before the throw ends, at this share of it. The ease-out has
+ * covered nearly all of its distance by then, and waiting for the tail left the
+ * card sitting still at the side for about 100ms before it went behind.
  */
-const SWAP_MS = 120;
+const SWAP_SHARE = 0.6;
 
 /**
  * How far from the pile's centre a card's own centre has to be, in card
@@ -84,17 +86,8 @@ const CLEAR = 0.85;
 /** pixels of travel before a press becomes a drag */
 const SLOP = 6;
 
-/** rotation per pixel of drag, so a card turns the way it is pulled */
-const TWIST = 0.05;
-
-/** how far a drag has to go, as a share of the card, to throw it */
-const THROW_SHARE = 0.3;
-/** how far a swipe has to go, as a share of the open photo, to turn a page */
-const PAGE_SHARE = 0.2;
 /** a flick only counts if the last move was this recent, in ms */
 const FLICK_WINDOW = 100;
-/** a flick faster than this, in pixels a second, counts however short */
-const FLICK = 500;
 
 const SHADOW =
   "0 1px 1px rgba(0,0,0,.06), 0 4px 10px -2px rgba(0,0,0,.10), 0 18px 32px -14px rgba(0,0,0,.22)";
@@ -164,6 +157,8 @@ export interface PhotoStackProps {
   hint?: string | false;
   /** classes for the outer wrapper, which holds the stage and its hint */
   className?: string;
+  /** springs, throw length, fan and drag thresholds. Anything left out keeps its default. */
+  tuning?: Partial<PhotoStackTuning>;
 }
 
 export default function PhotoStack({
@@ -171,6 +166,7 @@ export default function PhotoStack({
   aspect = DEFAULT_ASPECT,
   hint = "Drag the top photo aside, or use the arrow keys, to send it to the back. Click any photo to open it.",
   className,
+  tuning,
 }: PhotoStackProps) {
   /* a different set of photos is a different pile, and every card's state
      belongs to the old one. Compared by contents, so an inline array literal
@@ -183,8 +179,25 @@ export default function PhotoStack({
       aspect={Number.isFinite(aspect) && aspect > 0 ? aspect : DEFAULT_ASPECT}
       hint={hint}
       className={className}
+      tuning={withDefaults(tuning)}
     />
   );
+}
+
+/**
+ * `Partial` lets a key be present and `undefined`, or not a number, and spread
+ * over its default that would break the poses, so each is taken only if it is a
+ * finite number.
+ */
+function withDefaults(tuning?: Partial<PhotoStackTuning>): PhotoStackTuning {
+  const merged = { ...TUNING_DEFAULTS };
+  for (const key of Object.keys(merged) as (keyof PhotoStackTuning)[]) {
+    const value = tuning?.[key];
+    if (typeof value === "number" && Number.isFinite(value)) {
+      merged[key] = value;
+    }
+  }
+  return merged;
 }
 
 function PhotoStackInner({
@@ -192,8 +205,9 @@ function PhotoStackInner({
   aspect,
   hint,
   className,
+  tuning,
 }: Required<Pick<PhotoStackProps, "photos" | "aspect" | "hint">> &
-  Pick<PhotoStackProps, "className">) {
+  Pick<PhotoStackProps, "className"> & { tuning: PhotoStackTuning }) {
   const count = photos.length;
   const reduce = useReducedMotion() ?? false;
   const uid = useId();
@@ -225,6 +239,7 @@ function PhotoStackInner({
   const leavingRef = useRef(leaving);
   const spreadRef = useRef(spread);
   const sizeRef = useRef<Size | null>(null);
+  const tuneRef = useRef(tuning);
   const gestureRef = useRef<Gesture | null>(null);
   const draggedRef = useRef(false);
   const placedRef = useRef<{ size: Size; open: number | null } | null>(null);
@@ -244,6 +259,7 @@ function PhotoStackInner({
     leavingRef.current = leaving;
     spreadRef.current = spread;
     sizeRef.current = size;
+    tuneRef.current = tuning;
   });
 
   useEffect(
@@ -256,8 +272,21 @@ function PhotoStackInner({
 
   /** the transition a change of state takes, softer when it is a long trip */
   const move = useCallback(
-    (travel: boolean): Transition =>
-      reduce ? GENTLE : travel ? TRAVEL : SETTLE,
+    (travel: boolean): Transition => {
+      if (reduce) return GENTLE;
+      const t = tuneRef.current;
+      return travel
+        ? {
+            type: "spring",
+            stiffness: t.travelStiffness,
+            damping: t.travelDamping,
+          }
+        : {
+            type: "spring",
+            stiffness: t.settleStiffness,
+            damping: t.settleDamping,
+          };
+    },
     [reduce],
   );
 
@@ -270,7 +299,7 @@ function PhotoStackInner({
       fan: boolean,
     ): Pose =>
       opened === null
-        ? stackPose(o.indexOf(i), s, fan)
+        ? stackPose(o.indexOf(i), s, fan, tuneRef.current.fan)
         : carouselPose(i - opened, s, 0),
     [],
   );
@@ -373,6 +402,7 @@ function PhotoStackInner({
          back, and only then gives up its place in front */
       setLeaving(id);
       const base = stackPose(0, s, false);
+      const throwMs = tuneRef.current.throwMs;
       send(
         id,
         {
@@ -381,12 +411,12 @@ function PhotoStackInner({
           cy: v.y.get() + v.height.get() / 2,
           rotate: dir * Math.max(12, Math.abs(v.rotate.get())),
         },
-        THROW,
+        { duration: throwMs / 1000, ease: [...THROW_EASE] },
       );
       window.clearTimeout(swapTimer.current);
       swapTimer.current = window.setTimeout(() => {
         if (leavingRef.current === id) setLeaving(null);
-      }, SWAP_MS);
+      }, throwMs * SWAP_SHARE);
       if (keyboard && next !== undefined) focusNext(cardRefs.current[next]);
     },
     [count, reduce, send, values],
@@ -470,26 +500,27 @@ function PhotoStackInner({
       /* a flick that has been held still is not a flick */
       if (performance.now() - g.lastT > FLICK_WINDOW) g.velocity = 0;
       const dir: 1 | -1 = (g.dx || g.velocity) > 0 ? 1 : -1;
+      const t = tuneRef.current;
       const flung =
-        Math.abs(g.velocity) > FLICK && Math.sign(g.velocity) === dir;
+        Math.abs(g.velocity) > t.flick && Math.sign(g.velocity) === dir;
 
       if (g.mode === "stack") {
         if (
           commit &&
           count > 1 &&
-          (Math.abs(g.dx) > s.cardW * THROW_SHARE || flung)
+          (Math.abs(g.dx) > s.cardW * t.throwShare || flung)
         ) {
           throwBack(dir);
           return;
         }
-        send(g.id, stackPose(0, s, spreadRef.current), move(false));
+        send(g.id, stackPose(0, s, spreadRef.current, t.fan), move(false));
         return;
       }
 
       const opened = openRef.current;
       if (opened === null) return;
       const next =
-        commit && (Math.abs(g.dx) > s.bigW * PAGE_SHARE || flung)
+        commit && (Math.abs(g.dx) > s.bigW * t.pageShare || flung)
           ? Math.min(count - 1, Math.max(0, opened - dir))
           : opened;
       setOpen(next);
@@ -531,14 +562,15 @@ function PhotoStackInner({
       g.dx = dx;
 
       if (g.mode === "stack") {
-        const base = stackPose(0, s, spreadRef.current);
+        const t = tuneRef.current;
+        const base = stackPose(0, s, spreadRef.current, t.fan);
         send(
           g.id,
           {
             ...base,
             cx: base.cx + dx,
             cy: base.cy + Math.abs(dx) * 0.04,
-            rotate: base.rotate + dx * TWIST,
+            rotate: base.rotate + dx * t.twist,
           },
           null,
         );

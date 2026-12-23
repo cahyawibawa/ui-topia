@@ -100,6 +100,7 @@ export function DemoPlayer({
   script,
   slug,
   captionAt = "bottom",
+  className,
 }: {
   children: React.ReactNode;
   script: DemoScript;
@@ -107,6 +108,8 @@ export function DemoPlayer({
   slug: string;
   /** Where the subtitle sits, for a demo whose action is at the foot of the stage. */
   captionAt?: "bottom" | "top";
+  /** Replaces the figure's own margin, for a demo that sits in a layout of its own. */
+  className?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -124,18 +127,24 @@ export function DemoPlayer({
     const node = root.current;
     if (!node) return null;
     const rect = node.getBoundingClientRect();
+    /* a demo can be inside a card that is mid-morph, under a scale. Bounding
+       boxes include it and the layout sizes do not, so their ratio is the
+       scale, and dividing it out gives the sizes the stage really has. It is
+       exactly 1 anywhere nothing is scaled. */
+    const sx = node.offsetWidth ? rect.width / node.offsetWidth : 1;
+    const sy = node.offsetHeight ? rect.height / node.offsetHeight : 1;
     const found = Array.from(node.querySelectorAll("div")).find(
       (el) =>
         !overlay.current?.contains(el) &&
-        el.offsetWidth >= rect.width * 0.95 &&
+        el.offsetWidth >= node.offsetWidth * 0.95 &&
         getComputedStyle(el).overflow === "hidden",
     );
     const box = (found ?? node).getBoundingClientRect();
     return {
-      top: box.top - rect.top,
-      left: box.left - rect.left,
-      width: box.width,
-      height: box.height,
+      top: (box.top - rect.top) / sy,
+      left: (box.left - rect.left) / sx,
+      width: box.width / sx,
+      height: box.height / sy,
     };
   }, []);
 
@@ -166,9 +175,14 @@ export function DemoPlayer({
 
     const box = measure();
     const rect = node.getBoundingClientRect();
+    /* `measure` gives layout sizes, and the cursor works in viewport pixels,
+       so a demo pressed to play mid-morph, under a scale, has to be scaled
+       back. The inset from the corner is already in viewport pixels. */
+    const sx = node.offsetWidth ? rect.width / node.offsetWidth : 1;
+    const sy = node.offsetHeight ? rect.height / node.offsetHeight : 1;
     const pos = {
-      x: rect.left + (box ? box.left + box.width - 70 : rect.width - 70),
-      y: rect.top + (box ? box.top + box.height - 50 : rect.height - 50),
+      x: rect.left + (box ? (box.left + box.width) * sx - 70 : rect.width - 70),
+      y: rect.top + (box ? (box.top + box.height) * sy - 50 : rect.height - 50),
     };
     let over: Element | null = null;
     let pressed: Element | null = null;
@@ -359,7 +373,10 @@ export function DemoPlayer({
   };
 
   return (
-    <figure className="not-prose relative my-8" data-preview-target={slug}>
+    <figure
+      className={cn("not-prose relative", className ?? "my-8")}
+      data-preview-target={slug}
+    >
       <div className="relative" ref={root}>
         {children}
 

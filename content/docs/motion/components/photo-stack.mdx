@@ -87,6 +87,30 @@ The component draws its own stage and fits the photos to it. Pass your own pile 
 | `aspect`    | `number`            | `0.8`          | Width over height of every photo.                      |
 | `hint`      | `string \| false`   | a short line   | The line under the stage. `false` hides it.            |
 | `className` | `string`            | -              | Classes for the outer wrapper.                         |
+| `tuning`    | `Partial<PhotoStackTuning>` | see below | Springs, throw length, fan and drag thresholds.   |
+
+## Tuning
+
+Press **Tune**, the sliders icon in the corner of the demo, and it opens a panel that moves every one of these live. **Randomize** picks a new set, and **Copy props** copies just the values you moved, ready to paste as `tuning`. Anything left out keeps its default. A change lands on the next move, so it never restarts one in flight.
+
+```tsx
+<PhotoStack tuning={{ settleStiffness: 600, throwMs: 160 }} />
+```
+
+| Key               | Default | What it sets                                                       |
+| ----------------- | ------- | ------------------------------------------------------------------ |
+| `settleStiffness` | `480`   | Spring stiffness for the pile answering the hand.                  |
+| `settleDamping`   | `40`    | Its damping. Lower overshoots more.                                |
+| `travelStiffness` | `340`   | Spring stiffness for opening and closing a photo.                  |
+| `travelDamping`   | `34`    | Its damping.                                                       |
+| `throwMs`         | `200`   | How long a thrown card takes to clear the pile, in milliseconds.   |
+| `fan`             | `1.45`  | How far the cards behind lean out under a pointer. `1` is not at all. |
+| `twist`           | `0.05`  | Degrees a card turns per pixel it is dragged.                      |
+| `throwShare`      | `0.3`   | How far a drag must go, as a share of the card, to throw it.       |
+| `pageShare`       | `0.2`   | How far a swipe must go, as a share of the open photo, to turn a page. |
+| `flick`           | `500`   | Speed in pixels a second above which a short flick still counts.   |
+
+The defaults are exported as `TUNING_DEFAULTS`.
 
 ## Photos
 

@@ -1,0 +1,125 @@
+/*
+ * DialKit's panel, put in the site's own colours.
+ *
+ * Its defaults are translucent black over whatever is behind, so a row, its
+ * slider fill and the label on top are three greys on a grey and the text goes
+ * muddy. Here rows are a solid step off the page, the fill is a second step,
+ * and the label is near full strength. All of it is mixed from the page's own
+ * tokens, so light and dark both follow without a theme switch of its own.
+ *
+ * Doubled class: DialKit sets these same variables on `.dialkit-root` and on
+ * `[data-theme]`, and this has to win whichever sheet loads last.
+ */
+.tuning-panel .dialkit-root.dialkit-root {
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+
+  --dial-radius: 10px;
+  /* the page's own colour, not transparent: the sticky header takes its fill
+     from this, and with none the sliders scroll up through it */
+  --dial-glass-bg: var(--background);
+  --dial-dropdown-bg: var(--popover);
+  --dial-shadow: none;
+  --dial-shadow-collapsed: none;
+  --dial-backdrop-blur: 0px;
+
+  --dial-surface: color-mix(in oklab, var(--foreground) 5%, var(--background));
+  --dial-surface-subtle: var(--dial-surface);
+  --dial-surface-hover: color-mix(
+    in oklab,
+    var(--foreground) 8%,
+    var(--background)
+  );
+  --dial-surface-active: color-mix(
+    in oklab,
+    var(--foreground) 13%,
+    var(--background)
+  );
+
+  --dial-text-root: var(--foreground);
+  --dial-text-primary: var(--foreground);
+  --dial-text-label: color-mix(in oklab, var(--foreground) 85%, transparent);
+  --dial-text-section: var(--muted-foreground);
+  --dial-text-secondary: var(--muted-foreground);
+  --dial-text-tertiary: color-mix(
+    in oklab,
+    var(--muted-foreground) 65%,
+    transparent
+  );
+  --dial-icon: var(--muted-foreground);
+
+  --dial-border: var(--border);
+  --dial-border-hover: color-mix(in oklab, var(--border), var(--foreground) 14%);
+  --dial-focus-ring: var(--ring);
+}
+
+.tuning-panel .dialkit-slider-value {
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * Randomize and Reset. DialKit joins neighbouring buttons into one block with a
+ * hairline between them, which on grey rows reads as a single muddy slab, so
+ * they are set apart again: Randomize solid, Reset an outline. The joins are
+ * nested rules of high specificity, hence the !important.
+ */
+.tuning-panel .dialkit-folder-inner > .dialkit-button.dialkit-button {
+  border-radius: var(--dial-radius) !important;
+  font-weight: 500;
+  color: var(--foreground);
+  transition:
+    background 0.15s,
+    color 0.15s,
+    scale 0.15s;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button + .dialkit-button {
+  margin-top: 6px !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button::after {
+  display: none !important;
+}
+
+/* the press scale is movement, so it is left out for anyone who asked for less */
+@media (prefers-reduced-motion: no-preference) {
+  .tuning-panel .dialkit-folder-inner > .dialkit-button:active {
+    scale: 0.96;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tuning-panel .dialkit-folder-inner > .dialkit-button.dialkit-button {
+    transition:
+      background 0.15s,
+      color 0.15s;
+  }
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button:last-child {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--border);
+  color: var(--muted-foreground);
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-button:last-child:hover {
+  background: var(--dial-surface);
+  color: var(--foreground);
+}
+
+/*
+ * What is left out, because it is for timelines, versions and pinning values,
+ * none of which a spring demo has: the playback-speed dial, the version
+ * gallery, each slider's lock, and the panel-level reset, which Reset below
+ * the sliders already is. Its Copy prompt goes too, since it copies a prompt
+ * for an AI tool and Copy props at the foot of the panel copies the code.
+ * Folder resets and randomisers stay, muted.
+ */
+.tuning-panel .dialkit-panel-actions .dialkit-actions-host,
+.tuning-panel .dialkit-panel-actions .dialkit-speed,
+.tuning-panel .dialkit-panel-actions .dialkit-versions,
+.tuning-panel .dialkit-pin,
+.tuning-panel .dialkit-panel-header > .dialkit-tools {
+  display: none;
+}
