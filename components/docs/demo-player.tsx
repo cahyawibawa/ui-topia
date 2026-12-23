@@ -100,6 +100,7 @@ export function DemoPlayer({
   script,
   slug,
   captionAt = "bottom",
+  className,
 }: {
   children: React.ReactNode;
   script: DemoScript;
@@ -107,6 +108,8 @@ export function DemoPlayer({
   slug: string;
   /** Where the subtitle sits, for a demo whose action is at the foot of the stage. */
   captionAt?: "bottom" | "top";
+  /** Replaces the figure's own margin, for a demo that sits in a layout of its own. */
+  className?: string;
 }) {
   const root = useRef<HTMLDivElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
@@ -359,7 +362,10 @@ export function DemoPlayer({
   };
 
   return (
-    <figure className="not-prose relative my-8" data-preview-target={slug}>
+    <figure
+      className={cn("not-prose relative", className ?? "my-8")}
+      data-preview-target={slug}
+    >
       <div className="relative" ref={root}>
         {children}
 

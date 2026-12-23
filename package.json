@@ -43,6 +43,7 @@
     "class-variance-authority": "^0.7.1",
     "cn": "0.5.2",
     "cuelume": "^0.2.10",
+    "dialkit": "^3.0.1",
     "github-slugger": "^2.0.0",
     "jotai": "^2.20.3",
     "lucide-react": "^0.548.0",

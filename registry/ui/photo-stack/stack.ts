@@ -79,14 +79,58 @@ const SHIFT_Y = [0, -0.035, -0.05, -0.065, -0.075] as const;
  */
 export const SPREAD = 1.45;
 
-export function stackPose(depth: number, size: Size, spread: boolean): Pose {
+/**
+ * Every number that sets how the pile moves and how a drag is read, with the
+ * value it has when none is passed. The springs are in stiffness and damping,
+ * the durations in milliseconds, the shares in fractions of a photo's width.
+ */
+export interface PhotoStackTuning {
+  /** the pile answering the hand: quick, barely overshooting */
+  settleStiffness: number;
+  settleDamping: number;
+  /** opening and closing, which carry a card across the stage, so softer */
+  travelStiffness: number;
+  travelDamping: number;
+  /** how long a thrown card takes to clear the pile */
+  throwMs: number;
+  /** how far the cards behind lean out under a pointer, 1 being not at all */
+  fan: number;
+  /** rotation per pixel of drag */
+  twist: number;
+  /** how far a drag has to go, as a share of the card, to throw it */
+  throwShare: number;
+  /** how far a swipe has to go, as a share of the open photo, to turn a page */
+  pageShare: number;
+  /** a flick faster than this, in pixels a second, counts however short */
+  flick: number;
+}
+
+export const TUNING_DEFAULTS: PhotoStackTuning = {
+  settleStiffness: 480,
+  settleDamping: 40,
+  travelStiffness: 340,
+  travelDamping: 34,
+  throwMs: 200,
+  fan: SPREAD,
+  twist: 0.05,
+  throwShare: 0.3,
+  pageShare: 0.2,
+  flick: 500,
+};
+
+export function stackPose(
+  depth: number,
+  size: Size,
+  spread: boolean,
+  lean = SPREAD,
+): Pose {
   const d = Math.max(0, depth);
   /* past the presets the leans and shifts cycle through the cards behind the
      front one, while each step further back still climbs a little higher, so
      no two cards sit in the same place */
   const last = TILT.length - 1;
   const p = d <= last ? d : 1 + ((d - 1) % last);
-  const fan = spread && d > 0 ? SPREAD : 1;
+  const fan = spread && d > 0 ? lean : 1;
   const climb = d <= last ? 0 : (d - last) * 0.012;
   return {
     cx: (SHIFT_X[p] ?? 0) * size.cardW * fan,
