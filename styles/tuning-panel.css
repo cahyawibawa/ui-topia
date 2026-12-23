@@ -109,6 +109,35 @@
 }
 
 /*
+ * Sliders, each as a shape of its own. DialKit joins consecutive rows into one
+ * block with a hairline between them, which is the same slab the buttons
+ * were, so every row is set apart again with its own corners and a gap of its
+ * own between rows (the join was a negative margin against a gap that is zero). The fill is
+ * rounded too, so it reads as a bar inside the pill, and the tick marks show
+ * at rest rather than only under a drag, so the steps of a slider can be seen.
+ */
+.tuning-panel .dialkit-folder-inner {
+  gap: 6px !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-lock-row.dialkit-lock-row {
+  border-radius: var(--dial-radius) !important;
+  margin-top: 0 !important;
+}
+
+.tuning-panel .dialkit-folder-inner > .dialkit-lock-row::after {
+  display: none !important;
+}
+
+.tuning-panel .dialkit-slider-fill {
+  border-radius: var(--dial-radius);
+}
+
+.tuning-panel .dialkit-slider-hashmark {
+  background: color-mix(in oklab, var(--foreground) 16%, transparent);
+}
+
+/*
  * What is left out, because it is for timelines, versions and pinning values,
  * none of which a spring demo has: the playback-speed dial, the version
  * gallery, each slider's lock, and the panel-level reset, which Reset below
