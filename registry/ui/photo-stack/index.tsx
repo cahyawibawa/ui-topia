@@ -179,9 +179,25 @@ export default function PhotoStack({
       aspect={Number.isFinite(aspect) && aspect > 0 ? aspect : DEFAULT_ASPECT}
       hint={hint}
       className={className}
-      tuning={{ ...TUNING_DEFAULTS, ...tuning }}
+      tuning={withDefaults(tuning)}
     />
   );
+}
+
+/**
+ * `Partial` lets a key be present and `undefined`, or not a number, and spread
+ * over its default that would break the poses, so each is taken only if it is a
+ * finite number.
+ */
+function withDefaults(tuning?: Partial<PhotoStackTuning>): PhotoStackTuning {
+  const merged = { ...TUNING_DEFAULTS };
+  for (const key of Object.keys(merged) as (keyof PhotoStackTuning)[]) {
+    const value = tuning?.[key];
+    if (typeof value === "number" && Number.isFinite(value)) {
+      merged[key] = value;
+    }
+  }
+  return merged;
 }
 
 function PhotoStackInner({

@@ -150,6 +150,14 @@ function CopyProps({ snippet }: { snippet: string }) {
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
+  /* "Copied" is about the snippet that was copied, so once the props change it
+     is no longer true, and the clipboard still holds the old ones */
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset on snippet change
+  useEffect(() => {
+    window.clearTimeout(timer.current);
+    setCopied(false);
+  }, [snippet]);
+
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(snippet);
@@ -204,7 +212,9 @@ function CopyProps({ snippet }: { snippet: string }) {
  *
  * It waits a beat before the first, so crossing the panel does not flash one
  * on every row, and once one is up the next is instant. It stays out of a drag,
- * and out of touch, which has no hover to answer.
+ * and out of touch, which has no hover to answer. A slider that takes keyboard
+ * focus gets its hint at once, and the slider is pointed at it with
+ * `aria-describedby`, so it is read out as that control's description.
  */
 function PanelHints({
   hints,
@@ -214,8 +224,11 @@ function PanelHints({
   children: ReactNode;
 }) {
   const reduce = useReducedMotion() ?? false;
-  const wrap = useRef<HTMLDivElement>(null);
+  const tipId = useId();
+  const wrap = useRef<HTMLFieldSetElement>(null);
   const row = useRef<Element | null>(null);
+  /** the row currently pointed at the hint, so it can be let go of */
+  const described = useRef<Element | null>(null);
   const timer = useRef(0);
   const warm = useRef(false);
   const pressed = useRef(false);
@@ -229,6 +242,8 @@ function PanelHints({
   const hide = useCallback(() => {
     window.clearTimeout(timer.current);
     row.current = null;
+    described.current?.removeAttribute("aria-describedby");
+    described.current = null;
     setTip(null);
   }, []);
 
@@ -243,9 +258,8 @@ function PanelHints({
     };
   }, []);
 
-  const over = (event: React.PointerEvent) => {
-    if (event.pointerType === "touch" || pressed.current) return;
-    const next = (event.target as Element).closest(".dialkit-slider");
+  /** `now` skips the wait: a hover earns it, a focus has already been decided */
+  const reveal = (next: Element | null, now: boolean) => {
     if (next === row.current) return;
     const label = next
       ?.querySelector(".dialkit-slider-label-text")
@@ -262,6 +276,9 @@ function PanelHints({
       const at = next.getBoundingClientRect();
       const box = wrap.current?.getBoundingClientRect();
       if (!box) return;
+      described.current?.removeAttribute("aria-describedby");
+      next.setAttribute("aria-describedby", tipId);
+      described.current = next;
       setTip({
         text,
         left: at.left - box.left,
@@ -270,13 +287,25 @@ function PanelHints({
       });
       warm.current = true;
     };
-    if (warm.current) show();
+    if (now || warm.current) show();
     else timer.current = window.setTimeout(show, 350);
   };
 
+  const over = (event: React.PointerEvent) => {
+    if (event.pointerType === "touch" || pressed.current) return;
+    reveal((event.target as Element).closest(".dialkit-slider"), false);
+  };
+
+  /* a press focuses too, and that is the drag the hint stays out of */
+  const focus = (event: React.FocusEvent) => {
+    if (pressed.current) return;
+    reveal((event.target as Element).closest(".dialkit-slider"), true);
+  };
+
   return (
-    <div
-      className="tuning-panel relative"
+    <fieldset
+      aria-label="Tuning controls"
+      className="tuning-panel relative m-0 min-w-0 border-0 p-0"
       onPointerDown={() => {
         pressed.current = true;
         hide();
@@ -285,6 +314,8 @@ function PanelHints({
         hide();
         warm.current = false;
       }}
+      onBlur={hide}
+      onFocus={focus}
       onPointerOver={over}
       ref={wrap}
     >
@@ -301,6 +332,7 @@ function PanelHints({
               className="origin-bottom-left rounded-lg bg-foreground px-3 py-1.5 text-background text-xs leading-snug shadow-[0_4px_16px_rgb(0_0_0/0.18)]"
               exit={{ opacity: 0, transition: { duration: 0.08 } }}
               initial={{ opacity: 0, scale: 0.97 }}
+              id={tipId}
               key={tip.text}
               role="tooltip"
               transition={{
@@ -313,7 +345,7 @@ function PanelHints({
           </div>
         )}
       </AnimatePresence>
-    </div>
+    </fieldset>
   );
 }
 
@@ -385,6 +417,30 @@ export function TunableDemo({
     setOpen(true);
   };
   const hide = useCallback(() => setOpen(false), []);
+
+  /* `aria-modal` says the page behind is out of reach, so Tab has to stay in
+     the surface: from the last control it goes to the first, and back */
+  const trap = (event: React.KeyboardEvent<HTMLElement>) => {
+    if (event.key !== "Tab") return;
+    const surface = event.currentTarget;
+    const items = Array.from(
+      surface.querySelectorAll<HTMLElement>(
+        'button:not([disabled]), [href], input:not([disabled]), [role="slider"], [tabindex]:not([tabindex="-1"])',
+      ),
+    ).filter((el) => el.offsetParent !== null);
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (!first || !last) return;
+    const at = document.activeElement;
+    const outside = !surface.contains(at);
+    if (event.shiftKey && (at === first || outside)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && (at === last || outside)) {
+      event.preventDefault();
+      first.focus();
+    }
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -466,6 +522,7 @@ export function TunableDemo({
                     aria-modal="true"
                     className="pointer-events-auto relative grid h-[min(780px,calc(100dvh-1rem))] w-[min(1200px,100%)] grid-rows-[minmax(0,1fr)_auto] overflow-hidden bg-background shadow-[0_0_0_1px_var(--border),0_24px_64px_-12px_rgb(0_0_0/0.35)] sm:h-[min(780px,calc(100dvh-2rem))] lg:grid-cols-[minmax(0,1fr)_20rem] lg:grid-rows-1"
                     layoutId={id}
+                    onKeyDown={trap}
                     role="dialog"
                     style={{ borderRadius: RADIUS }}
                     transition={into}

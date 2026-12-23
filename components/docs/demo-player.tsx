@@ -175,9 +175,14 @@ export function DemoPlayer({
 
     const box = measure();
     const rect = node.getBoundingClientRect();
+    /* `measure` gives layout sizes, and the cursor works in viewport pixels,
+       so a demo pressed to play mid-morph, under a scale, has to be scaled
+       back. The inset from the corner is already in viewport pixels. */
+    const sx = node.offsetWidth ? rect.width / node.offsetWidth : 1;
+    const sy = node.offsetHeight ? rect.height / node.offsetHeight : 1;
     const pos = {
-      x: rect.left + (box ? box.left + box.width - 70 : rect.width - 70),
-      y: rect.top + (box ? box.top + box.height - 50 : rect.height - 50),
+      x: rect.left + (box ? (box.left + box.width) * sx - 70 : rect.width - 70),
+      y: rect.top + (box ? (box.top + box.height) * sy - 50 : rect.height - 50),
     };
     let over: Element | null = null;
     let pressed: Element | null = null;
