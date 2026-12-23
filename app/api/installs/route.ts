@@ -1,6 +1,7 @@
 import { getInstalls } from "@/lib/installs";
 
-export const revalidate = 600;
+// Read live: the consumer (the portfolio CV) caches it, and a stale ISR copy hid whether counting worked.
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   const { total, items } = await getInstalls();
