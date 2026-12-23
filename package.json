@@ -38,6 +38,7 @@
     "@number-flow/react": "^0.6.2",
     "@phosphor-icons/react": "^2.1.10",
     "@shikijs/transformers": "^3.23.0",
+    "@upstash/redis": "^1.41.1",
     "@vercel/analytics": "^1.6.1",
     "class-variance-authority": "^0.7.1",
     "cn": "0.5.2",
