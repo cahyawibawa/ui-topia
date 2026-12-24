@@ -5,21 +5,21 @@ export default function AvatarRadiusDemo() {
     <div className="flex items-center gap-4">
       <Avatar className="rounded-md">
         <AvatarImage
-          src="https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Luke+Tracy"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=square&name=Luke+Tracy"
           alt="User"
         />
         <AvatarFallback>AV</AvatarFallback>
       </Avatar>
       <Avatar className="rounded-xl">
         <AvatarImage
-          src="https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Luke+Tracy"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=square&name=Luke+Tracy"
           alt="User"
         />
         <AvatarFallback>AV</AvatarFallback>
       </Avatar>
       <Avatar className="rounded-full">
         <AvatarImage
-          src="https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Luke+Tracy"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=square&name=Luke+Tracy"
           alt="User"
         />
         <AvatarFallback>AV</AvatarFallback>

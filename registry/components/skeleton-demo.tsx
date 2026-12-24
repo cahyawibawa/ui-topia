@@ -13,7 +13,7 @@ const users = [
     role: "Design Engineer",
     followers: "15k",
     image:
-      "https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Sarah+Johnson",
+      "https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Sarah+Johnson",
     fallback: "SJ",
     delay: 3000,
   },
@@ -22,7 +22,7 @@ const users = [
     role: "Product Designer",
     followers: "8k",
     image:
-      "https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Mark+Bennett+Andersson",
+      "https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Mark+Bennett+Andersson",
     fallback: "MA",
     delay: 4000,
   },
@@ -31,7 +31,7 @@ const users = [
     role: "UI/UX Designer",
     followers: "12k",
     image:
-      "https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Alex+Rivera",
+      "https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Alex+Rivera",
     fallback: "AR",
     delay: 3400,
   },
