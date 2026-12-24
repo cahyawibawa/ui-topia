@@ -13,7 +13,7 @@ const users = [
     role: "Design Engineer",
     followers: "15k",
     image:
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&dpr=2&q=80",
+      "https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Sarah+Johnson",
     fallback: "SJ",
     delay: 3000,
   },
@@ -22,7 +22,7 @@ const users = [
     role: "Product Designer",
     followers: "8k",
     image:
-      "https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=80&h=80&dpr=2&q=80",
+      "https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Mark+Bennett+Andersson",
     fallback: "MA",
     delay: 4000,
   },
@@ -31,7 +31,7 @@ const users = [
     role: "UI/UX Designer",
     followers: "12k",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&dpr=2&q=80",
+      "https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Alex+Rivera",
     fallback: "AR",
     delay: 3400,
   },

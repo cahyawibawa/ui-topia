@@ -5,21 +5,21 @@ export default function AvatarSizeDemo() {
     <div className="flex items-center gap-4">
       <Avatar>
         <AvatarImage
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=96&h=96&dpr=2&q=80"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Luke+Tracy"
           alt="User"
         />
         <AvatarFallback>AV</AvatarFallback>
       </Avatar>
       <Avatar className="size-12">
         <AvatarImage
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=144&h=144&dpr=2&q=80"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Luke+Tracy"
           alt="User"
         />
         <AvatarFallback>AV</AvatarFallback>
       </Avatar>
       <Avatar className="size-16">
         <AvatarImage
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=192&h=192&dpr=2&q=80"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=bauhaus&shape=circle&name=Luke+Tracy"
           alt="User"
         />
         <AvatarFallback>AV</AvatarFallback>
