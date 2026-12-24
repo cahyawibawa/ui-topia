@@ -5,22 +5,22 @@ export default function AvatarGroupDemo() {
     <div className="-space-x-[0.6rem] flex">
       <Avatar className="ring-2 ring-background">
         <AvatarImage
-          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=96&h=96&dpr=2&q=80"
-          alt="U1"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Luke+Tracy"
+          alt="Luke Tracy"
         />
         <AvatarFallback>U1</AvatarFallback>
       </Avatar>
       <Avatar className="ring-2 ring-background">
         <AvatarImage
-          src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?w=96&h=96&dpr=2&q=80"
-          alt="U2"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Maya+Chen"
+          alt="Maya Chen"
         />
         <AvatarFallback>U2</AvatarFallback>
       </Avatar>
       <Avatar className="ring-2 ring-background">
         <AvatarImage
-          src="https://images.unsplash.com/photo-1655874819398-c6dfbec68ac7?w=96&h=96&dpr=2&q=80"
-          alt="U3"
+          src="https://winkfold.akoder.xyz/api/avatar?variant=stamps&shape=square&name=Sam+Okafor"
+          alt="Sam Okafor"
         />
         <AvatarFallback>U3</AvatarFallback>
       </Avatar>
