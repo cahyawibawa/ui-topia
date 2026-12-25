@@ -36,6 +36,9 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const clearFilterFrame = useRef(0);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -58,6 +61,11 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
 
+  // A clear still queued when the panel starts closing would cut the blur-out.
+  useEffect(() => {
+    if (!open) cancelAnimationFrame(clearFilterFrame.current);
+  }, [open]);
+
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     if (!q) {
@@ -71,6 +79,15 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
   }, [items, query]);
 
   const grouped = query.trim() === "";
+
+  // Only arrow keys scroll the list. Doing it on every active change fought
+  // the wheel: rows moving under a still cursor re-activated, then snapped back.
+  function moveActive(next: number) {
+    setActive(next);
+    listRef.current
+      ?.querySelector(`[data-index="${next}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }
 
   function go(url: string) {
     playSound("navigate");
@@ -170,14 +187,15 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                   onChange={(event) => {
                     setQuery(event.target.value);
                     setActive(0);
+                    if (listRef.current) listRef.current.scrollTop = 0;
                   }}
                   onKeyDown={(event) => {
                     if (event.key === "ArrowDown") {
                       event.preventDefault();
-                      setActive((i) => Math.min(i + 1, results.length - 1));
+                      moveActive(Math.min(active + 1, results.length - 1));
                     } else if (event.key === "ArrowUp") {
                       event.preventDefault();
-                      setActive((i) => Math.max(i - 1, 0));
+                      moveActive(Math.max(active - 1, 0));
                     } else if (event.key === "Enter" && results[active]) {
                       go(results[active].url);
                     }
@@ -210,10 +228,21 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
             <motion.div
               animate={
                 open
-                  ? { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }
+                  ? { opacity: 1, scale: 1, y: 0, filter: "none" }
                   : { opacity: 0, scale: 0.97, y: -6, filter: "blur(4px)" }
               }
               className="mt-2 origin-top rounded-3xl border bg-popover shadow-lg/5"
+              // Any resting filter, even blur(0px), gives the scroller its own
+              // render surface, which flickers on fast scrolls. Motion ends the
+              // blur-in on blur(0px), so clear it once the panel is open.
+              onAnimationComplete={() => {
+                if (!open) return;
+                cancelAnimationFrame(clearFilterFrame.current);
+                clearFilterFrame.current = requestAnimationFrame(() => {
+                  if (panelRef.current) panelRef.current.style.filter = "none";
+                });
+              }}
+              ref={panelRef}
               initial={
                 instant
                   ? false
@@ -225,7 +254,10 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                   : { duration: 0.15, ease: "easeOut" }
               }
             >
-              <ul className="max-h-[min(24rem,calc(100svh-7rem))] overflow-y-auto overscroll-contain p-2">
+              <ul
+                className="max-h-[min(24rem,calc(100svh-7rem))] overflow-y-auto overscroll-contain p-2"
+                ref={listRef}
+              >
                 {results.length === 0 && (
                   <li className="px-2 py-6 text-center text-muted-foreground text-sm">
                     No results.
@@ -248,13 +280,9 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                         "flex w-full items-center justify-between gap-4 rounded-2xl px-3 py-2 text-left text-sm",
                         index === active && "bg-accent",
                       )}
+                      data-index={index}
                       onClick={() => go(item.url)}
                       onMouseMove={() => setActive(index)}
-                      ref={
-                        index === active
-                          ? (el) => el?.scrollIntoView({ block: "nearest" })
-                          : undefined
-                      }
                       type="button"
                     >
                       <span>{item.title}</span>
