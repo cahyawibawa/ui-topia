@@ -36,6 +36,7 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -71,6 +72,15 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
   }, [items, query]);
 
   const grouped = query.trim() === "";
+
+  // Only arrow keys scroll the list. Doing it on every active change fought
+  // the wheel: rows moving under a still cursor re-activated, then snapped back.
+  function moveActive(next: number) {
+    setActive(next);
+    listRef.current
+      ?.querySelector(`[data-index="${next}"]`)
+      ?.scrollIntoView({ block: "nearest" });
+  }
 
   function go(url: string) {
     playSound("navigate");
@@ -174,10 +184,10 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                   onKeyDown={(event) => {
                     if (event.key === "ArrowDown") {
                       event.preventDefault();
-                      setActive((i) => Math.min(i + 1, results.length - 1));
+                      moveActive(Math.min(active + 1, results.length - 1));
                     } else if (event.key === "ArrowUp") {
                       event.preventDefault();
-                      setActive((i) => Math.max(i - 1, 0));
+                      moveActive(Math.max(active - 1, 0));
                     } else if (event.key === "Enter" && results[active]) {
                       go(results[active].url);
                     }
@@ -225,7 +235,10 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                   : { duration: 0.15, ease: "easeOut" }
               }
             >
-              <ul className="max-h-[min(24rem,calc(100svh-7rem))] overflow-y-auto overscroll-contain p-2">
+              <ul
+                className="max-h-[min(24rem,calc(100svh-7rem))] overflow-y-auto overscroll-contain p-2"
+                ref={listRef}
+              >
                 {results.length === 0 && (
                   <li className="px-2 py-6 text-center text-muted-foreground text-sm">
                     No results.
@@ -248,13 +261,9 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                         "flex w-full items-center justify-between gap-4 rounded-2xl px-3 py-2 text-left text-sm",
                         index === active && "bg-accent",
                       )}
+                      data-index={index}
                       onClick={() => go(item.url)}
                       onMouseMove={() => setActive(index)}
-                      ref={
-                        index === active
-                          ? (el) => el?.scrollIntoView({ block: "nearest" })
-                          : undefined
-                      }
                       type="button"
                     >
                       <span>{item.title}</span>
