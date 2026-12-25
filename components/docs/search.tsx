@@ -37,6 +37,7 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
   const [active, setActive] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -221,10 +222,20 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
             <motion.div
               animate={
                 open
-                  ? { opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }
+                  ? { opacity: 1, scale: 1, y: 0, filter: "none" }
                   : { opacity: 0, scale: 0.97, y: -6, filter: "blur(4px)" }
               }
               className="mt-2 origin-top rounded-3xl border bg-popover shadow-lg/5"
+              // Any resting filter, even blur(0px), gives the scroller its own
+              // render surface, which flickers on fast scrolls. Motion ends the
+              // blur-in on blur(0px), so clear it once the panel is open.
+              onAnimationComplete={() => {
+                if (!open) return;
+                requestAnimationFrame(() => {
+                  if (panelRef.current) panelRef.current.style.filter = "none";
+                });
+              }}
+              ref={panelRef}
               initial={
                 instant
                   ? false
