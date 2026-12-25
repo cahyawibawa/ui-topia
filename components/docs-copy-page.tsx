@@ -3,6 +3,7 @@
 import {
   ArrowDown01Icon,
   Copy01Icon,
+  LinkSquare02Icon,
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
@@ -87,7 +88,33 @@ const menuItems = {
   ),
 };
 
-export function DocsCopyPage({ page, url }: { page: string; url: string }) {
+function apiReferenceItem(href: string) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex items-center gap-2"
+    >
+      <HugeiconsIcon
+        icon={LinkSquare02Icon}
+        strokeWidth={2}
+        className="size-4"
+      />
+      API Reference
+    </a>
+  );
+}
+
+export function DocsCopyPage({
+  apiReference,
+  page,
+  url,
+}: {
+  apiReference?: string;
+  page: string;
+  url: string;
+}) {
   const { copyToClipboard, isCopied } = useCopyToClipboard();
 
   // The menu and popover triggers are buttons already, so the Button is what
@@ -129,6 +156,11 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
             align="end"
             className="w-fit min-w-0 shadow-none"
           >
+            {apiReference && (
+              <DropdownMenuItem>
+                {apiReferenceItem(apiReference)}
+              </DropdownMenuItem>
+            )}
             {Object.entries(menuItems).map(([key, value]) => (
               <DropdownMenuItem key={key}>{value(url)}</DropdownMenuItem>
             ))}
@@ -139,8 +171,13 @@ export function DocsCopyPage({ page, url }: { page: string; url: string }) {
         </PopoverTrigger>
         <PopoverContent
           className="!origin-center w-fit min-w-0 rounded-lg bg-background/70 p-1 shadow-sm backdrop-blur-sm dark:bg-background/60"
-          align="start"
+          align="end"
         >
+          {apiReference && (
+            <div className="flex w-full items-center justify-start gap-2 rounded-md p-2 font-normal text-base hover:bg-accent *:[svg]:text-muted-foreground">
+              {apiReferenceItem(apiReference)}
+            </div>
+          )}
           {Object.entries(menuItems).map(([key, value]) => (
             <div
               key={key}

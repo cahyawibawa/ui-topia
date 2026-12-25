@@ -1,9 +1,5 @@
 import { MDXContent } from "@content-collections/mdx/react";
-import {
-  ArrowLeft02Icon,
-  ArrowRight02Icon,
-  LinkSquare02Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowLeft02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -38,32 +34,20 @@ export default async function Page(props: Params) {
   return (
     <>
       <article className="docs-article min-w-0 pt-4 md:col-start-2 md:row-start-1 xl:pt-6">
-        <div className="flex flex-col gap-4">
-          <div className="space-y-1.5">
+        <div className="space-y-1.5 pb-3 sm:pb-4">
+          <div className="flex items-center justify-between gap-3">
             <h1 className="mb-0! text-balance font-medium text-lg tracking-normal">
               {doc.title}
             </h1>
-            {doc.description && (
-              <p className="text-muted-foreground! text-sm">
-                {doc.description}
-              </p>
-            )}
+            <DocsCopyPage
+              apiReference={links?.doc}
+              page={doc.raw}
+              url={doc.url}
+            />
           </div>
-          <div className="flex items-center gap-2.5 pb-3 sm:gap-3 sm:pb-4">
-            {links?.doc && (
-              <Button
-                variant="secondary"
-                size="xs"
-                render={
-                  <Link href={links.doc} rel="noreferrer" target="_blank">
-                    <HugeiconsIcon icon={LinkSquare02Icon} strokeWidth={2.5} />
-                    API Reference
-                  </Link>
-                }
-              />
-            )}
-            <DocsCopyPage page={doc.raw} url={doc.url} />
-          </div>
+          {doc.description && (
+            <p className="text-muted-foreground! text-sm">{doc.description}</p>
+          )}
         </div>
         <div className="docs-prose">
           <MDXContent code={doc.mdx} components={getMDXComponents()} />
