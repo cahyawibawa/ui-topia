@@ -7,6 +7,7 @@ import {
   Tick02Icon,
 } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
+import Link from "next/link";
 
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard";
 import { Button } from "@/registry/ui/button";
@@ -157,8 +158,22 @@ export function DocsCopyPage({
             className="w-fit min-w-0 shadow-none"
           >
             {apiReference && (
-              <DropdownMenuItem>
-                {apiReferenceItem(apiReference)}
+              <DropdownMenuItem
+                className="flex items-center gap-2"
+                render={
+                  <Link
+                    href={apiReference}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  />
+                }
+              >
+                <HugeiconsIcon
+                  icon={LinkSquare02Icon}
+                  strokeWidth={2}
+                  className="size-4"
+                />
+                API Reference
               </DropdownMenuItem>
             )}
             {Object.entries(menuItems).map(([key, value]) => (
