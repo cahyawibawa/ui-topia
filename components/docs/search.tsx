@@ -180,6 +180,7 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
                   onChange={(event) => {
                     setQuery(event.target.value);
                     setActive(0);
+                    if (listRef.current) listRef.current.scrollTop = 0;
                   }}
                   onKeyDown={(event) => {
                     if (event.key === "ArrowDown") {
