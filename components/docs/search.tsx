@@ -38,6 +38,7 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const clearFilterFrame = useRef(0);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
@@ -59,6 +60,11 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // A clear still queued when the panel starts closing would cut the blur-out.
+  useEffect(() => {
+    if (!open) cancelAnimationFrame(clearFilterFrame.current);
+  }, [open]);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -231,7 +237,8 @@ export function DocsSearch({ items }: { items: SearchItem[] }) {
               // blur-in on blur(0px), so clear it once the panel is open.
               onAnimationComplete={() => {
                 if (!open) return;
-                requestAnimationFrame(() => {
+                cancelAnimationFrame(clearFilterFrame.current);
+                clearFilterFrame.current = requestAnimationFrame(() => {
                   if (panelRef.current) panelRef.current.style.filter = "none";
                 });
               }}
