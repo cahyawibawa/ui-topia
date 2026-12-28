@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
-import { Avatar, AvatarFallback } from "@/registry/ui/avatar";
 import { useCardStage } from "../clock";
 import { EASE, Swap, Widget } from "../widget";
 
@@ -35,12 +34,14 @@ export function Note({ index }: { index: number }) {
     return () => window.clearInterval(timer);
   }, [stage, reduce]);
 
+  const writing = stage === 2 && typed < WRITTEN.length;
+
   return (
     <Widget
       index={index}
-      className="justify-between bg-(--b-note) text-neutral-900 after:absolute after:right-0 after:bottom-0 after:size-[18px] after:bg-linear-to-tl after:from-50% after:from-card after:to-50% after:to-black/15"
+      className="justify-between bg-linear-to-b from-[#fdeb9a] to-[#f8de72] text-neutral-900 shadow-[0_1px_1px_rgb(120_90_0/0.12),0_4px_8px_-2px_rgb(120_90_0/0.16),0_16px_24px_-12px_rgb(120_90_0/0.34)] [rotate:-1.4deg] after:absolute after:right-0 after:bottom-0 after:size-[22px] after:bg-linear-to-tl after:from-50% after:from-[#f6f6f4] after:to-50% after:to-[#c9ad3c] after:shadow-[-2px_-2px_4px_rgb(120_90_0/0.15)] dark:shadow-[0_8px_20px_-8px_rgb(0_0_0/0.6)]"
     >
-      <div className="font-(family-name:--font-caveat) grid text-[23px] leading-[1.05]">
+      <div className="font-(family-name:--font-caveat) grid text-balance text-[27px] leading-[1.02]">
         <motion.p
           aria-hidden={stage !== 0}
           className="col-start-1 row-start-1"
@@ -54,17 +55,21 @@ export function Note({ index }: { index: number }) {
         </motion.p>
         <p className="col-start-1 row-start-1">
           {WRITTEN.slice(0, typed)}
+          {writing && (
+            <span
+              aria-hidden
+              className="ml-px inline-block h-[0.8em] w-0.5 translate-y-[0.08em] animate-pulse rounded-full bg-neutral-900/70"
+            />
+          )}
           <span aria-hidden className="opacity-0">
             {WRITTEN.slice(typed)}
           </span>
         </p>
       </div>
-      <div className="flex items-center gap-1.5 text-[11px] text-neutral-900/60 tabular-nums">
-        <Avatar className="size-4">
-          <AvatarFallback className="bg-black/10 text-[8px] text-neutral-900">
-            I
-          </AvatarFallback>
-        </Avatar>
+      <div className="flex items-center gap-2 font-medium text-[12px] text-neutral-900/60 tabular-nums">
+        <span className="grid size-[18px] place-items-center rounded-full bg-neutral-900 font-semibold text-[#fdeb9a] text-[9px]">
+          I
+        </span>
         <Swap>{CAPTION[stage]}</Swap>
       </div>
     </Widget>

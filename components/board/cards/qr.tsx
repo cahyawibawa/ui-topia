@@ -2,11 +2,15 @@
 
 import { animate, useMotionValue, useReducedMotion } from "motion/react";
 import { useEffect, useMemo, useRef } from "react";
+import { cn } from "@/lib/utils";
 import { useCardStage } from "../clock";
 import { Caption, Swap, Widget } from "../widget";
 
 const N = 21;
 const SIZE = 88;
+/** Room around the code so dots that scatter outward are not cut off. */
+const PAD = 16;
+const CANVAS = SIZE + PAD * 2;
 const CAPTION = [
   "Scan for guest Wi-Fi",
   "Scan for guest Wi-Fi",
@@ -59,7 +63,6 @@ function buildDots() {
   return dots;
 }
 
-/** Eases a value between its two ends. */
 const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** The guest Wi-Fi code on a canvas: it scatters into blue dots when someone joins, then settles. */
@@ -74,15 +77,15 @@ function Code({ scattered }: { scattered: boolean }) {
     const ctx = el?.getContext("2d");
     if (!el || !ctx) return;
     const dpr = window.devicePixelRatio || 1;
-    el.width = SIZE * dpr;
-    el.height = SIZE * dpr;
+    el.width = CANVAS * dpr;
+    el.height = CANVAS * dpr;
     const cell = SIZE / N;
 
     const draw = (p: number) => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, SIZE, SIZE);
+      ctx.setTransform(dpr, 0, 0, dpr, PAD * dpr, PAD * dpr);
+      ctx.clearRect(-PAD, -PAD, CANVAS, CANVAS);
       const ink = getComputedStyle(el).color;
-      const radius = cell * mix(0.5, 0.36, p);
+      const radius = cell * mix(0.5, 0.34, p);
       const paint = (color: string, alpha: number) => {
         if (alpha <= 0) return;
         ctx.globalAlpha = alpha;
@@ -125,8 +128,47 @@ function Code({ scattered }: { scattered: boolean }) {
       role="img"
       aria-label="Guest Wi-Fi QR code"
       className="text-foreground"
-      style={{ width: SIZE, height: SIZE }}
+      style={{ width: CANVAS, height: CANVAS }}
     />
+  );
+}
+
+/** Four corner brackets that frame the code; they turn blue when someone joins. */
+function Brackets({ joined }: { joined: boolean }) {
+  const corner =
+    "absolute size-4 border-2 transition-colors duration-500 motion-reduce:duration-150";
+  const tone = joined ? "border-(--b-blue)" : "border-amber-400";
+  return (
+    <>
+      <span
+        className={cn(
+          corner,
+          tone,
+          "top-0 left-0 rounded-tl-lg border-r-0 border-b-0",
+        )}
+      />
+      <span
+        className={cn(
+          corner,
+          tone,
+          "top-0 right-0 rounded-tr-lg border-b-0 border-l-0",
+        )}
+      />
+      <span
+        className={cn(
+          corner,
+          tone,
+          "bottom-0 left-0 rounded-bl-lg border-t-0 border-r-0",
+        )}
+      />
+      <span
+        className={cn(
+          corner,
+          tone,
+          "right-0 bottom-0 rounded-br-lg border-t-0 border-l-0",
+        )}
+      />
+    </>
   );
 }
 
@@ -135,8 +177,11 @@ export function Qr({ index }: { index: number }) {
 
   return (
     <Widget index={index} className="items-center justify-between">
-      <Code scattered={stage === 3} />
-      <Caption className="text-center">
+      <div className="-mt-1 relative">
+        <Brackets joined={stage === 3} />
+        <Code scattered={stage === 3} />
+      </div>
+      <Caption className="text-center font-medium">
         <Swap>{CAPTION[stage]}</Swap>
       </Caption>
     </Widget>

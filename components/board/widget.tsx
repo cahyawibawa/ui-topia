@@ -3,6 +3,7 @@
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { CSSProperties, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/registry/ui/button";
 
 export const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -19,7 +20,7 @@ function Widget({ index, className, children }: WidgetProps) {
       data-slot="board-card"
       style={{ "--i": index } as CSSProperties}
       className={cn(
-        "board-card relative flex min-h-0 flex-col overflow-hidden rounded-2xl bg-card p-4 shadow-[0_0_0_1px_--theme(--color-black/6%),0_1px_2px_--theme(--color-black/4%),0_8px_20px_-12px_--theme(--color-black/12%)] dark:shadow-[0_0_0_1px_--theme(--color-white/8%)]",
+        "board-card relative flex min-h-0 flex-col overflow-hidden rounded-[20px] bg-card p-5 antialiased shadow-[0_0_0_1px_--theme(--color-black/5%),0_1px_1px_--theme(--color-black/3%),0_3px_6px_-2px_--theme(--color-black/4%),0_14px_28px_-14px_--theme(--color-black/12%)] dark:shadow-[0_0_0_1px_--theme(--color-white/8%)]",
         className,
       )}
     >
@@ -33,7 +34,7 @@ function Headline({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       className={cn(
-        "font-semibold text-2xl tabular-nums leading-none tracking-tight",
+        "font-semibold text-[28px] tabular-nums leading-none tracking-[-0.035em]",
         className,
       )}
       {...props}
@@ -44,15 +45,49 @@ function Headline({ className, ...props }: React.ComponentProps<"div">) {
 function Caption({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
-      className={cn("text-muted-foreground text-xs tabular-nums", className)}
+      className={cn(
+        "text-pretty text-[13px] text-muted-foreground tabular-nums leading-snug",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/** The small title a card carries when it has no headline of its own. */
+function Eyebrow({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn(
+        "font-semibold text-[13px] leading-none tracking-[-0.01em]",
+        className,
+      )}
       {...props}
     />
   );
 }
 
 /**
- * Swaps a line of text in place. The old text leaves while the new arrives, so
- * the card never resizes; reduced motion drops the travel and keeps the fade.
+ * A black pill that is a real action. It presses in to 0.96 and holds a fixed
+ * width, so a label that swaps never resizes it.
+ */
+function Pill({ className, ...props }: React.ComponentProps<typeof Button>) {
+  return (
+    <Button
+      size="lg"
+      className={cn(
+        "min-w-24 justify-center rounded-full px-4 font-medium text-[13px] transition-[transform,background-color,box-shadow] duration-150 ease-(--ease-out-strong) active:scale-[0.96] motion-reduce:active:scale-100",
+        className,
+      )}
+      {...props}
+    />
+  );
+}
+
+/**
+ * Swaps a line of text in place. Old and new sit in the same grid cell, so they
+ * share a baseline while one leaves and the other arrives; reduced motion drops
+ * the travel and keeps the fade.
  */
 function Swap({
   children,
@@ -62,17 +97,17 @@ function Swap({
   className?: string;
 }) {
   const reduce = useReducedMotion();
-  const travel = reduce ? 0 : 6;
+  const travel = reduce ? 0 : 5;
   return (
-    <span className={cn("relative inline-flex", className)}>
-      <AnimatePresence initial={false} mode="popLayout">
+    <span className={cn("inline-grid", className)}>
+      <AnimatePresence initial={false}>
         <motion.span
           key={children}
-          className="whitespace-nowrap"
+          className="col-start-1 row-start-1 whitespace-nowrap"
           initial={{ opacity: 0, y: travel }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -travel }}
-          transition={{ duration: 0.22, ease: EASE }}
+          transition={{ duration: 0.24, ease: EASE }}
         >
           {children}
         </motion.span>
@@ -94,14 +129,15 @@ function Cross({
   const reduce = useReducedMotion();
   const travel = reduce ? 0 : 6;
   return (
-    <div className={cn("relative", className)}>
-      <AnimatePresence initial={false} mode="popLayout">
+    <div className={cn("grid", className)}>
+      <AnimatePresence initial={false}>
         <motion.div
           key={id}
+          className="col-start-1 row-start-1"
           initial={{ opacity: 0, y: travel }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -travel }}
-          transition={{ duration: 0.22, ease: EASE }}
+          transition={{ duration: 0.24, ease: EASE }}
         >
           {children}
         </motion.div>
@@ -110,4 +146,4 @@ function Cross({
   );
 }
 
-export { Caption, Cross, Headline, Swap, Widget };
+export { Caption, Cross, Eyebrow, Headline, Pill, Swap, Widget };

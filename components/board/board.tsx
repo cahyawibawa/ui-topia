@@ -37,7 +37,7 @@ export function Board() {
       <BoardClockProvider value={clock}>
         <div
           ref={grid}
-          className="mx-auto grid max-w-4xl grid-flow-dense auto-rows-[minmax(10.5rem,auto)] grid-cols-2 gap-3.5 md:grid-flow-row md:grid-cols-5"
+          className="mx-auto grid max-w-5xl grid-flow-dense auto-rows-[minmax(12rem,auto)] grid-cols-2 gap-3.5 md:grid-flow-row md:grid-cols-5 md:gap-4"
         >
           <Water index={0} />
           <DateFlip index={1} />
