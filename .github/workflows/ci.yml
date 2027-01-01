@@ -28,7 +28,7 @@ jobs:
       # The `cn` package every component imports needs Node 22 or newer; this
       # matches "engines" in package.json and .nvmrc.
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: 22
 
